@@ -4,3 +4,5 @@ pennylane~=0.40.0
 pandas~=2.2.3
 matplotlib~=3.10.0
 pytest~=8.3.4
+pennylane-lightning~=0.40.0
+setuptools~=75.8.0
