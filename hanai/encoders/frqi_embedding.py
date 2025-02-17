@@ -7,21 +7,31 @@ from typing import Union, Tuple
 
 
 def frqi_embedding(image: torch.Tensor, wires: Union[Tuple, list]):
-	""" Embeds an image into a quantum circuit using the Flexible Representation of Quantum Images (FRQI) encoding.
+	"""Embeds an image into a quantum circuit using the Flexible Representation of Quantum Images (FRQI) encoding.
 
-	This function takes an image represented as a PyTorch tensor and embeds it into a quantum circuit using the FRQI encoding scheme. The image is encoded into the amplitudes of a quantum state, where each pixel's intensity is represented by a rotation angle.
+    This function takes an image represented as a PyTorch tensor and embeds it into a quantum circuit
+    using the FRQI encoding scheme. The image is encoded into the amplitudes of a quantum state,
+    where each pixel's intensity is represented by a rotation angle.
 
-	Parameters
-	----------
-	image : torch.Tensor
-		A 2 or 3-dimensional PyTorch tensor of shape (C, H, W) or (H, W) representing the image to be embedded. The tensor should contain pixel intensity values normalized between 0 and 1.
-	wires : Union[Tuple[int], list[int]]
-		A tuple or list of qubit indices. The first qubit is the target qubit, and the remaining qubits are used for position encoding.
+    Parameters
+    ----------
+    image : torch.Tensor
+        A 2 or 3-dimensional PyTorch tensor of shape (C, H, W) or (H, W) representing the image
+        to be embedded. The tensor should contain pixel intensity values normalized between 0 and 1.
+    wires : Union[Tuple[int], list[int]]
+        A tuple or list of qubit indices. The first qubit is the target qubit, and the remaining
+        qubits are used for position encoding.
 
-	Returns
-	-------
-	None
-	"""
+    Returns
+    -------
+    None
+        This function modifies the quantum circuit in-place and does not return a value.
+
+    Raises
+    ------
+    AssertionError
+        If the input image is not a PyTorch tensor or if its values are not normalized between 0 and 1.
+    """
 	assert isinstance(image, torch.Tensor), "Input image must be a PyTorch tensor"
 	assert image.min() >= 0 and image.max() <= 1, "Input image values must be normalized between 0 and 1"
 
