@@ -62,8 +62,8 @@ Optional extras, defined in `pyproject.toml`:
 | Extra        | Adds                                     | Install with                   |
 |--------------|------------------------------------------|--------------------------------|
 | `lightning`  | `pennylane-lightning` (faster simulator) | `pip install ".[lightning]"`   |
-| `examples`   | `torchvision`, for the MNIST example     | `pip install ".[examples]"`    |
-| `test`       | `pytest`, `pytest-cov`, `pennylane-lightning` | `pip install ".[test]"`   |
+| `examples`   | `torchvision`, `matplotlib`, for the examples | `pip install ".[examples]"` |
+| `test`       | `pytest`, `pytest-cov`, `pennylane-lightning`, `matplotlib` | `pip install ".[test]"` |
 | `docs`       | `sphinx`, `sphinx-rtd-theme`, `myst-parser` | `pip install ".[docs]"`     |
 | `dev`        | `test`, `docs`, `lightning`, `build`, `twine` | `pip install -e ".[dev]"` |
 
@@ -262,7 +262,7 @@ hanai/
 ├── qnn/          BaseQNN
 ├── layers/       QuanvolutionalLayer
 └── resources/    qubit, depth and gate counts
-examples/         quanvolution_mnist.py
+examples/         quanvolution_mnist.py, encoder_gallery.ipynb
 tests/            pytest suite (including API and docs-snippet checks)
 docs/             Sphinx sources
 ```

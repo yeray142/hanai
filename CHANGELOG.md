@@ -31,6 +31,9 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 - Release-gate test (`tests/encoders/test_release_gate.py`): every exported encoder
   round-trips on 4x4 and 8x8 images (3x4x4 and 3x8x8 for colour encoders), and new
   encoders must be added to it.
+- `examples/encoder_gallery.ipynb`: every encoder's qubits, two-qubit gates and
+  decoding error (exact and from shots) on a 4x4 grey and a 4x4 RGB image. The test
+  suite runs its code cells. The `examples` and `test` extras add `matplotlib`.
 - Release workflow: a `publish-pypi` job uploads to PyPI (trusted publishing,
   environment `pypi`) when a final `vX.Y.Z` tag is on `master` and the TestPyPI check
   passed. Tags on `dev` and pre-release tags stop at TestPyPI.

@@ -30,3 +30,23 @@ def test_page_snippets_run(page):
     namespace = {}
     for block in blocks:
         exec(compile(block, str(ROOT / page), "exec"), namespace)
+
+
+NOTEBOOKS = ["examples/encoder_gallery.ipynb"]
+
+
+@pytest.mark.parametrize("notebook", NOTEBOOKS)
+def test_notebook_code_runs(notebook, monkeypatch):
+    """Run the notebook's code cells in order (plots go to a non-interactive backend)."""
+    import json
+
+    matplotlib = pytest.importorskip("matplotlib")
+    matplotlib.use("Agg")
+    path = ROOT / notebook
+    if not path.is_file():
+        pytest.skip("examples folder not available")
+    cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+    namespace = {}
+    for cell in cells:
+        if cell["cell_type"] == "code":
+            exec(compile("".join(cell["source"]), str(path), "exec"), namespace)
