@@ -2,7 +2,8 @@
 
 Every encoder implements :class:`~hanai.encoders.base.ImageEncoder`: ``num_wires``,
 ``__call__(image, wires)`` to queue the gates, ``measure(wires)`` and ``decode``.
-The lowercase ``*_embedding`` functions are one-line functional shortcuts.
+The lowercase ``*_embedding`` functions are one-line functional shortcuts, and
+:func:`state_to_image` decodes an image from a simulator's statevector.
 """
 
 from .base import ImageEncoder
@@ -16,6 +17,7 @@ from .qubit_lattice_embedding import QubitLatticeEncoder, qubit_lattice_embeddin
 from .mcqi_embedding import MCQIEncoder, mcqi_embedding
 from .ncqi_embedding import NCQIEncoder, ncqi_embedding
 from .qsmc_embedding import QSMCEncoder, qsmc_embedding
+from .readout import state_to_image
 
 __all__ = [
 	"ImageEncoder",
@@ -29,4 +31,5 @@ __all__ = [
 	"MCQIEncoder", "mcqi_embedding",
 	"NCQIEncoder", "ncqi_embedding",
 	"QSMCEncoder", "qsmc_embedding",
+	"state_to_image",
 ]

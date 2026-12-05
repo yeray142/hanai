@@ -38,6 +38,8 @@ class RealKetEncoder(ImageEncoder):
 	:meth:`decode` to restore it. Differentiable in every interface.
 	"""
 
+	supports_batching = True
+
 	@staticmethod
 	def _axis_qubits(image_shape: ImageShape) -> List[int]:
 		shape = tuple(image_shape) or (1,)
@@ -76,11 +78,13 @@ class RealKetEncoder(ImageEncoder):
 
 	def encode(self, image: Any, wires: Sequence) -> None:
 		"""Reorder the pixels into quadtree order and load them with ``qml.AmplitudeEmbedding``."""
-		flat = qml.math.flatten(image)
-		if float(np.sum(qml.math.to_numpy(flat))) == 0.0:
+		flat = self._pixels(image)
+		if np.any(np.sum(qml.math.to_numpy(flat), axis=0) == 0.0):
 			raise ValueError("Real Ket encoding needs at least one non-zero pixel.")
 		padded = qml.math.concatenate([flat, qml.math.zeros_like(flat[:1])])
-		state = qml.math.take(padded, self._gather(qml.math.shape(image)), axis=0)
+		state = qml.math.take(padded, self._gather(self._image_shape(image)), axis=0)
+		if self._batched:
+			state = qml.math.transpose(state)  # AmplitudeEmbedding wants (batch, N)
 		qml.AmplitudeEmbedding(state, wires=wires, normalize=True)
 
 	def decode(self, result: Any, image_shape: ImageShape, norm: Optional[float] = None) -> np.ndarray:

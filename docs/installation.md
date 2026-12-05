@@ -39,8 +39,8 @@ pip install torch --index-url https://download.pytorch.org/whl/cpu
 | Extra       | Adds                                          | Install with                  |
 |-------------|-----------------------------------------------|-------------------------------|
 | `lightning` | `pennylane-lightning` (faster C++ simulator)  | `pip install "hanai[lightning]"` |
-| `examples`  | `torchvision`, for the MNIST example          | `pip install "hanai[examples]"`  |
-| `test`      | `pytest`, `pytest-cov`, `pennylane-lightning` | `pip install "hanai[test]"`      |
+| `examples`  | `torchvision`, `matplotlib`, for the examples | `pip install "hanai[examples]"`  |
+| `test`      | `pytest`, `pytest-cov`, `pennylane-lightning`, `matplotlib` | `pip install "hanai[test]"`      |
 | `docs`      | `sphinx`, `sphinx-rtd-theme`, `myst-parser`   | `pip install "hanai[docs]"`      |
 | `dev`       | `test`, `docs`, `lightning`, `build`, `twine` | `pip install -e ".[dev]"`        |
 

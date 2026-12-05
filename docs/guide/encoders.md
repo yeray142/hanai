@@ -26,6 +26,8 @@ Conventions shared by every encoder:
   padded: positions past the last pixel stay empty.
 - **Functional shortcuts**: `frqi_embedding(image, wires)` and friends build the
   encoder and call it once, when you do not need `decode`.
+- **Batches**: `encoder(images, wires, batched=True)` encodes a stack of images in one
+  circuit (see [Batches](#batches)).
 
 For channel-aware colour encoders (MCQI, NCQI, QSMC/QSNC), see {doc}`colour`.
 
@@ -229,6 +231,67 @@ def circuit(img):
 assert np.allclose(encoder.decode(circuit(image), image.shape), image)
 ```
 
+## Batches
+
+Encoders whose circuit has the same gates for every image (only the angles change)
+encode a whole batch at once with `batched=True`. The first axis of the input is the
+batch, the wires are the wires of one image, and PennyLane's
+[parameter broadcasting](https://docs.pennylane.ai/en/stable/introduction/circuits.html#parameter-broadcasting-in-qnodes)
+runs the circuit once per image and stacks the results. `decode_batch` splits them
+again:
+
+```python
+images = np.random.rand(8, 4, 4)                     # a batch of eight 4x4 images
+encoder = FRQIEncoder()
+wires = range(encoder.num_wires(images.shape[1:]))   # wires for one image: 5
+
+@qml.qnode(qml.device("default.qubit"))
+def batch_circuit(x):
+    encoder(x, wires, batched=True)
+    return encoder.measure(wires)
+
+restored = encoder.decode_batch(batch_circuit(images), images.shape[1:])
+assert restored.shape == (8, 4, 4) and np.allclose(restored, images)
+```
+
+`decode_batch` passes keyword arguments to `decode`; a list or 1-D array with one value
+per image is split, as for the norms of an amplitude encoding:
+`decode_batch(result, shape, norm=np.linalg.norm(images.reshape(8, -1), axis=1))`.
+
+| Batches (`supports_batching`)                                     | One image at a time |
+|-------------------------------------------------------------------|---------------------|
+| FRQI, MCQI, QSMC/QSNC, amplitude, Real Ket, angle, qubit lattice  | NEQR, GQIR, NCQI    |
+
+The basis encodings place one multi-controlled gate per set bit, so their circuits
+differ from image to image and `batched=True` raises `NotImplementedError`: loop over
+the images instead.
+
+## Reading an image from a statevector
+
+On a simulator, {func}`~hanai.encoders.state_to_image` turns a `qml.state()` result
+back into an image, using the encoder's own `measure` and `decode`. That is handy to
+check what an operation did to an encoded image:
+
+```python
+from hanai.encoders import state_to_image
+from hanai.operations import frqi_position_registers, rotate_90
+
+image = np.random.rand(4, 4)
+encoder = FRQIEncoder()
+wires = list(range(encoder.num_wires(image.shape)))
+
+@qml.qnode(qml.device("default.qubit"))
+def rotated(img):
+    encoder(img, wires)
+    rotate_90(*frqi_position_registers(wires))
+    return qml.state()
+
+assert np.allclose(state_to_image(encoder, rotated(image), image.shape), np.rot90(image))
+```
+
+Extra keyword arguments go to `decode`, such as `norm=` for amplitude and Real Ket
+encodings.
+
 ## Writing a new encoder
 
 Subclass {class}`~hanai.encoders.ImageEncoder` and implement `num_wires`, `encode` and
@@ -236,3 +299,8 @@ Subclass {class}`~hanai.encoders.ImageEncoder` and implement `num_wires`, `encod
 `differentiable = False` for basis encodings. `__call__` already validates the image
 and the wire count. The helper `_position_qubits(shape)` returns
 `ceil(log2(num_pixels))` (at least 1).
+
+To support batches, set `supports_batching = True` and, in `encode`, read the pixels
+with `self._pixels(image)` and the shape of one image with `self._image_shape(image)`.
+For a batch, `self._pixels(image)` has shape `(num_pixels, batch)`, so
+`self._pixels(image)[k]` is a broadcast parameter that any rotation gate accepts.
