@@ -13,7 +13,7 @@ class DummyQNN(BaseQNN):
     """Simple implementation of BaseQNN for testing purposes."""
 
     def _encoding_layer(self, x: torch.Tensor) -> None:
-        qml.RX(x[0], wires=0)
+        qml.RX(x[..., 0], wires=0)
 
     def _variational_layer(self, params: torch.Tensor) -> None:
         for layer in range(self.n_layers):
@@ -22,11 +22,6 @@ class DummyQNN(BaseQNN):
 
     def _measurement_layer(self) -> ExpectationMP:
         return qml.expval(qml.PauliZ(0))
-
-    def _circuit(self, inputs, weights):
-        self._encoding_layer(inputs)
-        self._variational_layer(weights)
-        return self._measurement_layer()
 
 
 class TestBaseQNN:
@@ -85,3 +80,17 @@ class TestBaseQNN:
         """Test initialization with invalid parameters."""
         with pytest.raises((ValueError, RuntimeError)):
             DummyQNN(n_qubits=n_qubits, n_layers=n_layers)
+    def test_batched_forward_matches_single_samples(self, valid_qnn):
+        """Batched (broadcast) execution must equal per-sample execution."""
+        x = torch.rand(4, 4)
+        batched = valid_qnn(x)
+        single = torch.stack([valid_qnn.quantum_layer(x[i]) for i in range(4)])
+        assert torch.allclose(batched, single.to(batched.dtype), atol=1e-6)
+
+    def test_qnode_built_once(self, valid_qnn):
+        """TorchLayer wraps the QNode created in __init__, not a second copy."""
+        assert valid_qnn.quantum_layer.qnode is valid_qnn.qnode
+
+    def test_forward_is_differentiable(self, valid_qnn):
+        valid_qnn(torch.rand(3, 4)).sum().backward()
+        assert valid_qnn.quantum_layer.weights.grad is not None
