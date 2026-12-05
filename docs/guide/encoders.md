@@ -229,6 +229,32 @@ def circuit(img):
 assert np.allclose(encoder.decode(circuit(image), image.shape), image)
 ```
 
+## Reading an image from a statevector
+
+On a simulator, {func}`~hanai.encoders.state_to_image` turns a `qml.state()` result
+back into an image, using the encoder's own `measure` and `decode`. That is handy to
+check what an operation did to an encoded image:
+
+```python
+from hanai.encoders import state_to_image
+from hanai.operations import frqi_position_registers, rotate_90
+
+image = np.random.rand(4, 4)
+encoder = FRQIEncoder()
+wires = list(range(encoder.num_wires(image.shape)))
+
+@qml.qnode(qml.device("default.qubit"))
+def rotated(img):
+    encoder(img, wires)
+    rotate_90(*frqi_position_registers(wires))
+    return qml.state()
+
+assert np.allclose(state_to_image(encoder, rotated(image), image.shape), np.rot90(image))
+```
+
+Extra keyword arguments go to `decode`, such as `norm=` for amplitude and Real Ket
+encodings.
+
 ## Writing a new encoder
 
 Subclass {class}`~hanai.encoders.ImageEncoder` and implement `num_wires`, `encode` and

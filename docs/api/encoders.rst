@@ -49,3 +49,8 @@ not need :meth:`~hanai.encoders.ImageEncoder.decode`.
 .. autofunction:: hanai.encoders.gqir_embedding
 .. autofunction:: hanai.encoders.real_ket_embedding
 .. autofunction:: hanai.encoders.qubit_lattice_embedding
+
+Reading states
+--------------
+
+.. autofunction:: hanai.encoders.state_to_image

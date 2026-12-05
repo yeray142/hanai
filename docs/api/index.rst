@@ -14,8 +14,10 @@ without a changelog entry.
      - Public names
    * - :doc:`hanai.encoders <encoders>`
      - ``ImageEncoder``, ``FRQIEncoder``, ``NEQREncoder``, ``AngleEncoder``,
-       ``AmplitudeEncoder``, ``frqi_embedding``, ``neqr_embedding``,
-       ``angle_embedding``, ``amplitude_embedding``; colour encoders
+       ``AmplitudeEncoder``, ``GQIREncoder``, ``RealKetEncoder``,
+       ``QubitLatticeEncoder``, ``frqi_embedding``, ``neqr_embedding``,
+       ``angle_embedding``, ``amplitude_embedding``, ``gqir_embedding``,
+       ``real_ket_embedding``, ``qubit_lattice_embedding``, ``state_to_image``; colour encoders
        (:doc:`colour`): ``MCQIEncoder``, ``NCQIEncoder``, ``QSMCEncoder``,
        ``mcqi_embedding``, ``ncqi_embedding``, ``qsmc_embedding``
    * - :doc:`hanai.operations <operations>`
