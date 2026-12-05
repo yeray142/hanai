@@ -10,6 +10,12 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added
+
+- Colour image encoders in `hanai.encoders`: `MCQIEncoder` (MCQI), `NCQIEncoder` (NCQI)
+  and `QSMCEncoder` (QSMC & QSNC), with functional shortcuts, round-trip tests on
+  4x4 and 8x8 RGB images, and a colour guide (`docs/guide/colour.md`).
+
 ## [0.0.2] - 2026-12-05
 
 Alpha v0.0.2, "tidy the alpha": no new algorithms, a cleaner public API and the
