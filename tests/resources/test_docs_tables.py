@@ -4,7 +4,7 @@ To regenerate the tables after adding or changing an encoder, run::
 
     python tests/resources/test_docs_tables.py --write
 
-and add new encoders to ``GREY_ENCODERS`` or ``COLOUR_ENCODERS`` below.
+and add new encoders to ``GREY_ENCODERS``, ``ODD_SIZE_ENCODERS`` or ``COLOUR_ENCODERS`` below.
 """
 
 import re
@@ -17,10 +17,13 @@ from hanai.encoders import (
 	AmplitudeEncoder,
 	AngleEncoder,
 	FRQIEncoder,
+	GQIREncoder,
 	MCQIEncoder,
 	NCQIEncoder,
 	NEQREncoder,
 	QSMCEncoder,
+	QubitLatticeEncoder,
+	RealKetEncoder,
 )
 from hanai.resources import compare_encoders, resource_table
 
@@ -32,8 +35,19 @@ GREY_ENCODERS = {
 	"FRQIEncoder()": FRQIEncoder(),
 	"NEQREncoder(8)": NEQREncoder(8),
 	"NEQREncoder(2)": NEQREncoder(2),
+	"GQIREncoder(8)": GQIREncoder(8),
+	"GQIREncoder(2)": GQIREncoder(2),
 	"AmplitudeEncoder()": AmplitudeEncoder(),
+	"RealKetEncoder()": RealKetEncoder(),
 	"AngleEncoder()": AngleEncoder(),
+	"QubitLatticeEncoder()": QubitLatticeEncoder(),
+}
+# Image sizes that are not powers of two, where GQIR's per-axis registers differ from NEQR.
+ODD_SIZE_ENCODERS = {
+	"FRQIEncoder()": FRQIEncoder(),
+	"NEQREncoder(8)": NEQREncoder(8),
+	"GQIREncoder(8)": GQIREncoder(8),
+	"AmplitudeEncoder()": AmplitudeEncoder(),
 }
 COLOUR_ENCODERS = {
 	"MCQIEncoder()": MCQIEncoder(),
@@ -45,6 +59,7 @@ COLOUR_ENCODERS = {
 TABLES = {
 	"4x4": (GREY_ENCODERS, (4, 4)),
 	"8x8": (GREY_ENCODERS, (8, 8)),
+	"5x3": (ODD_SIZE_ENCODERS, (5, 3)),
 	"rgb-4x4": (COLOUR_ENCODERS, (3, 4, 4)),
 }
 

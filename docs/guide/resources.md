@@ -110,26 +110,45 @@ they always match the code.
 **4x4 image (16 pixels)**
 
 <!-- resource-table:4x4 -->
-| Encoder              | Qubits | Depth | Gates | 2-qubit gates |
-|----------------------|--------|-------|-------|---------------|
-| `FRQIEncoder()`      | 5      | 833   | 1220  | 384           |
-| `NEQREncoder(8)`     | 12     | 8503  | 12948 | 4636          |
-| `NEQREncoder(2)`     | 6      | 2010  | 2974  | 1064          |
-| `AmplitudeEncoder()` | 4      | 26    | 29    | 14            |
-| `AngleEncoder()`     | 16     | 1     | 16    | 0             |
+| Encoder                 | Qubits | Depth | Gates | 2-qubit gates |
+|-------------------------|--------|-------|-------|---------------|
+| `FRQIEncoder()`         | 5      | 833   | 1220  | 384           |
+| `NEQREncoder(8)`        | 12     | 8503  | 12948 | 4636          |
+| `NEQREncoder(2)`        | 6      | 2010  | 2974  | 1064          |
+| `GQIREncoder(8)`        | 12     | 8503  | 12948 | 4636          |
+| `GQIREncoder(2)`        | 6      | 2010  | 2974  | 1064          |
+| `AmplitudeEncoder()`    | 4      | 26    | 29    | 14            |
+| `RealKetEncoder()`      | 4      | 26    | 29    | 14            |
+| `AngleEncoder()`        | 16     | 1     | 16    | 0             |
+| `QubitLatticeEncoder()` | 16     | 1     | 16    | 0             |
 <!-- /resource-table:4x4 -->
 
 **8x8 image (64 pixels)**
 
 <!-- resource-table:8x8 -->
-| Encoder              | Qubits | Depth  | Gates  | 2-qubit gates |
-|----------------------|--------|--------|--------|---------------|
-| `FRQIEncoder()`      | 7      | 9796   | 16518  | 6144          |
-| `NEQREncoder(8)`     | 14     | 133919 | 209484 | 78732         |
-| `NEQREncoder(2)`     | 8      | 34394  | 53450  | 20088         |
-| `AmplitudeEncoder()` | 6      | 120    | 125    | 62            |
-| `AngleEncoder()`     | 64     | 1      | 64     | 0             |
+| Encoder                 | Qubits | Depth  | Gates  | 2-qubit gates |
+|-------------------------|--------|--------|--------|---------------|
+| `FRQIEncoder()`         | 7      | 9796   | 16518  | 6144          |
+| `NEQREncoder(8)`        | 14     | 133919 | 209484 | 78732         |
+| `NEQREncoder(2)`        | 8      | 34394  | 53450  | 20088         |
+| `GQIREncoder(8)`        | 14     | 133919 | 209484 | 78732         |
+| `GQIREncoder(2)`        | 8      | 34394  | 53450  | 20088         |
+| `AmplitudeEncoder()`    | 6      | 120    | 125    | 62            |
+| `RealKetEncoder()`      | 6      | 120    | 125    | 62            |
+| `AngleEncoder()`        | 64     | 1      | 64     | 0             |
+| `QubitLatticeEncoder()` | 64     | 1      | 64     | 0             |
 <!-- /resource-table:8x8 -->
+
+**5x3 image (15 pixels, not a power of two)**
+
+<!-- resource-table:5x3 -->
+| Encoder              | Qubits | Depth | Gates | 2-qubit gates |
+|----------------------|--------|-------|-------|---------------|
+| `FRQIEncoder()`      | 5      | 781   | 1148  | 360           |
+| `NEQREncoder(8)`     | 12     | 7951  | 12116 | 4332          |
+| `GQIREncoder(8)`     | 13     | 17439 | 27295 | 10032         |
+| `AmplitudeEncoder()` | 4      | 26    | 29    | 14            |
+<!-- /resource-table:5x3 -->
 
 **4x4 RGB image (3 channels, 16 pixels)**, for the colour encoders of {doc}`colour`:
 
@@ -153,6 +172,16 @@ How to read them:
   number of pixels. NEQR's cost also grows with the bit depth, because every set
   intensity bit adds a gate: `NEQREncoder(2)` costs about a quarter of the default
   8-bit encoder.
+- **GQIR** is NEQR with one position register per axis, so on `2^n x 2^n` images the
+  two cost the same. On other sizes GQIR may use a position qubit more than NEQR's
+  single padded register (5x3 needs 3 + 2 qubits instead of 4). Every
+  multi-controlled gate then has one more control, which roughly doubles the
+  decomposed cost in the 5x3 table; in exchange, geometric operations can act on the
+  row and column registers separately.
+- **Real Ket** prepares the same amplitudes as amplitude encoding in quadtree order,
+  so on these images it costs the same.
+- **Qubit lattice** stores one pixel per qubit, like angle encoding, with no
+  entangling gates at all.
 - **Colour encoders** trade qubits for depth: MCQI keeps the three channels as angles
   on three colour qubits, so it needs the fewest qubits, while NCQI stores each
   channel as a basis string, so its qubit count grows with the bit depth. QSMC also
