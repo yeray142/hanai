@@ -22,7 +22,7 @@ Hanai is in early development (version 0.0.2, alpha): the API may still change. 
 ## Features
 
 - **Quantum image encoders** (`hanai.encoders`): FRQI, NEQR, angle and amplitude
-  encoding, all behind one `ImageEncoder` interface that can also decode a measurement
+  encoding, plus MCQI, NCQI and QSMC/QSNC for colour images, all behind one `ImageEncoder` interface that can also decode a measurement
   back into an image.
 - **Quantum image operations** (`hanai.operations`): flips, transpose and rotations as
   qubit permutations, and Quantum Hadamard Edge Detection (QHED).
@@ -111,6 +111,9 @@ assert np.allclose(restored, image)
 | `NEQREncoder(q=8)` | `q + ceil(log2 N)`         | Intensity quantised to `q` bits in a basis register (MSB first)   |
 | `AngleEncoder`     | `N`                        | One qubit per pixel, rotated by `pi x` (`rotation="Y"` or `"X"`)   |
 | `AmplitudeEncoder` | `ceil(log2 N)`             | L2-normalised pixels as amplitudes; pass `norm` to `decode`       |
+| `MCQIEncoder`      | `1 + ceil(log2 C) + ceil(log2 N)` | Colour: one angle per channel, `(C, H, W)` input            |
+| `NCQIEncoder(q=8)` | `C q + ceil(log2 N)`       | Colour: `q` bits per channel, RGB side by side (NEQR for colour)  |
+| `QSMCEncoder`      | `2 + ceil(log2 N)`         | Colour angle plus a coordinate angle per pixel (QSMC & QSNC)      |
 
 Images can have any shape (`(H, W)`, `(C, H, W)`, ...). They are flattened in row-major
 order, and the position register is big-endian, so for a square image the first half of
