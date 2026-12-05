@@ -6,7 +6,7 @@ import pytest
 
 import hanai
 
-SUBPACKAGES = [hanai.encoders, hanai.operations, hanai.qnn, hanai.layers]
+SUBPACKAGES = [hanai.encoders, hanai.operations, hanai.qnn, hanai.layers, hanai.resources]
 
 
 def _public_symbols():

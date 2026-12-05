@@ -24,6 +24,9 @@ without a changelog entry.
      - ``BaseQNN``
    * - :doc:`hanai.layers <layers>`
      - ``QuanvolutionalLayer``
+   * - :doc:`hanai.resources <resources>`
+     - ``ResourceCount``, ``encoder_resources``, ``circuit_resources``,
+       ``compare_encoders``, ``resource_table``, ``DEFAULT_GATE_SET``
 
 .. toctree::
    :maxdepth: 2
@@ -32,3 +35,4 @@ without a changelog entry.
    operations
    qnn
    layers
+   resources

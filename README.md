@@ -28,6 +28,8 @@ Hanai is in early development (version 0.0.2, alpha): the API may still change. 
   qubit permutations, and Quantum Hadamard Edge Detection (QHED).
 - **Quantum neural networks** (`hanai.qnn`, `hanai.layers`): a `BaseQNN` class for
   building PyTorch-compatible circuits, and a batched `QuanvolutionalLayer`.
+- **Resource counts** (`hanai.resources`): qubits, depth and gate counts of any encoder
+  or circuit, before and after decomposition into one- and two-qubit gates.
 
 ## Installation
 
@@ -239,7 +241,8 @@ make html        # output in docs/_build/html
 - `docs.yml` builds the Sphinx docs with warnings as errors on every push and pull
   request, and deploys them to the `gh-pages` branch on pushes to `master`.
 - `release.yml` runs on `v*` tags: it builds the package, uploads it to TestPyPI and
-  checks that the TestPyPI install runs the quanvolution example. See the
+  checks that the TestPyPI install runs the quanvolution example; final versions
+  tagged on `master` then go to PyPI. See the
   [release process](https://yeray142.github.io/hanai/releasing.html).
 
 ## Project layout
@@ -249,7 +252,8 @@ hanai/
 ├── encoders/     FRQI, NEQR, angle and amplitude encoders (ImageEncoder interface)
 ├── operations/   geometric transformations, QHED edge detection, register helpers
 ├── qnn/          BaseQNN
-└── layers/       QuanvolutionalLayer
+├── layers/       QuanvolutionalLayer
+└── resources/    qubit, depth and gate counts
 examples/         quanvolution_mnist.py
 tests/            pytest suite (including API and docs-snippet checks)
 docs/             Sphinx sources

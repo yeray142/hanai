@@ -10,6 +10,18 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added
+
+- `hanai.resources`: qubit, depth and gate counts for any encoder
+  (`encoder_resources`) or quantum function (`circuit_resources`), decomposed into
+  single-qubit gates and `CNOT` by default; `compare_encoders` and `resource_table`
+  for side-by-side Markdown tables.
+- Docs: a "Resource counts" guide with comparison tables of every encoder on 4x4 and
+  8x8 images, kept in sync with the code by `tests/resources/test_docs_tables.py`.
+- Release workflow: a `publish-pypi` job uploads to PyPI (trusted publishing,
+  environment `pypi`) when a final `vX.Y.Z` tag is on `master` and the TestPyPI check
+  passed. Tags on `dev` and pre-release tags stop at TestPyPI.
+
 ## [0.0.2] - 2026-12-05
 
 Alpha v0.0.2, "tidy the alpha": no new algorithms, a cleaner public API and the

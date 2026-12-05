@@ -1,0 +1,29 @@
+"""Resource counts for quantum image circuits: qubits, depth and gate counts.
+
+Use :func:`encoder_resources` to measure what an encoder costs for a given image,
+:func:`circuit_resources` for any quantum function, and :func:`compare_encoders` with
+:func:`resource_table` to put several encoders side by side.
+
+By default circuits are first decomposed into a hardware-like basis (single-qubit
+gates plus ``CNOT``, see :data:`DEFAULT_GATE_SET`), so the numbers are comparable
+between encoders that are written with very different high-level gates. Pass
+``decompose=False`` to count the gates as the encoder writes them.
+"""
+
+from .counts import (
+	DEFAULT_GATE_SET,
+	ResourceCount,
+	circuit_resources,
+	compare_encoders,
+	encoder_resources,
+	resource_table,
+)
+
+__all__ = [
+	"DEFAULT_GATE_SET",
+	"ResourceCount",
+	"circuit_resources",
+	"encoder_resources",
+	"compare_encoders",
+	"resource_table",
+]
