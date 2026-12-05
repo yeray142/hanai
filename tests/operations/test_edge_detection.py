@@ -41,7 +41,7 @@ def test_qhed_on_amplitude_encoding():
 
 
 def _classical_edges(img, direction):
-	img = img.numpy()
+	img = np.sin(np.pi * img.numpy() / 2)  # FRQI colour-qubit amplitude
 	h = np.zeros_like(img)
 	v = np.zeros_like(img)
 	h[:, :-1] = np.abs(img[:, :-1] - img[:, 1:])

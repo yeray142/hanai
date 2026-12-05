@@ -28,11 +28,10 @@ def frqi_position_registers(wires: Sequence) -> Tuple[list, list]:
 def neqr_position_registers(wires: Sequence, intensity_qubits: int = 8) -> Tuple[list, list]:
 	"""Return ``(row_wires, col_wires)`` for wires laid out as in :func:`hanai.encoders.neqr_embedding`.
 
-	``wires[:8]`` hold the intensity. ``neqr_embedding`` writes the column index ``j`` on the
-	next ``n`` wires and the row index ``i`` on the last ``n`` wires (both MSB first).
+	``wires[:intensity_qubits]`` hold the intensity. The rest is the big-endian, row-major
+	position register, so its first half is the row and its second half the column.
 	"""
-	col, row = _split(list(wires)[intensity_qubits:], "NEQR")
-	return row, col
+	return _split(list(wires)[intensity_qubits:], "NEQR")
 
 
 def image_side(num_position_wires: int) -> int:

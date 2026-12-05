@@ -8,7 +8,7 @@ permutation), and a final Hadamard on the ancilla leaves, on the ``ancilla = 1``
 amplitudes proportional to ``c_k - c_{k+1}`` for neighbouring pixels along that register.
 
 Because only position registers are touched, the circuit applies unchanged to FRQI
-states (post-select the colour qubit on ``|1>``, whose amplitudes are ``sin(theta) = pixel``)
+states (post-select the colour qubit on ``|1>``, whose amplitudes are ``sin(pi x / 2) / sqrt(N)``)
 and to amplitude-encoded images.
 """
 
@@ -73,7 +73,10 @@ def frqi_edge_detection(image: torch.Tensor, direction: str = "both", wrap: bool
 	Returns
 	-------
 	np.ndarray
-		``|I(y, x) - I(y, x+1)|`` (or the vertical analogue), same shape as ``image``.
+		``|s(y, x) - s(y, x+1)|`` (or the vertical analogue), same shape as ``image``, where
+		``s = sin(pi * I / 2)`` is the colour-qubit amplitude FRQI stores for each pixel. ``s``
+		is monotone in ``I`` and equals it at 0 and 1, so a step between black and white
+		gives an edge strength of exactly 1.
 	"""
 	if direction not in ("horizontal", "vertical", "both"):
 		raise ValueError(f"direction must be 'horizontal', 'vertical' or 'both', got {direction!r}")
@@ -103,7 +106,7 @@ def frqi_edge_detection(image: torch.Tensor, direction: str = "both", wrap: bool
 		return qml.probs(wires=[wires[0], ancilla, *rows, *cols])
 
 	probs = np.asarray(circuit()).reshape(2, 2, side, side)
-	# Amplitude on |colour=1, ancilla=1, pos> is (p_k - p_{k+1}) / (2 sqrt(N)).
+	# Amplitude on |colour=1, ancilla=1, pos> is (s_k - s_{k+1}) / (2 sqrt(N)), s = sin(pi x / 2).
 	edges = np.sqrt(np.clip(4 * num_pixels * probs[1, 1], 0.0, None))
 	if not wrap:
 		if direction == "horizontal":

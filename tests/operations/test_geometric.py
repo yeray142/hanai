@@ -11,7 +11,7 @@ from hanai.operations import (
 
 # Distinct, asymmetric 4x4 image so every transformation gives a different state.
 IMAGE = torch.arange(16, dtype=torch.float64).reshape(4, 4) / 15.0
-# NEQR stores int(p * 255); use exact multiples of 1/255 and a 4x4 image.
+# NEQR stores round(p * 255); use exact multiples of 1/255.
 NEQR_IMAGE = torch.arange(16, dtype=torch.float64).reshape(4, 4) * 16 / 255.0
 
 CASES = [
@@ -80,6 +80,6 @@ def test_non_square_registers_rejected():
 
 def test_register_helpers():
 	assert frqi_position_registers([0, 1, 2, 3, 4]) == ([1, 2], [3, 4])
-	assert neqr_position_registers(list(range(12))) == ([10, 11], [8, 9])
+	assert neqr_position_registers(list(range(12))) == ([8, 9], [10, 11])
 	with pytest.raises(ValueError):
 		frqi_position_registers([0, 1, 2, 3])
