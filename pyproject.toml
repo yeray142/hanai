@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hanai"
+version = "0.0.1"
+description = "Quantum Computer Vision Library"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "yeray142", email = "yeray.cordero@autonoma.cat" }]
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    "numpy>=2.0",
+    "torch>=2.8",
+    "pennylane>=0.43",
+]
+
+[project.optional-dependencies]
+lightning = ["pennylane-lightning>=0.43"]
+test = ["pytest>=8", "pennylane-lightning>=0.43"]
+docs = ["sphinx>=8", "sphinx-rtd-theme>=3"]
+examples = ["torchvision"]
+dev = ["hanai[test,docs,lightning]"]
+
+[project.urls]
+Homepage = "https://github.com/yeray142/hanai"
+Documentation = "https://yeray142.github.io/hanai/"
+
+[tool.setuptools.packages.find]
+include = ["hanai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
