@@ -1,0 +1,45 @@
+"""Angle encoding: one qubit per pixel."""
+
+from __future__ import annotations
+
+from typing import Any, Sequence
+
+import numpy as np
+import pennylane as qml
+
+from .base import ImageEncoder, ImageShape
+
+
+class AngleEncoder(ImageEncoder):
+	"""Rotate one qubit per pixel by ``pi * x``.
+
+	Each wire ends in ``cos(pi x/2)|0> + sin(pi x/2)|1>`` (up to a phase for ``"X"``),
+	so ``<Z> = cos(pi x)`` and decoding is ``x = arccos(<Z>) / pi``. Uses as many
+	wires as pixels, so it suits small images, patches or pooled features.
+	Differentiable in every interface.
+	"""
+
+	_GATES = {"X": qml.RX, "Y": qml.RY}
+
+	def __init__(self, rotation: str = "Y"):
+		if rotation not in self._GATES:
+			raise ValueError(f"rotation must be one of {sorted(self._GATES)}, got {rotation!r}.")
+		self.rotation = rotation
+
+	def num_wires(self, image_shape: ImageShape) -> int:
+		return self._num_pixels(image_shape)
+
+	def encode(self, image: Any, wires: Sequence) -> None:
+		qml.AngleEmbedding(np.pi * qml.math.flatten(image), wires=wires, rotation=self.rotation)
+
+	def measure(self, wires: Sequence):
+		return [qml.expval(qml.PauliZ(w)) for w in wires]
+
+	def decode(self, result: Any, image_shape: ImageShape) -> np.ndarray:
+		z = np.clip(self._to_numpy(result).reshape(-1), -1.0, 1.0)
+		return (np.arccos(z) / np.pi).reshape(image_shape)
+
+
+def angle_embedding(image: Any, wires: Sequence, rotation: str = "Y") -> None:
+	"""Functional form of :class:`AngleEncoder`."""
+	AngleEncoder(rotation)(image, wires)

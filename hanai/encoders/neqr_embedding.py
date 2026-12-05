@@ -1,72 +1,65 @@
-import math
-from typing import Tuple, Union
+"""NEQR: Novel Enhanced Quantum Representation (Zhang et al., 2013)."""
 
-import torch
+from __future__ import annotations
 
+from typing import Any, Sequence
+
+import numpy as np
 import pennylane as qml
 
+from .base import ImageEncoder, ImageShape, bits
 
-def neqr_embedding(image: torch.Tensor, wires: Union[Tuple, list]):
-	""" Encodes an image into a quantum state using the NEQR embedding.
 
-	Parameters
-	----------
-	image : torch.Tensor
-		A 2 or 3-dimensional PyTorch tensor of shape (C, H, W) or (H, W) representing the image to be embedded.
-	wires : Union[Tuple[int], list[int]]
-		A tuple or list of qubit indices. The first qubit is the target qubit, and the remaining qubits are used for position encoding.
+class NEQREncoder(ImageEncoder):
+	"""Encode each quantised pixel intensity in a ``q``-qubit basis register.
 
-	Returns
-	-------
-	None
+	The prepared state is
+
+	.. math::
+
+		|I\\rangle = \\frac{1}{\\sqrt{2^n}} \\sum_k |v_k\\rangle |k\\rangle,
+		\\qquad v_k = \\mathrm{round}\\left(x_k (2^q - 1)\\right).
+
+	Wire layout: ``wires[:q]`` is the intensity register (most significant bit
+	first), ``wires[q:]`` is the big-endian position register
+	(``ceil(log2(num_pixels))`` qubits). For a ``2^m x 2^m`` image this is the
+	usual NEQR layout of ``m`` row qubits followed by ``m`` column qubits.
+
+	NEQR is a basis encoding, so it is not differentiable with respect to pixels.
+	Decoding is exact from any measurement that keeps one shot per pixel.
 	"""
-	# Calculate the required parameters
-	image_size = image.shape[0]
-	n = int(math.log2(image_size))
-	q = 8
 
-	# Verify wire count
-	required_qubits = 2*n + q
-	if len(wires) != required_qubits:
-		raise ValueError(f"Need {required_qubits} wires, but got {len(wires)}.")
+	differentiable = False
 
-	# Apply Hadamard gates to position qubits
-	for i in range(q, q + 2*n):
-		qml.Hadamard(wires=wires[i])
+	def __init__(self, intensity_bits: int = 8):
+		if not isinstance(intensity_bits, int) or intensity_bits < 1:
+			raise ValueError("intensity_bits must be a positive integer.")
+		self.q = intensity_bits
 
-	# For each pixel position
-	for i in range(image_size):
-		for j in range(image_size):
-			# Convert positions to binary
-			pos_x = format(i, f'0{n}b')
-			pos_y = format(j, f'0{n}b')
-			# Convert intensity to 8-bit binary
-			intensity = format(int(image[i, j] * 255), '08b')
+	def num_wires(self, image_shape: ImageShape) -> int:
+		return self.q + self._position_qubits(image_shape)
 
-			# Position encoding for y-coordinate
-			for k in range(n):
-				if pos_y[k] == '0':
-					qml.PauliX(wires=wires[q + k])
+	def encode(self, image: Any, wires: Sequence) -> None:
+		intensity, position = wires[: self.q], wires[self.q:]
+		n = len(position)
+		levels = 2 ** self.q - 1
+		values = np.rint(self._to_numpy(qml.math.flatten(image)) * levels).astype(int)
 
-			# Position encoding for x-coordinate
-			for k in range(n):
-				if pos_x[k] == '0':
-					qml.PauliX(wires=wires[q + n + k])
+		for wire in position:
+			qml.Hadamard(wires=wire)
+		for k, value in enumerate(values):
+			ctrl = bits(k, n)
+			for b, bit in enumerate(bits(int(value), self.q)):
+				if bit:
+					qml.MultiControlledX(wires=[*position, intensity[b]], control_values=ctrl)
 
-			# Intensity encoding
-			control_wires = []
-			for k in range(2 * n):
-				control_wires.append(q + k)
+	def decode(self, result: Any, image_shape: ImageShape) -> np.ndarray:
+		probs = self._to_numpy(result).reshape(2 ** self.q, -1)  # [intensity, position]
+		n_pix = self._num_pixels(image_shape)
+		values = np.argmax(probs[:, :n_pix], axis=0)
+		return (values / (2 ** self.q - 1)).reshape(image_shape)
 
-			intensity = intensity[::-1]
-			for k in range(q):
-				if intensity[k] != '0':
-					qml.MultiControlledX(wires=(*control_wires, wires[k]))
 
-			# Uncompute position encoding
-			for k in range(n):
-				if pos_y[k] == '0':
-					qml.PauliX(wires=wires[q + k])
-			for k in range(n):
-				if pos_x[k] == '0':
-					qml.PauliX(wires=wires[q + n + k])
+def neqr_embedding(image: Any, wires: Sequence, intensity_bits: int = 8) -> None:
+	"""Functional form of :class:`NEQREncoder`: ``NEQREncoder(intensity_bits)(image, wires)``."""
+	NEQREncoder(intensity_bits)(image, wires)
