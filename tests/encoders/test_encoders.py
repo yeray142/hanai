@@ -88,7 +88,7 @@ def test_round_trip_with_torch_input(name):
 	np.testing.assert_allclose(restored, expected(encoder, image), atol=1e-6)
 
 
-@pytest.mark.parametrize("name", ["frqi", "neqr", "amplitude"])
+@pytest.mark.parametrize("name", ["frqi", "neqr", "amplitude", "angle"])
 def test_shot_based_round_trip(name):
 	encoder = ENCODERS[name]
 	image = random_image((4, 4), seed=2)

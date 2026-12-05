@@ -15,7 +15,7 @@ classical machine learning together for images: quantum image encoders, quantum 
 operations, and quantum neural network layers that plug into PyTorch models.
 
 It is built on [PennyLane](https://pennylane.ai) and [PyTorch](https://pytorch.org).
-Hanai is in early development (version 0.0.2, alpha): the API may still change. See the
+Hanai is in beta (version 0.1.0): the API may still change between minor versions until 1.0. See the
 [changelog](https://github.com/yeray142/hanai/blob/dev/CHANGELOG.md) for what changed and the
 [roadmap](https://yeray142.github.io/hanai/roadmap.html) for what comes next.
 
@@ -34,15 +34,13 @@ Hanai is in early development (version 0.0.2, alpha): the API may still change. 
 
 ## Installation
 
-Hanai needs Python 3.11 or newer. Alpha releases go to TestPyPI (dependencies come from
-PyPI):
+Hanai needs Python 3.11 or newer. Install it from PyPI:
 
 ```bash
-pip install --index-url https://test.pypi.org/simple/ \
-            --extra-index-url https://pypi.org/simple/ hanai
+pip install hanai
 ```
 
-The first PyPI release is planned for Beta v0.1. To install from the repository:
+To install from the repository:
 
 ```bash
 git clone https://github.com/yeray142/hanai.git
@@ -257,7 +255,7 @@ make html        # output in docs/_build/html
 
 ```
 hanai/
-├── encoders/     FRQI, NEQR, angle and amplitude encoders (ImageEncoder interface)
+├── encoders/     grey-scale and colour encoders (ImageEncoder interface), state_to_image
 ├── operations/   geometric transformations, QHED edge detection, register helpers
 ├── qnn/          BaseQNN
 ├── layers/       QuanvolutionalLayer
@@ -274,8 +272,8 @@ Each version has one theme (full plan in the
 
 | Version | Theme |
 |---------|-------|
-| 0.0.2 (this release) | Tidy the alpha: public API, docs, changelog, TestPyPI, coverage |
-| 0.1 | More image representations (MCQI, NCQI, GQIR, Real Ket, ...), colour and batches, resource counts; first PyPI release |
+| 0.0.2 | Tidy the alpha: public API, docs, changelog, TestPyPI, coverage |
+| 0.1 (this release) | More image representations (MCQI, NCQI, GQIR, Real Ket, ...), colour and batches, resource counts; first PyPI release |
 | 0.2 | Quantum image processing: translation, scaling, QFT and wavelets, filtering, QSobel |
 | 0.3 | Image analysis and security: morphology, segmentation, matching, watermarking |
 | 0.4 | Quantum neural layers: QCNN, QCCNN, re-uploading, tensor-network classifiers |

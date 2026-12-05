@@ -13,7 +13,7 @@ built on `PennyLane <https://pennylane.ai>`_ and `PyTorch <https://pytorch.org>`
 
 .. note::
 
-   Hanai is in alpha (version |release|). The API may change between releases until
+   Hanai is in beta (version |release|). The API may change between releases until
    1.0; every change is listed in the :doc:`changelog`. See the :doc:`roadmap` for
    what each version adds.
 
