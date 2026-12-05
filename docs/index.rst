@@ -12,6 +12,7 @@ Welcome to hanai's documentation!
 
    encoders
    operations
+   layers
 
 Indices and tables
 ==================
