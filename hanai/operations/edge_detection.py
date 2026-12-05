@@ -1,0 +1,113 @@
+"""Quantum Hadamard Edge Detection (QHED).
+
+Implements the QHED scheme of Yao et al., "Quantum Image Processing and Its Application to
+Edge Detection: Theory and Experiment", Phys. Rev. X 7, 031041 (2017), in its
+single-ancilla form: the ancilla is put in ``|+>`` as the least significant bit of a
+position register, the combined register is decremented by one (a cyclic amplitude
+permutation), and a final Hadamard on the ancilla leaves, on the ``ancilla = 1`` branch,
+amplitudes proportional to ``c_k - c_{k+1}`` for neighbouring pixels along that register.
+
+Because only position registers are touched, the circuit applies unchanged to FRQI
+states (post-select the colour qubit on ``|1>``, whose amplitudes are ``sin(theta) = pixel``)
+and to amplitude-encoded images.
+"""
+
+from typing import Sequence
+
+import numpy as np
+import pennylane as qml
+import torch
+
+from hanai.encoders import frqi_embedding
+
+from .registers import frqi_position_registers
+
+
+def decrement(wires: Sequence):
+	"""Cyclic decrement ``|k> -> |k - 1 mod 2^m>`` of the register ``wires`` (MSB first).
+
+	Bit ``i`` flips exactly when every less significant bit is 0, so the circuit is one
+	(multi-)controlled X per qubit, conditioned on zeros, applied from MSB down to LSB.
+	"""
+	wires = list(wires)
+	for i in range(len(wires) - 1):
+		lower = wires[i + 1:]
+		qml.MultiControlledX(wires=[*lower, wires[i]], control_values=[0] * len(lower))
+	qml.PauliX(wires=wires[-1])
+
+
+def qhed(position_wires: Sequence, ancilla):
+	"""Apply single-ancilla QHED along the axis indexed by ``position_wires``.
+
+	Parameters
+	----------
+	position_wires : Sequence
+		The register whose neighbouring values are differenced: the column register for
+		horizontal gradients (vertical edges), the row register for vertical gradients.
+	ancilla
+		A fresh wire in ``|0>``. On the ``ancilla = 1`` branch the amplitude at position
+		``k`` is ``(c_k - c_{k+1 mod N}) / 2``; the last position wraps around.
+	"""
+	qml.Hadamard(wires=ancilla)
+	decrement([*position_wires, ancilla])
+	qml.Hadamard(wires=ancilla)
+
+
+def frqi_edge_detection(image: torch.Tensor, direction: str = "both", wrap: bool = False) -> np.ndarray:
+	"""Detect edges in a square grayscale image with FRQI encoding and QHED.
+
+	Simulates the circuit exactly on ``default.qubit`` and reconstructs the gradient
+	magnitude from the outcome probabilities of ``colour = 1, ancilla = 1``.
+
+	Parameters
+	----------
+	image : torch.Tensor
+		Square ``(2^n, 2^n)`` tensor with values in ``[0, 1]``.
+	direction : str
+		``"horizontal"`` (differences along x, finds vertical edges), ``"vertical"``
+		(differences along y) or ``"both"`` (maximum of the two).
+	wrap : bool
+		Keep the cyclic difference between the last and first pixel of each line. By
+		default that boundary column/row is set to 0.
+
+	Returns
+	-------
+	np.ndarray
+		``|I(y, x) - I(y, x+1)|`` (or the vertical analogue), same shape as ``image``.
+	"""
+	if direction not in ("horizontal", "vertical", "both"):
+		raise ValueError(f"direction must be 'horizontal', 'vertical' or 'both', got {direction!r}")
+	if direction == "both":
+		return np.maximum(
+			frqi_edge_detection(image, "horizontal", wrap),
+			frqi_edge_detection(image, "vertical", wrap),
+		)
+
+	side = image.shape[-1]
+	if image.dim() != 2 or image.shape[0] != side or side < 2 or side & (side - 1):
+		raise ValueError(f"image must be square with a power-of-two side >= 2, got {tuple(image.shape)}")
+	n = int(np.log2(side))
+	num_pixels = side * side
+
+	wires = list(range(1 + 2 * n))
+	ancilla = len(wires)
+	rows, cols = frqi_position_registers(wires)
+	axis_wires = cols if direction == "horizontal" else rows
+
+	dev = qml.device("default.qubit", wires=len(wires) + 1)
+
+	@qml.qnode(dev)
+	def circuit():
+		frqi_embedding(image, wires)
+		qhed(axis_wires, ancilla)
+		return qml.probs(wires=[wires[0], ancilla, *rows, *cols])
+
+	probs = np.asarray(circuit()).reshape(2, 2, side, side)
+	# Amplitude on |colour=1, ancilla=1, pos> is (p_k - p_{k+1}) / (2 sqrt(N)).
+	edges = np.sqrt(np.clip(4 * num_pixels * probs[1, 1], 0.0, None))
+	if not wrap:
+		if direction == "horizontal":
+			edges[:, -1] = 0.0
+		else:
+			edges[-1, :] = 0.0
+	return edges

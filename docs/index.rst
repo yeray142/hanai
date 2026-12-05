@@ -11,6 +11,7 @@ Welcome to hanai's documentation!
    :caption: Contents:
 
    encoders
+   operations
 
 Indices and tables
 ==================
