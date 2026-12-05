@@ -61,6 +61,19 @@ class ImageEncoder(ABC):
 		"""Rebuild an image of ``image_shape`` from the result of :meth:`measure`."""
 
 	def __call__(self, image: Any, wires: Sequence) -> None:
+		"""Validate ``image`` and ``wires``, then queue the encoding gates.
+
+		Args:
+			image: One unbatched image with values in ``[0, 1]`` (NumPy array, torch
+				tensor, nested list, or any array PennyLane understands).
+			wires: Exactly :meth:`num_wires` wires, laid out as the encoder's class
+				docstring describes.
+
+		Raises:
+			ValueError: If pixel values fall outside ``[0, 1]``, the image is empty,
+				or the number of wires is wrong.
+			TypeError: If ``image`` is not an array type PennyLane supports.
+		"""
 		image = self._validate(image)
 		wires = list(wires)
 		required = self.num_wires(tuple(qml.math.shape(image)))
@@ -100,6 +113,6 @@ class ImageEncoder(ABC):
 		return np.asarray(qml.math.to_numpy(result), dtype=float)
 
 
-def bits(value: int, width: int) -> list[int]:
-	"""Big-endian bit list of ``value``."""
+def _bits(value: int, width: int) -> list[int]:
+	"""Big-endian bit list of ``value`` (internal helper)."""
 	return [(value >> (width - 1 - k)) & 1 for k in range(width)]

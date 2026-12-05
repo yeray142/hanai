@@ -7,7 +7,7 @@ from typing import Any, Sequence
 import numpy as np
 import pennylane as qml
 
-from .base import ImageEncoder, ImageShape, bits
+from .base import ImageEncoder, ImageShape, _bits
 
 
 class FRQIEncoder(ImageEncoder):
@@ -40,7 +40,7 @@ class FRQIEncoder(ImageEncoder):
 		for wire in position:
 			qml.Hadamard(wires=wire)
 		for k in range(qml.math.shape(angles)[0]):
-			qml.ctrl(qml.RY(angles[k], wires=colour), control=position, control_values=bits(k, n))
+			qml.ctrl(qml.RY(angles[k], wires=colour), control=position, control_values=_bits(k, n))
 
 	def decode(self, result: Any, image_shape: ImageShape) -> np.ndarray:
 		probs = self._to_numpy(result).reshape(2, -1)  # [colour, position]

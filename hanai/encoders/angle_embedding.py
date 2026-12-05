@@ -17,6 +17,9 @@ class AngleEncoder(ImageEncoder):
 	so ``<Z> = cos(pi x)`` and decoding is ``x = arccos(<Z>) / pi``. Uses as many
 	wires as pixels, so it suits small images, patches or pooled features.
 	Differentiable in every interface.
+
+	Args:
+		rotation: ``"Y"`` (default, real amplitudes) or ``"X"``.
 	"""
 
 	_GATES = {"X": qml.RX, "Y": qml.RY}

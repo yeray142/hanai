@@ -7,7 +7,7 @@ from typing import Any, Sequence
 import numpy as np
 import pennylane as qml
 
-from .base import ImageEncoder, ImageShape, bits
+from .base import ImageEncoder, ImageShape, _bits
 
 
 class NEQREncoder(ImageEncoder):
@@ -27,6 +27,10 @@ class NEQREncoder(ImageEncoder):
 
 	NEQR is a basis encoding, so it is not differentiable with respect to pixels.
 	Decoding is exact from any measurement that keeps one shot per pixel.
+
+	Args:
+		intensity_bits: Number of qubits ``q`` in the intensity register, so pixel
+			values are quantised to ``2^q`` grey levels. Defaults to 8 (256 levels).
 	"""
 
 	differentiable = False
@@ -48,8 +52,8 @@ class NEQREncoder(ImageEncoder):
 		for wire in position:
 			qml.Hadamard(wires=wire)
 		for k, value in enumerate(values):
-			ctrl = bits(k, n)
-			for b, bit in enumerate(bits(int(value), self.q)):
+			ctrl = _bits(k, n)
+			for b, bit in enumerate(_bits(int(value), self.q)):
 				if bit:
 					qml.MultiControlledX(wires=[*position, intensity[b]], control_values=ctrl)
 

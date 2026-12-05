@@ -1,20 +1,23 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/_static/logo-dark.svg">
-    <img alt="Hanai: quantum computer vision" src="docs/_static/logo.svg" width="480">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yeray142/hanai/dev/docs/_static/logo-dark.svg">
+    <img alt="Hanai: quantum computer vision" src="https://raw.githubusercontent.com/yeray142/hanai/dev/docs/_static/logo.svg" width="480">
   </picture>
 </p>
 
 # Hanai
 
 [![tests](https://github.com/yeray142/hanai/actions/workflows/tests.yml/badge.svg?branch=dev)](https://github.com/yeray142/hanai/actions/workflows/tests.yml)
+[![docs](https://github.com/yeray142/hanai/actions/workflows/docs.yml/badge.svg?branch=dev)](https://yeray142.github.io/hanai/)
 
 Hanai is a Python library for quantum computer vision. It brings quantum computing and
 classical machine learning together for images: quantum image encoders, quantum image
 operations, and quantum neural network layers that plug into PyTorch models.
 
 It is built on [PennyLane](https://pennylane.ai) and [PyTorch](https://pytorch.org).
-Hanai is in early development (version 0.0.1, alpha): the API may still change.
+Hanai is in early development (version 0.0.2, alpha): the API may still change. See the
+[changelog](https://github.com/yeray142/hanai/blob/dev/CHANGELOG.md) for what changed and the
+[roadmap](https://yeray142.github.io/hanai/roadmap.html) for what comes next.
 
 ## Features
 
@@ -28,8 +31,15 @@ Hanai is in early development (version 0.0.1, alpha): the API may still change.
 
 ## Installation
 
-Hanai needs Python 3.11 or newer. It is not on PyPI yet, so install it from the
-repository:
+Hanai needs Python 3.11 or newer. Alpha releases go to TestPyPI (dependencies come from
+PyPI):
+
+```bash
+pip install --index-url https://test.pypi.org/simple/ \
+            --extra-index-url https://pypi.org/simple/ hanai
+```
+
+The first PyPI release is planned for Beta v0.1. To install from the repository:
 
 ```bash
 git clone https://github.com/yeray142/hanai.git
@@ -50,9 +60,9 @@ Optional extras, defined in `pyproject.toml`:
 |--------------|------------------------------------------|--------------------------------|
 | `lightning`  | `pennylane-lightning` (faster simulator) | `pip install ".[lightning]"`   |
 | `examples`   | `torchvision`, for the MNIST example     | `pip install ".[examples]"`    |
-| `test`       | `pytest`, `pennylane-lightning`          | `pip install ".[test]"`        |
-| `docs`       | `sphinx`, `sphinx-rtd-theme`             | `pip install ".[docs]"`        |
-| `dev`        | everything in `test`, `docs`, `lightning`| `pip install -e ".[dev]"`      |
+| `test`       | `pytest`, `pytest-cov`, `pennylane-lightning` | `pip install ".[test]"`   |
+| `docs`       | `sphinx`, `sphinx-rtd-theme`, `myst-parser` | `pip install ".[docs]"`     |
+| `dev`        | `test`, `docs`, `lightning`, `build`, `twine` | `pip install -e ".[dev]"` |
 
 `pennylane-lightning` must have the same minor version as `pennylane` (for example
 0.45 with 0.45).
@@ -63,7 +73,7 @@ Optional extras, defined in `pyproject.toml`:
 git clone https://github.com/yeray142/hanai.git
 cd hanai
 pip install -e ".[dev]"
-pytest
+pytest --cov       # coverage report; CI requires at least 90%
 ```
 
 `requirements.txt` pins a known-good environment (PennyLane 0.45.1, PyTorch 2.15) if you
@@ -158,7 +168,7 @@ one broadcast circuit call. Inputs arrive batched, so index features with `x[...
 ```python
 import torch
 import pennylane as qml
-from hanai.qnn.base import BaseQNN
+from hanai.qnn import BaseQNN
 
 class SimpleQNN(BaseQNN):
     def _encoding_layer(self, x):
@@ -211,9 +221,9 @@ Other flags: `--n-train`, `--n-test`, `--epochs`, `--batch-size`, `--lr`, `--n-l
 
 ## Documentation
 
-API documentation is built with Sphinx from the docstrings (pages for encoders,
-operations and layers) and published at <https://yeray142.github.io/hanai/>. To build it
-locally:
+The documentation at <https://yeray142.github.io/hanai/> has installation notes, a
+quick start, a user guide for each subpackage, the full API reference, the examples, the
+roadmap, the changelog and the release process. To build it locally:
 
 ```bash
 pip install -e ".[docs]"
@@ -223,10 +233,14 @@ make html        # output in docs/_build/html
 
 ## Continuous integration
 
-- `tests.yml` runs `pytest` on Python 3.11 and 3.13 for every push to `master` and `dev`
-  and for every pull request.
-- `docs.yml` builds the Sphinx docs and deploys them to the `gh-pages` branch on every
-  push to `master`.
+- `tests.yml` runs `pytest` with coverage on Python 3.11 and 3.13 for every push to
+  `master` and `dev` and for every pull request. The coverage table goes to the job
+  summary, and the run fails below 90%.
+- `docs.yml` builds the Sphinx docs with warnings as errors on every push and pull
+  request, and deploys them to the `gh-pages` branch on pushes to `master`.
+- `release.yml` runs on `v*` tags: it builds the package, uploads it to TestPyPI and
+  checks that the TestPyPI install runs the quanvolution example. See the
+  [release process](https://yeray142.github.io/hanai/releasing.html).
 
 ## Project layout
 
@@ -237,21 +251,37 @@ hanai/
 ├── qnn/          BaseQNN
 └── layers/       QuanvolutionalLayer
 examples/         quanvolution_mnist.py
-tests/            pytest suite
+tests/            pytest suite (including API and docs-snippet checks)
 docs/             Sphinx sources
 ```
 
 ## Roadmap
 
-- **Qiskit support is not available yet.** Every circuit currently runs on PennyLane
-  devices. A Qiskit backend is planned.
-- More quantum layers and complete model architectures.
+Each version has one theme (full plan in the
+[docs](https://yeray142.github.io/hanai/roadmap.html)):
+
+| Version | Theme |
+|---------|-------|
+| 0.0.2 (this release) | Tidy the alpha: public API, docs, changelog, TestPyPI, coverage |
+| 0.1 | More image representations (MCQI, NCQI, GQIR, Real Ket, ...), colour and batches, resource counts; first PyPI release |
+| 0.2 | Quantum image processing: translation, scaling, QFT and wavelets, filtering, QSobel |
+| 0.3 | Image analysis and security: morphology, segmentation, matching, watermarking |
+| 0.4 | Quantum neural layers: QCNN, QCCNN, re-uploading, tensor-network classifiers |
+| 0.5 | Qiskit export, IBM hardware, noise models and error mitigation |
+| 0.6 | Quantum GANs, autoencoders, attention, quantum kernels |
+| 0.7 | Datasets and a reproducible benchmark suite |
+| 0.8, 0.9 | Hardening and release candidates |
+| 1.0.0 | Stable API |
+
+**Qiskit support is not available yet**: every circuit runs on PennyLane devices until
+v0.5.
 
 ## Contributing
 
 Contributions are welcome. Fork the repository, branch off `dev`, and open a pull request
-into `dev`. Please add tests and make sure `pytest` passes.
+into `dev`. Please add tests, make sure `pytest --cov` passes, and add a line under
+**Unreleased** in [CHANGELOG.md](https://github.com/yeray142/hanai/blob/dev/CHANGELOG.md).
 
 ## License
 
-Hanai is released under the MIT License. See [LICENSE](LICENSE) for details.
+Hanai is released under the MIT License. See [LICENSE](https://github.com/yeray142/hanai/blob/dev/LICENSE) for details.

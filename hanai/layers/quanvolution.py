@@ -5,7 +5,7 @@ import pennylane as qml
 import torch
 import torch.nn.functional as F
 
-from hanai.qnn.base import BaseQNN
+from hanai.qnn import BaseQNN
 
 
 class QuanvolutionalLayer(BaseQNN):
@@ -81,6 +81,11 @@ class QuanvolutionalLayer(BaseQNN):
             self.quantum_layer.requires_grad_(False)
 
     def weight_shapes(self) -> dict[str, tuple[int, ...]]:
+        """Parameter shape for the chosen ansatz.
+
+        ``(n_layers, n_qubits, 3)`` for ``"strongly_entangling"`` and
+        ``(n_layers, n_qubits)`` for ``"basic_entangler"``.
+        """
         if self.ansatz == "basic_entangler":
             return {"weights": (self.n_layers, self.n_qubits)}
         return {"weights": (self.n_layers, self.n_qubits, 3)}
@@ -98,6 +103,19 @@ class QuanvolutionalLayer(BaseQNN):
         return [qml.expval(qml.PauliZ(w)) for w in range(self.n_qubits)]
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Apply the quantum kernel to every patch of every image in the batch.
+
+        Args:
+            x: Tensor of shape ``(B, in_channels, H, W)`` with values in ``[0, 1]``.
+
+        Returns:
+            Tensor of shape ``(B, out_channels, H_out, W_out)`` with values in
+            ``[-1, 1]``, where ``out_channels = in_channels * kernel_size**2``.
+
+        Raises:
+            ValueError: If ``x`` is not 4-D or its channel count differs from
+                ``in_channels``.
+        """
         if x.dim() != 4 or x.shape[1] != self.in_channels:
             raise ValueError(
                 f"Expected input of shape (B, {self.in_channels}, H, W), got {tuple(x.shape)}"
@@ -116,6 +134,7 @@ class QuanvolutionalLayer(BaseQNN):
         return out.reshape(b, self.n_qubits, h_out, w_out)
 
     def extra_repr(self) -> str:
+        """Summary shown by ``print(layer)``."""
         return (
             f"in_channels={self.in_channels}, out_channels={self.out_channels}, "
             f"kernel_size={self.kernel_size}, stride={self.stride}, n_layers={self.n_layers}, "
