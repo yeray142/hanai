@@ -37,12 +37,18 @@ For an image of `N` pixels:
 | `NEQREncoder(q)`     | `q + ceil(log2 N)` | `q`-bit basis string, MSB first            | no  | Zhang, Lu, Gao, Wang, 2013 |
 | `AngleEncoder`       | `N`                | rotation `pi x` on its own qubit           | yes | standard QML feature map |
 | `AmplitudeEncoder`   | `ceil(log2 N)`     | amplitude `x / ||x||`                      | yes | QPIE, Yao et al., 2017 |
+| `GQIREncoder(q)`     | `q + ceil(log2 H) + ceil(log2 W)` | `q`-bit basis string at its true `(y, x)` | no | Jiang, Abd-El-Atty, Wang, 2015 |
+| `RealKetEncoder`     | `ceil(log2 H) + ceil(log2 W)` | amplitude `x / ||x||`, quadtree order | yes | Latorre, 2005 |
+| `QubitLatticeEncoder(c)` | `c N`          | angle `(pi/2) x` on its own qubit, `c` copies | yes | Venegas-Andraca, Bose, 2003 |
 
 Rules of thumb: amplitude encoding uses the fewest qubits but loses the overall
 brightness (pass `norm` to `decode`); FRQI adds one qubit and keeps each pixel's value
 independent; NEQR is exact and suits algorithms that compare or copy pixel values;
 angle encoding needs a qubit per pixel, so use it for patches or pooled features, as
-{class}`~hanai.layers.QuanvolutionalLayer` does.
+{class}`~hanai.layers.QuanvolutionalLayer` does. GQIR is NEQR for images whose sides
+are not powers of two; Real Ket is amplitude encoding in an order that makes image
+detail show up as entanglement between scales; the qubit lattice is the shallowest
+circuit of all (depth 1) when you can afford a qubit per pixel.
 
 State preparation is the expensive part of most quantum image algorithms: these
 reference circuits use one multi-controlled gate per pixel (FRQI) or per set bit
@@ -134,6 +140,91 @@ assert np.allclose(restored, image)
 
 An all-black image cannot be amplitude-encoded (there is nothing to normalise) and
 raises `ValueError`.
+
+## GQIR (any image size)
+
+```{math}
+|I\rangle = \frac{1}{\sqrt{2^{h+w}}} \sum_{y=0}^{H-1}\sum_{x=0}^{W-1} |v_{yx}\rangle|y\rangle|x\rangle,
+\qquad h = \lceil\log_2 H\rceil,\; w = \lceil\log_2 W\rceil
+```
+
+NEQR flattens the image into a single position register, so for a `3 x 5` image the
+row and column are mixed together. GQIR gives each axis its own register, so `|y>`
+and `|x>` are always the true coordinates, and positions outside the image stay
+black. On `2^m x 2^n` images this is INEQR; on `2^n x 2^n` images it prepares exactly
+the NEQR state. Images with more axes, such as `(C, H, W)`, get one register per axis.
+
+Wire layout: `wires[:q]` is the intensity register, then one big-endian register per
+axis. `registers(wires, shape)` splits a wire list for you:
+
+```python
+from hanai.encoders import GQIREncoder
+
+image = np.random.rand(3, 5)                        # 3 rows, 5 columns
+encoder = GQIREncoder(intensity_bits=4)
+wires = range(encoder.num_wires(image.shape))       # 4 + 2 row + 3 column = 9
+intensity, (rows, cols) = encoder.registers(wires, image.shape)
+
+@qml.qnode(qml.device("default.qubit"))
+def circuit(img):
+    encoder(img, wires)
+    return encoder.measure(wires)
+
+restored = encoder.decode(circuit(image), image.shape)
+assert np.allclose(restored, np.round(image * 15) / 15)
+```
+
+## Real Ket
+
+Real Ket stores the normalised pixels as amplitudes, like amplitude encoding, but in
+quadtree order: for a `2^n x 2^n` image, wires `2i` and `2i + 1` hold the row and
+column bit of level `i`, so each pair of qubits chooses a quadrant and the next pair
+zooms into it. The entanglement across the cut after the first `2i` wires measures
+how much detail lies below that scale, which is the basis of Latorre's image
+compression. Other sizes are padded per axis, and `wire_bits(shape)` lists which
+`(axis, bit)` each wire holds. As with amplitude encoding, pass `norm` to `decode`:
+
+```python
+from hanai.encoders import RealKetEncoder
+
+image = np.random.rand(4, 4)
+encoder = RealKetEncoder()
+print(encoder.wire_bits(image.shape))               # [(0, 1), (1, 1), (0, 0), (1, 0)]
+wires = range(encoder.num_wires(image.shape))
+
+@qml.qnode(qml.device("default.qubit"))
+def circuit(img):
+    encoder(img, wires)
+    return encoder.measure(wires)
+
+restored = encoder.decode(circuit(image), image.shape, norm=np.linalg.norm(image))
+assert np.allclose(restored, image)
+```
+
+## Qubit lattice
+
+Each pixel gets its own qubit in the state `cos(pi x/2)|0> + sin(pi x/2)|1>`, the same
+state as FRQI's colour qubit but with no position register. Preparation is one `RY`
+per qubit. One qubit only gives its pixel statistically, so `copies=c` stores `c`
+copies of the lattice and `decode` averages them: `c` copies at `s` shots behave like
+`c * s` shots. `lattice(wires, shape)` returns the wires shaped like the image, so
+neighbouring pixels are easy to address:
+
+```python
+from hanai.encoders import QubitLatticeEncoder
+
+image = np.random.rand(2, 3)
+encoder = QubitLatticeEncoder(copies=2)
+wires = range(encoder.num_wires(image.shape))       # 2 copies x 6 pixels = 12
+grid = encoder.lattice(wires, image.shape)          # grid[copy, y, x] -> wire
+
+@qml.qnode(qml.device("default.qubit"))
+def circuit(img):
+    encoder(img, wires)
+    return encoder.measure(wires)                   # one qml.probs per wire
+
+assert np.allclose(encoder.decode(circuit(image), image.shape), image)
+```
 
 ## Writing a new encoder
 

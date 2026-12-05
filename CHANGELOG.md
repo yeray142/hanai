@@ -10,6 +10,13 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added
+
+- Encoders `GQIREncoder` (NEQR for any image size, one position register per axis;
+  INEQR on `2^m x 2^n` images), `RealKetEncoder` (quadtree-ordered amplitude encoding)
+  and `QubitLatticeEncoder` (one qubit per pixel, optional copies), with functional
+  shortcuts `gqir_embedding`, `real_ket_embedding` and `qubit_lattice_embedding`.
+
 ## [0.0.2] - 2026-12-05
 
 Alpha v0.0.2, "tidy the alpha": no new algorithms, a cleaner public API and the

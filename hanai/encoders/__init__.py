@@ -10,6 +10,9 @@ from .angle_embedding import AngleEncoder, angle_embedding
 from .amplitude_embedding import AmplitudeEncoder, amplitude_embedding
 from .frqi_embedding import FRQIEncoder, frqi_embedding
 from .neqr_embedding import NEQREncoder, neqr_embedding
+from .gqir_embedding import GQIREncoder, gqir_embedding
+from .real_ket_embedding import RealKetEncoder, real_ket_embedding
+from .qubit_lattice_embedding import QubitLatticeEncoder, qubit_lattice_embedding
 
 __all__ = [
 	"ImageEncoder",
@@ -17,4 +20,7 @@ __all__ = [
 	"AmplitudeEncoder", "amplitude_embedding",
 	"FRQIEncoder", "frqi_embedding",
 	"NEQREncoder", "neqr_embedding",
+	"GQIREncoder", "gqir_embedding",
+	"RealKetEncoder", "real_ket_embedding",
+	"QubitLatticeEncoder", "qubit_lattice_embedding",
 ]
