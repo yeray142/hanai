@@ -19,9 +19,9 @@ records what actually shipped.
 | Version | Stage  | Theme                                    | Status          |
 |---------|--------|------------------------------------------|-----------------|
 | 0.0.1   | Alpha  | First encoders, operations, QNN layer    | Done            |
-| 0.0.2   | Alpha  | Tidy the alpha: API, docs, release tooling | **This release** |
-| 0.1     | Beta   | Representations and core API             | Next            |
-| 0.2     | Beta   | Quantum image processing                 | Planned         |
+| 0.0.2   | Alpha  | Tidy the alpha: API, docs, release tooling | Done          |
+| 0.1     | Beta   | Representations and core API             | **This release** |
+| 0.2     | Beta   | Quantum image processing                 | Next            |
 | 0.3     | Beta   | Image analysis and security              | Planned         |
 | 0.4     | Beta   | Quantum neural layers                    | Planned         |
 | 0.5     | Beta   | Backends, hardware and noise (Qiskit, IBM) | Planned       |
@@ -40,7 +40,7 @@ records what actually shipped.
   MNIST example.
 - `pyproject.toml` packaging, pytest CI on Python 3.11 and 3.13, Sphinx docs.
 
-## Alpha v0.0.2: tidy the alpha (this release)
+## Alpha v0.0.2: tidy the alpha (done)
 
 | Category  | Deliverables |
 |-----------|--------------|
@@ -50,7 +50,7 @@ records what actually shipped.
 
 **Done when:** `pip install hanai` from TestPyPI runs the quanvolution example.
 
-## Beta v0.1: representations and core API
+## Beta v0.1: representations and core API (this release)
 
 | Category  | Deliverables |
 |-----------|--------------|
@@ -62,6 +62,10 @@ records what actually shipped.
 
 **Done when:** each encoder round-trips (encode then decode) on 4x4 and 8x8 test
 images within tolerance. First PyPI release and first `dev` to `master` merge.
+
+Shipped as planned. The gate is `tests/encoders/test_release_gate.py`. Batches use
+parameter broadcasting, so the basis encodings (NEQR, GQIR, NCQI) encode one image at a
+time. Shot-based decoding is tested for every encoder.
 
 ## Beta v0.2: quantum image processing
 

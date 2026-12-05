@@ -10,6 +10,13 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-05
+
+Beta v0.1, "representations and core API": the first beta, the first release on PyPI
+and the first merge of `dev` into `master`. Ten encoders now share one interface
+(seven of them encode batches), with resource counts and a release gate: every encoder
+round-trips on 4x4 and 8x8 images. No breaking changes from 0.0.2.
+
 ### Added
 
 - Encoders `GQIREncoder` (NEQR for any image size, one position register per axis;
@@ -41,6 +48,13 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 - Release workflow: a `publish-pypi` job uploads to PyPI (trusted publishing,
   environment `pypi`) when a final `vX.Y.Z` tag is on `master` and the TestPyPI check
   passed. Tags on `dev` and pre-release tags stop at TestPyPI.
+
+### Changed
+
+- Version 0.1.0; the package classifier is now "Development Status :: 4 - Beta".
+- Installation docs and README point at PyPI (`pip install hanai`); TestPyPI stays
+  available for release candidates.
+- The angle encoder joins the shot-based round-trip tests.
 
 ## [0.0.2] - 2026-12-05
 
@@ -99,6 +113,7 @@ First alpha on `dev`. Covers the original 2025 work and pull requests #4 to #8.
 - `pyproject.toml` packaging (Python 3.11+, PennyLane 0.43+, PyTorch 2.8+), pytest CI
   on Python 3.11 and 3.13, Sphinx docs, README and logo.
 
-[Unreleased]: https://github.com/yeray142/hanai/compare/v0.0.2...dev
+[Unreleased]: https://github.com/yeray142/hanai/compare/v0.1.0...dev
+[0.1.0]: https://github.com/yeray142/hanai/compare/v0.0.2...v0.1.0
 [0.0.2]: https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/yeray142/hanai/tree/v0.0.1

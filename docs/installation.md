@@ -3,19 +3,24 @@
 Hanai needs Python 3.11 or newer. Its core dependencies are `numpy>=2.0`,
 `torch>=2.8` and `pennylane>=0.43`.
 
+## From PyPI
+
+Releases from 0.1.0 are on [PyPI](https://pypi.org/project/hanai/):
+
+```bash
+pip install hanai
+```
+
 ## From TestPyPI (pre-releases)
 
-Alpha releases are uploaded to [TestPyPI](https://test.pypi.org/project/hanai/) from
-version 0.0.2. TestPyPI does not host Hanai's dependencies, so point pip at PyPI for
-those:
+Every tag, including release candidates, is also uploaded to
+[TestPyPI](https://test.pypi.org/project/hanai/). TestPyPI does not host Hanai's
+dependencies, so point pip at PyPI for those:
 
 ```bash
 pip install --index-url https://test.pypi.org/simple/ \
             --extra-index-url https://pypi.org/simple/ hanai
 ```
-
-The first release on the main PyPI index is planned for Beta v0.1 (see the
-{doc}`roadmap`).
 
 ## From source
 
