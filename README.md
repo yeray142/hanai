@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/_static/logo-dark.svg">
+    <img alt="Hanai: quantum computer vision" src="docs/_static/logo.svg" width="480">
+  </picture>
+</p>
+
 # Hanai
 
 [![tests](https://github.com/yeray142/hanai/actions/workflows/tests.yml/badge.svg?branch=dev)](https://github.com/yeray142/hanai/actions/workflows/tests.yml)
