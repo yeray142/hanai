@@ -27,6 +27,15 @@ Encoders
 .. autoclass:: hanai.encoders.AmplitudeEncoder
    :members: num_wires, encode, decode
 
+.. autoclass:: hanai.encoders.GQIREncoder
+   :members: num_wires, registers, encode, decode
+
+.. autoclass:: hanai.encoders.RealKetEncoder
+   :members: num_wires, wire_bits, encode, decode
+
+.. autoclass:: hanai.encoders.QubitLatticeEncoder
+   :members: num_wires, lattice, encode, measure, decode
+
 Functional shortcuts
 --------------------
 
@@ -37,3 +46,6 @@ not need :meth:`~hanai.encoders.ImageEncoder.decode`.
 .. autofunction:: hanai.encoders.neqr_embedding
 .. autofunction:: hanai.encoders.angle_embedding
 .. autofunction:: hanai.encoders.amplitude_embedding
+.. autofunction:: hanai.encoders.gqir_embedding
+.. autofunction:: hanai.encoders.real_ket_embedding
+.. autofunction:: hanai.encoders.qubit_lattice_embedding
