@@ -12,6 +12,10 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 
 ### Added
 
+- Encoders `GQIREncoder` (NEQR for any image size, one position register per axis;
+  INEQR on `2^m x 2^n` images), `RealKetEncoder` (quadtree-ordered amplitude encoding)
+  and `QubitLatticeEncoder` (one qubit per pixel, optional copies), with functional
+  shortcuts `gqir_embedding`, `real_ket_embedding` and `qubit_lattice_embedding`.
 - Colour image encoders in `hanai.encoders`: `MCQIEncoder` (MCQI), `NCQIEncoder` (NCQI)
   and `QSMCEncoder` (QSMC & QSNC), with functional shortcuts, round-trip tests on
   4x4 and 8x8 RGB images, and a colour guide (`docs/guide/colour.md`).
