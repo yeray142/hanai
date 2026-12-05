@@ -103,7 +103,7 @@ results = compare_encoders(
 print(resource_table(results))
 ```
 
-The tables below compare every encoder on a typical grey-scale image, after
+The tables below compare every encoder on a typical grey-scale or colour image, after
 decomposition into single-qubit gates and `CNOT`. The test suite regenerates them, so
 they always match the code.
 
@@ -131,6 +131,17 @@ they always match the code.
 | `AngleEncoder()`     | 64     | 1      | 64     | 0             |
 <!-- /resource-table:8x8 -->
 
+**4x4 RGB image (3 channels, 16 pixels)**, for the colour encoders of {doc}`colour`:
+
+<!-- resource-table:rgb-4x4 -->
+| Encoder          | Qubits | Depth | Gates | 2-qubit gates |
+|------------------|--------|-------|-------|---------------|
+| `MCQIEncoder()`  | 7      | 7364  | 12422 | 4608          |
+| `NCQIEncoder(8)` | 28     | 26561 | 40494 | 14516         |
+| `NCQIEncoder(2)` | 10     | 6817  | 10388 | 3724          |
+| `QSMCEncoder()`  | 8      | 14570 | 24574 | 9120          |
+<!-- /resource-table:rgb-4x4 -->
+
 How to read them:
 
 - **Amplitude encoding** is the cheapest by far, in qubits and in gates, but it loses
@@ -142,6 +153,10 @@ How to read them:
   number of pixels. NEQR's cost also grows with the bit depth, because every set
   intensity bit adds a gate: `NEQREncoder(2)` costs about a quarter of the default
   8-bit encoder.
+- **Colour encoders** trade qubits for depth: MCQI keeps the three channels as angles
+  on three colour qubits, so it needs the fewest qubits, while NCQI stores each
+  channel as a basis string, so its qubit count grows with the bit depth. QSMC also
+  puts the coordinates in angles, so every pixel costs two controlled rotations.
 - **Angle encoding** has depth 1 but needs one qubit per pixel, so it only fits small
   patches, as in {class}`~hanai.layers.QuanvolutionalLayer`.
 

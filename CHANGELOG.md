@@ -20,7 +20,7 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
   single-qubit gates and `CNOT` by default; `compare_encoders` and `resource_table`
   for side-by-side Markdown tables.
 - Docs: a "Resource counts" guide with comparison tables of every encoder on 4x4 and
-  8x8 images, kept in sync with the code by `tests/resources/test_docs_tables.py`.
+  8x8 grey-scale images and a 4x4 RGB image, kept in sync with the code by `tests/resources/test_docs_tables.py`.
 - Release workflow: a `publish-pypi` job uploads to PyPI (trusted publishing,
   environment `pypi`) when a final `vX.Y.Z` tag is on `master` and the TestPyPI check
   passed. Tags on `dev` and pre-release tags stop at TestPyPI.

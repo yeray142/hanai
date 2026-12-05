@@ -4,7 +4,7 @@ To regenerate the tables after adding or changing an encoder, run::
 
     python tests/resources/test_docs_tables.py --write
 
-and add new encoders to ``DOC_ENCODERS`` below.
+and add new encoders to ``GREY_ENCODERS`` or ``COLOUR_ENCODERS`` below.
 """
 
 import re
@@ -13,20 +13,40 @@ from pathlib import Path
 
 import pytest
 
-from hanai.encoders import AmplitudeEncoder, AngleEncoder, FRQIEncoder, NEQREncoder
+from hanai.encoders import (
+	AmplitudeEncoder,
+	AngleEncoder,
+	FRQIEncoder,
+	MCQIEncoder,
+	NCQIEncoder,
+	NEQREncoder,
+	QSMCEncoder,
+)
 from hanai.resources import compare_encoders, resource_table
 
 PAGE = Path(__file__).resolve().parents[2] / "docs" / "guide" / "resources.md"
 
-# Encoders in the docs tables, by display name. Every grey-scale encoder belongs here.
-DOC_ENCODERS = {
+# Encoders in the docs tables, by display name. Every grey-scale encoder belongs in
+# GREY_ENCODERS and every colour (channel-first) encoder in COLOUR_ENCODERS.
+GREY_ENCODERS = {
 	"FRQIEncoder()": FRQIEncoder(),
 	"NEQREncoder(8)": NEQREncoder(8),
 	"NEQREncoder(2)": NEQREncoder(2),
 	"AmplitudeEncoder()": AmplitudeEncoder(),
 	"AngleEncoder()": AngleEncoder(),
 }
-SIZES = {"4x4": (4, 4), "8x8": (8, 8)}
+COLOUR_ENCODERS = {
+	"MCQIEncoder()": MCQIEncoder(),
+	"NCQIEncoder(8)": NCQIEncoder(8),
+	"NCQIEncoder(2)": NCQIEncoder(2),
+	"QSMCEncoder()": QSMCEncoder(),
+}
+# Table label -> (encoders, image shape). 8x8 RGB is left out: it takes about a minute.
+TABLES = {
+	"4x4": (GREY_ENCODERS, (4, 4)),
+	"8x8": (GREY_ENCODERS, (8, 8)),
+	"rgb-4x4": (COLOUR_ENCODERS, (3, 4, 4)),
+}
 
 
 def _pattern(label):
@@ -36,18 +56,19 @@ def _pattern(label):
 
 
 def render(label):
-	return resource_table(compare_encoders(DOC_ENCODERS, SIZES[label]))
+	encoders, shape = TABLES[label]
+	return resource_table(compare_encoders(encoders, shape))
 
 
 def write():
 	text = PAGE.read_text(encoding="utf-8")
-	for label in SIZES:
+	for label in TABLES:
 		text = _pattern(label).sub(lambda m: m.group(1) + render(label) + m.group(3), text)
 	PAGE.write_text(text, encoding="utf-8")
 
 
 @pytest.mark.skipif(not PAGE.is_file(), reason="docs folder not available")
-@pytest.mark.parametrize("label", list(SIZES))
+@pytest.mark.parametrize("label", list(TABLES))
 def test_docs_table_matches_code(label):
 	match = _pattern(label).search(PAGE.read_text(encoding="utf-8"))
 	assert match, f"markers for the {label} table are missing from {PAGE.name}"
@@ -62,5 +83,5 @@ if __name__ == "__main__":
 		write()
 		print(f"Updated {PAGE}")
 	else:
-		for label in SIZES:
+		for label in TABLES:
 			print(f"{label}:\n{render(label)}")
