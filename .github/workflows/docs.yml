@@ -10,16 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
 
     - name: Install Python
-      uses: actions/setup-python@v1
+      uses: actions/setup-python@v5
       with:
-        python-version: 3.8
+        python-version: "3.12"
 
     - name: Install requirements
       run: |
-        pip3 install sphinx-rtd-theme
+        pip install torch --index-url https://download.pytorch.org/whl/cpu
+        pip install -e ".[docs]"
 
     - name: Build docs
       run: |
@@ -28,7 +29,7 @@ jobs:
     # https://github.com/peaceiris/actions-gh-pages
     - name: Deploy
       if: success()
-      uses: peaceiris/actions-gh-pages@v3
+      uses: peaceiris/actions-gh-pages@v4
       with:
         publish_branch: gh-pages
         github_token: ${{ secrets.GITHUB_TOKEN }}
