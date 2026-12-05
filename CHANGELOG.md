@@ -1,0 +1,72 @@
+# Changelog
+
+All notable changes to Hanai are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/). Before 1.0.0, a minor release may break
+the API; every break is listed with a migration note.
+
+Each pull request into `dev` adds its line under **Unreleased**. At release time that
+section becomes the new version, and the release is tagged `vX.Y.Z`.
+
+## [Unreleased]
+
+## [0.0.2] - 2026-12-05
+
+Alpha v0.0.2, "tidy the alpha": no new algorithms, a cleaner public API and the
+release tooling the beta releases need.
+
+### Added
+
+- `hanai.qnn` now exports `BaseQNN`, so `from hanai.qnn import BaseQNN` works.
+- `import hanai` imports all four subpackages (`hanai.encoders`, `hanai.operations`,
+  `hanai.qnn`, `hanai.layers`).
+- Docstrings on every public class, method and function, checked by
+  `tests/api/test_public_api.py`, which also checks that each public symbol has
+  exactly one import path.
+- `CHANGELOG.md` (this file).
+- Release workflow (`.github/workflows/release.yml`): pushing a `v*` tag builds the
+  sdist and wheel, uploads them to TestPyPI through trusted publishing, then installs
+  `hanai` from TestPyPI and runs the quanvolution example.
+- Coverage in CI: `pytest-cov` report in the job summary and as an artifact, with a
+  90% minimum (`fail_under` in `pyproject.toml`).
+- Documentation: installation, quick start and user guides for encoders, operations,
+  `BaseQNN` and the quanvolutional layer; API reference pages for every subpackage;
+  examples, roadmap, changelog and release-process pages.
+- The docs workflow builds on `dev` and on pull requests with warnings as errors;
+  only `master` deploys to GitHub Pages.
+
+### Changed
+
+- Version 0.0.2.
+- `hanai.layers.quanvolution` imports `BaseQNN` from its public path `hanai.qnn`.
+- The `test` extra adds `pytest-cov`, the `docs` extra adds `myst-parser`, and the
+  `dev` extra adds `build` and `twine`.
+
+### Removed
+
+- `hanai.encoders.base.bits` is now the private helper `_bits`, and the unused
+  `hanai.operations.registers.image_side` is gone. Neither was exported from its
+  subpackage. Migration: none needed for code that imported from `hanai.encoders` or
+  `hanai.operations`.
+
+## [0.0.1] - 2026-12-05
+
+First alpha on `dev`. Covers the original 2025 work and pull requests #4 to #8.
+
+### Added
+
+- `hanai.encoders`: a shared `ImageEncoder` interface (`num_wires`, `__call__`,
+  `measure`, `decode`) with `FRQIEncoder`, `NEQREncoder`, `AngleEncoder` and
+  `AmplitudeEncoder`, plus functional shortcuts (`frqi_embedding`, ...).
+- `hanai.operations`: flips, transpose and rotations as position-qubit permutations;
+  Quantum Hadamard Edge Detection (`qhed`, `frqi_edge_detection`); register helpers.
+- `hanai.qnn.base.BaseQNN`: abstract PyTorch module that wraps an encoding,
+  variational and measurement circuit in a broadcast `TorchLayer`.
+- `hanai.layers.QuanvolutionalLayer`: batched quanvolutional layer
+  (Henderson et al., 2019), and `examples/quanvolution_mnist.py`.
+- `pyproject.toml` packaging (Python 3.11+, PennyLane 0.43+, PyTorch 2.8+), pytest CI
+  on Python 3.11 and 3.13, Sphinx docs, README and logo.
+
+[Unreleased]: https://github.com/yeray142/hanai/compare/v0.0.2...dev
+[0.0.2]: https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2
+[0.0.1]: https://github.com/yeray142/hanai/tree/v0.0.1

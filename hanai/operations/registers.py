@@ -1,6 +1,5 @@
 """Helpers that locate the row and column position registers of an encoded image."""
 
-import math
 from typing import Sequence, Tuple
 
 
@@ -33,7 +32,3 @@ def neqr_position_registers(wires: Sequence, intensity_qubits: int = 8) -> Tuple
 	"""
 	return _split(list(wires)[intensity_qubits:], "NEQR")
 
-
-def image_side(num_position_wires: int) -> int:
-	"""Side length of the square image addressed by ``num_position_wires`` qubits."""
-	return int(math.sqrt(2 ** num_position_wires))
