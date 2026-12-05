@@ -1,6 +1,6 @@
 # Quick start
 
-Hanai has four subpackages. Import everything from them, never from the module files
+Hanai has five subpackages. Import everything from them, never from the module files
 inside:
 
 | Subpackage          | What it holds                                                  |
@@ -9,6 +9,7 @@ inside:
 | `hanai.operations`  | Quantum image operations: geometric transforms, edge detection  |
 | `hanai.qnn`         | `BaseQNN`, the base class for PyTorch quantum models            |
 | `hanai.layers`      | Ready-made layers: `QuanvolutionalLayer`                        |
+| `hanai.resources`   | Qubit, depth and gate counts of encoders and circuits           |
 
 ## 1. Encode and decode an image
 

@@ -54,7 +54,8 @@ circuit of all (depth 1) when you can afford a qubit per pixel.
 
 State preparation is the expensive part of most quantum image algorithms: these
 reference circuits use one multi-controlled gate per pixel (FRQI) or per set bit
-(NEQR), so circuit depth grows with the number of pixels.
+(NEQR), so circuit depth grows with the number of pixels. {doc}`resources` measures
+that cost and compares every encoder on 4x4 and 8x8 images.
 
 ## FRQI
 

@@ -50,6 +50,7 @@ built on `PennyLane <https://pennylane.ai>`_ and `PyTorch <https://pytorch.org>`
    guide/operations
    guide/qnn
    guide/layers
+   guide/resources
    examples
 
 .. toctree::

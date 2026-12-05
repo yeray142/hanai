@@ -17,6 +17,7 @@ PAGES = [
     "docs/guide/operations.md",
     "docs/guide/qnn.md",
     "docs/guide/layers.md",
+    "docs/guide/resources.md",
 ]
 
 

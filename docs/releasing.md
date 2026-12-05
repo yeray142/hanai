@@ -26,13 +26,17 @@ Hanai uses two long-lived branches:
    - builds the sdist and wheel and runs `twine check`;
    - uploads them to [TestPyPI](https://test.pypi.org/project/hanai/);
    - installs `hanai` from TestPyPI in a clean environment and runs the quanvolution
-     example on a small subset.
-5. From Beta v0.1: merge `dev` into `master`, tag `vX.Y.0` there, and publish to PyPI
-   (a PyPI publishing job will be added to the release workflow for v0.1).
+     example on a small subset;
+   - publishes to [PyPI](https://pypi.org/project/hanai/), but only if the tagged
+     commit is on `master` and the tag is a final version (`vX.Y.Z`, no `a`, `b`, `rc`
+     or `dev` suffix), and only after the TestPyPI check passed.
+5. From Beta v0.1, a release goes to PyPI: merge `dev` into `master`, then tag the
+   merge commit on `master` and push the tag. A tag on `dev` stops at TestPyPI, which
+   is how to try a release candidate (`v0.2.0rc1`).
 
 Patch fixes (`vX.Y.Z`) go to `dev` first, then to `master` with the next tag.
 
-## One-time setup: TestPyPI trusted publishing
+## One-time setup: trusted publishing
 
 The workflow uploads with [trusted publishing](https://docs.pypi.org/trusted-publishers/),
 so no API token is stored in the repository. Before the first tag, the maintainer
@@ -49,6 +53,11 @@ registers a pending publisher on TestPyPI
 
 and creates a `testpypi` environment in the GitHub repository settings
 (Settings, Environments).
+
+For PyPI, do the same on <https://pypi.org/manage/account/publishing/> with the
+environment name `pypi`, and create a `pypi` environment in GitHub. Adding yourself as
+a required reviewer on the `pypi` environment makes every PyPI upload wait for one
+click of approval.
 
 ## Building locally
 
