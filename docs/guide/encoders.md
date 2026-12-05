@@ -27,6 +27,8 @@ Conventions shared by every encoder:
 - **Functional shortcuts**: `frqi_embedding(image, wires)` and friends build the
   encoder and call it once, when you do not need `decode`.
 
+For channel-aware colour encoders (MCQI, NCQI, QSMC/QSNC), see {doc}`colour`.
+
 ## Choosing an encoder
 
 For an image of `N` pixels:

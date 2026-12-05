@@ -22,7 +22,8 @@ Hanai is in early development (version 0.0.2, alpha): the API may still change. 
 ## Features
 
 - **Quantum image encoders** (`hanai.encoders`): FRQI, NEQR, GQIR (any image size),
-  Real Ket, qubit lattice, angle and amplitude encoding, all behind one `ImageEncoder` interface that can also decode a measurement
+  Real Ket, qubit lattice, angle and amplitude encoding, plus MCQI, NCQI and QSMC/QSNC
+  for colour images, all behind one `ImageEncoder` interface that can also decode a measurement
   back into an image.
 - **Quantum image operations** (`hanai.operations`): flips, transpose and rotations as
   qubit permutations, and Quantum Hadamard Edge Detection (QHED).
@@ -114,6 +115,9 @@ assert np.allclose(restored, image)
 | `GQIREncoder(q=8)` | `q + ceil(log2 H) + ceil(log2 W)` | NEQR for any size: separate row and column registers      |
 | `RealKetEncoder`   | `ceil(log2 H) + ceil(log2 W)` | Amplitudes in quadtree order (coarse to fine qubit pairs)      |
 | `QubitLatticeEncoder(copies=1)` | `copies * N`  | One qubit per pixel at angle `(pi/2) x`, depth-1 circuit          |
+| `MCQIEncoder`      | `1 + ceil(log2 C) + ceil(log2 N)` | Colour: one angle per channel, `(C, H, W)` input            |
+| `NCQIEncoder(q=8)` | `C q + ceil(log2 N)`       | Colour: `q` bits per channel, RGB side by side (NEQR for colour)  |
+| `QSMCEncoder`      | `2 + ceil(log2 N)`         | Colour angle plus a coordinate angle per pixel (QSMC & QSNC)      |
 
 Images can have any shape (`(H, W)`, `(C, H, W)`, ...). They are flattened in row-major
 order, and the position register is big-endian, so for a square image the first half of

@@ -13,6 +13,9 @@ from .neqr_embedding import NEQREncoder, neqr_embedding
 from .gqir_embedding import GQIREncoder, gqir_embedding
 from .real_ket_embedding import RealKetEncoder, real_ket_embedding
 from .qubit_lattice_embedding import QubitLatticeEncoder, qubit_lattice_embedding
+from .mcqi_embedding import MCQIEncoder, mcqi_embedding
+from .ncqi_embedding import NCQIEncoder, ncqi_embedding
+from .qsmc_embedding import QSMCEncoder, qsmc_embedding
 
 __all__ = [
 	"ImageEncoder",
@@ -23,4 +26,7 @@ __all__ = [
 	"GQIREncoder", "gqir_embedding",
 	"RealKetEncoder", "real_ket_embedding",
 	"QubitLatticeEncoder", "qubit_lattice_embedding",
+	"MCQIEncoder", "mcqi_embedding",
+	"NCQIEncoder", "ncqi_embedding",
+	"QSMCEncoder", "qsmc_embedding",
 ]
