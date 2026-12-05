@@ -12,6 +12,9 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 
 ### Added
 
+- Colour image encoders in `hanai.encoders`: `MCQIEncoder` (MCQI), `NCQIEncoder` (NCQI)
+  and `QSMCEncoder` (QSMC & QSNC), with functional shortcuts, round-trip tests on
+  4x4 and 8x8 RGB images, and a colour guide (`docs/guide/colour.md`).
 - `hanai.resources`: qubit, depth and gate counts for any encoder
   (`encoder_resources`) or quantum function (`circuit_resources`), decomposed into
   single-qubit gates and `CNOT` by default; `compare_encoders` and `resource_table`

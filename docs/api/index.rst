@@ -15,7 +15,9 @@ without a changelog entry.
    * - :doc:`hanai.encoders <encoders>`
      - ``ImageEncoder``, ``FRQIEncoder``, ``NEQREncoder``, ``AngleEncoder``,
        ``AmplitudeEncoder``, ``frqi_embedding``, ``neqr_embedding``,
-       ``angle_embedding``, ``amplitude_embedding``
+       ``angle_embedding``, ``amplitude_embedding``; colour encoders
+       (:doc:`colour`): ``MCQIEncoder``, ``NCQIEncoder``, ``QSMCEncoder``,
+       ``mcqi_embedding``, ``ncqi_embedding``, ``qsmc_embedding``
    * - :doc:`hanai.operations <operations>`
      - ``flip_horizontal``, ``flip_vertical``, ``transpose``, ``rotate_90``,
        ``rotate_180``, ``rotate``, ``qhed``, ``decrement``, ``frqi_edge_detection``,
@@ -32,6 +34,7 @@ without a changelog entry.
    :maxdepth: 2
 
    encoders
+   colour
    operations
    qnn
    layers

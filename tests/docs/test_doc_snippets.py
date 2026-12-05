@@ -13,6 +13,7 @@ PAGES = [
     "README.md",
     "docs/quickstart.md",
     "docs/guide/encoders.md",
+    "docs/guide/colour.md",
     "docs/guide/operations.md",
     "docs/guide/qnn.md",
     "docs/guide/layers.md",

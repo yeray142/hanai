@@ -46,6 +46,7 @@ built on `PennyLane <https://pennylane.ai>`_ and `PyTorch <https://pytorch.org>`
    :caption: User guide
 
    guide/encoders
+   guide/colour
    guide/operations
    guide/qnn
    guide/layers
