@@ -10,7 +10,7 @@ Shared interface
 ----------------
 
 .. autoclass:: hanai.encoders.ImageEncoder
-   :members: num_wires, encode, measure, decode, __call__, differentiable
+   :members: num_wires, encode, measure, decode, decode_batch, __call__, differentiable, supports_batching
 
 Encoders
 --------

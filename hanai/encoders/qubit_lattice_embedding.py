@@ -38,6 +38,8 @@ class QubitLatticeEncoder(ImageEncoder):
 		copies: Number of copies of the lattice. Defaults to 1.
 	"""
 
+	supports_batching = True
+
 	def __init__(self, copies: int = 1):
 		if not isinstance(copies, int) or copies < 1:
 			raise ValueError("copies must be a positive integer.")
@@ -65,7 +67,7 @@ class QubitLatticeEncoder(ImageEncoder):
 
 	def encode(self, image: Any, wires: Sequence) -> None:
 		"""One ``RY(pi x)`` per qubit, repeated on every copy."""
-		angles = np.pi * qml.math.flatten(image)
+		angles = np.pi * self._pixels(image)
 		n_pix = qml.math.shape(angles)[0]
 		for c in range(self.copies):
 			for k in range(n_pix):

@@ -38,15 +38,18 @@ class MCQIEncoder(ImageEncoder):
 	interface).
 	"""
 
+	supports_batching = True
+
 	def num_wires(self, image_shape: ImageShape) -> int:
 		channels, pixels = _colour.split_channels(image_shape)
 		return 1 + _colour.channel_qubits(channels) + self._position_qubits((pixels,))
 
 	def encode(self, image: Any, wires: Sequence) -> None:
-		channels, pixels = _colour.split_channels(qml.math.shape(image))
+		channels, pixels = _colour.split_channels(self._image_shape(image))
 		c = _colour.channel_qubits(channels)
 		colour, channel, position = wires[0], wires[1 : 1 + c], wires[1 + c :]
-		angles = np.pi * _colour.channel_rows(image)  # RY(2 * theta), theta = pi/2 * x
+		# (C, pixels) per image, or (C, pixels, batch) for a batch; RY(2 * theta), theta = pi/2 * x
+		angles = np.pi * qml.math.reshape(self._pixels(image), (channels, pixels, -1) if self._batched else (channels, pixels))
 
 		for wire in [*channel, *position]:
 			qml.Hadamard(wires=wire)

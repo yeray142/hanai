@@ -26,8 +26,10 @@ class FRQIEncoder(ImageEncoder):
 
 	Wire layout: ``wires[0]`` is the colour qubit, ``wires[1:]`` is the big-endian
 	position register (``ceil(log2(num_pixels))`` qubits). Positions past the last
-	pixel are left at angle 0.
+	pixel are left at angle 0. Supports batches (``batched=True``).
 	"""
+
+	supports_batching = True
 
 	def num_wires(self, image_shape: ImageShape) -> int:
 		return 1 + self._position_qubits(image_shape)
@@ -35,7 +37,7 @@ class FRQIEncoder(ImageEncoder):
 	def encode(self, image: Any, wires: Sequence) -> None:
 		colour, position = wires[0], wires[1:]
 		n = len(position)
-		angles = np.pi * qml.math.flatten(image)  # RY(2 * theta), theta = pi/2 * x
+		angles = np.pi * self._pixels(image)  # RY(2 * theta), theta = pi/2 * x
 
 		for wire in position:
 			qml.Hadamard(wires=wire)

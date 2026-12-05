@@ -19,13 +19,17 @@ class AmplitudeEncoder(ImageEncoder):
 	image has unit L2 norm. Differentiable in every interface.
 	"""
 
+	supports_batching = True
+
 	def num_wires(self, image_shape: ImageShape) -> int:
 		return self._position_qubits(image_shape)
 
 	def encode(self, image: Any, wires: Sequence) -> None:
-		flat = qml.math.flatten(image)
-		if float(np.sum(qml.math.to_numpy(flat))) == 0.0:
+		flat = self._pixels(image)
+		if np.any(np.sum(qml.math.to_numpy(flat), axis=0) == 0.0):
 			raise ValueError("Amplitude encoding needs at least one non-zero pixel.")
+		if self._batched:
+			flat = qml.math.transpose(flat)  # AmplitudeEmbedding wants (batch, N)
 		qml.AmplitudeEmbedding(flat, wires=wires, pad_with=0.0, normalize=True)
 
 	def decode(self, result: Any, image_shape: ImageShape, norm: Optional[float] = None) -> np.ndarray:

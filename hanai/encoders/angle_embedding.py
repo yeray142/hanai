@@ -22,6 +22,8 @@ class AngleEncoder(ImageEncoder):
 		rotation: ``"Y"`` (default, real amplitudes) or ``"X"``.
 	"""
 
+	supports_batching = True
+
 	_GATES = {"X": qml.RX, "Y": qml.RY}
 
 	def __init__(self, rotation: str = "Y"):
@@ -33,7 +35,10 @@ class AngleEncoder(ImageEncoder):
 		return self._num_pixels(image_shape)
 
 	def encode(self, image: Any, wires: Sequence) -> None:
-		qml.AngleEmbedding(np.pi * qml.math.flatten(image), wires=wires, rotation=self.rotation)
+		features = np.pi * self._pixels(image)
+		if self._batched:
+			features = qml.math.transpose(features)  # AngleEmbedding wants (batch, N)
+		qml.AngleEmbedding(features, wires=wires, rotation=self.rotation)
 
 	def measure(self, wires: Sequence):
 		return [qml.expval(qml.PauliZ(w)) for w in wires]

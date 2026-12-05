@@ -26,6 +26,10 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 - Docs: a "Resource counts" guide with comparison tables of every encoder on 4x4,
   8x8 and 5x3 grey-scale images and a 4x4 RGB image, kept in sync with the code by
   `tests/resources/test_docs_tables.py`.
+- Batched encoding: `encoder(images, wires, batched=True)` encodes a stack of images
+  in one broadcast circuit, and `ImageEncoder.decode_batch` splits the result. FRQI,
+  MCQI, QSMC, amplitude, Real Ket, angle and qubit-lattice encoders support it
+  (`supports_batching`); NEQR, GQIR and NCQI raise `NotImplementedError`.
 - `hanai.encoders.state_to_image(encoder, state, shape)`: decode an image from a
   simulator statevector with the encoder's own `measure` and `decode`.
 - Release-gate test (`tests/encoders/test_release_gate.py`): every exported encoder

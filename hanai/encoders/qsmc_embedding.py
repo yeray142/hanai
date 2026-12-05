@@ -40,6 +40,8 @@ class QSMCEncoder(ImageEncoder):
 	The colour map is smooth, so gradients flow back to the pixels.
 	"""
 
+	supports_batching = True
+
 	def num_wires(self, image_shape: ImageShape) -> int:
 		return 2 + self._position_qubits(image_shape)
 
@@ -53,7 +55,7 @@ class QSMCEncoder(ImageEncoder):
 	def encode(self, image: Any, wires: Sequence) -> None:
 		colour, coordinate, position = wires[0], wires[1], wires[2:]
 		n = len(position)
-		angles = np.pi * qml.math.flatten(image)  # RY(2 * phi), phi = pi/2 * x
+		angles = np.pi * self._pixels(image)  # RY(2 * phi), phi = pi/2 * x
 		pixels = qml.math.shape(angles)[0]
 		coords = 2 * self.coordinate_angles(pixels)
 
