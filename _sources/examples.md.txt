@@ -1,11 +1,11 @@
 # Examples
 
 The scripts live in the repository's
-[`examples/`](https://github.com/yeray142/hanai/tree/dev/examples) folder.
+[`examples/`](https://github.com/yeray142/hanai/tree/master/examples) folder.
 
 ## Encoder gallery
 
-[`examples/encoder_gallery.ipynb`](https://github.com/yeray142/hanai/blob/dev/examples/encoder_gallery.ipynb)
+[`examples/encoder_gallery.ipynb`](https://github.com/yeray142/hanai/blob/master/examples/encoder_gallery.ipynb)
 compares every encoder on one 4x4 grey-scale and one 4x4 RGB image: qubits and
 two-qubit gates (from {doc}`guide/resources`), and the decoding error exactly and from
 100, 1,000 and 10,000 shots, with the decoded images side by side. It runs in about a
@@ -13,7 +13,7 @@ minute on a CPU (`pip install "hanai[examples]"`).
 
 ## Quanvolutional MNIST classifier
 
-[`examples/quanvolution_mnist.py`](https://github.com/yeray142/hanai/blob/dev/examples/quanvolution_mnist.py)
+[`examples/quanvolution_mnist.py`](https://github.com/yeray142/hanai/blob/master/examples/quanvolution_mnist.py)
 trains a small MNIST classifier with a quanvolutional front end:
 
 ```text

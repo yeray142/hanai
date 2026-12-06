@@ -1,264 +1,509 @@
-
-
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="./">
-<head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hanai &mdash; Hanai 0.1.0</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
-      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f7f11487" />
 
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Hanai &#8212; Hanai 0.1.0</title>
   
-    <link rel="shortcut icon" href="_static/logo-mark.svg"/>
-      <script src="_static/jquery.js?v=5d32c60e"></script>
-      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=01f34227"></script>
-      <script src="_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
-    <script src="_static/js/theme.js"></script>
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=e9bf2a41" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="_static/documentation_options.js?v=01f34227"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Installation" href="installation.html" /> 
-</head>
+    <link rel="next" title="Getting started" href="getting-started.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
 
-          
-          
-          <a href="#" class="icon icon-home">
-            Hanai
-              <img src="_static/logo-mark.svg" class="logo" alt="Logo"/>
-          </a>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#from-pypi">From PyPI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#from-testpypi-pre-releases">From TestPyPI (pre-releases)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#from-source">From source</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#optional-extras">Optional extras</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#development-setup">Development setup</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#check-the-install">Check the install</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#encode-and-decode-an-image">1. Encode and decode an image</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#transform-the-encoded-image">2. Transform the encoded image</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#detect-edges">3. Detect edges</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#put-a-quantum-layer-in-a-pytorch-model">4. Put a quantum layer in a PyTorch model</a></li>
-</ul>
-</li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="guide/encoders.html">Encoding images</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#the-encoder-contract">The encoder contract</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#choosing-an-encoder">Choosing an encoder</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#frqi">FRQI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#neqr">NEQR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#angle-encoding">Angle encoding</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#amplitude-encoding">Amplitude encoding</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#gqir-any-image-size">GQIR (any image size)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#real-ket">Real Ket</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#qubit-lattice">Qubit lattice</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#batches">Batches</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#reading-an-image-from-a-statevector">Reading an image from a statevector</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#writing-a-new-encoder">Writing a new encoder</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="guide/colour.html">Encoding colour images</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#choosing-a-colour-encoder">Choosing a colour encoder</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#mcqi">MCQI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#ncqi">NCQI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#qsmc-and-qsnc">QSMC and QSNC</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="guide/operations.html">Image operations</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#finding-the-row-and-column-registers">Finding the row and column registers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#geometric-transformations">Geometric transformations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#edge-detection-with-qhed">Edge detection with QHED</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="guide/operations.html#on-an-amplitude-encoded-image">On an amplitude-encoded image</a></li>
-<li class="toctree-l3"><a class="reference internal" href="guide/operations.html#on-an-frqi-image">On an FRQI image</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="guide/qnn.html">Quantum neural networks with BaseQNN</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#the-three-stages">The three stages</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#a-minimal-model">A minimal model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#rules-for-subclasses">Rules for subclasses</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#custom-weight-shapes">Custom weight shapes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#hybrid-models">Hybrid models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#simulators-and-gradients">Simulators and gradients</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="guide/layers.html">Quanvolutional layer</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#shapes">Shapes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#parameters">Parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#usage">Usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#roadmap">Roadmap</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="guide/resources.html">Resource counts</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#counting-one-encoder">Counting one encoder</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="guide/resources.html#decomposed-or-as-written">Decomposed or as written</a></li>
-<li class="toctree-l3"><a class="reference internal" href="guide/resources.html#pixel-values-matter">Pixel values matter</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#counting-any-circuit">Counting any circuit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#comparing-encoders">Comparing encoders</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples.html#encoder-gallery">Encoder gallery</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples.html#quanvolutional-mnist-classifier">Quanvolutional MNIST classifier</a></li>
-</ul>
-</li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/encoders.html">hanai.encoders</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#shared-interface">Shared interface</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#encoders">Encoders</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#functional-shortcuts">Functional shortcuts</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#reading-states">Reading states</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/colour.html">Colour encoders</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/colour.html#hanai.encoders.MCQIEncoder"><code class="docutils literal notranslate"><span class="pre">MCQIEncoder</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/colour.html#hanai.encoders.NCQIEncoder"><code class="docutils literal notranslate"><span class="pre">NCQIEncoder</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/colour.html#hanai.encoders.QSMCEncoder"><code class="docutils literal notranslate"><span class="pre">QSMCEncoder</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/colour.html#functional-shortcuts">Functional shortcuts</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/operations.html">hanai.operations</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/operations.html#register-helpers">Register helpers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/operations.html#module-hanai.operations.geometric">Geometric transformations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/operations.html#module-hanai.operations.edge_detection">Edge detection (QHED)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/qnn.html">hanai.qnn</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/qnn.html#hanai.qnn.BaseQNN"><code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/layers.html">hanai.layers</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/layers.html#hanai.layers.QuanvolutionalLayer"><code class="docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="api/resources.html">hanai.resources</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.ResourceCount"><code class="docutils literal notranslate"><span class="pre">ResourceCount</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.encoder_resources"><code class="docutils literal notranslate"><span class="pre">encoder_resources()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.circuit_resources"><code class="docutils literal notranslate"><span class="pre">circuit_resources()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.compare_encoders"><code class="docutils literal notranslate"><span class="pre">compare_encoders()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.resource_table"><code class="docutils literal notranslate"><span class="pre">resource_table()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.DEFAULT_GATE_SET"><code class="docutils literal notranslate"><span class="pre">DEFAULT_GATE_SET</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Project</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#at-a-glance">At a glance</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#alpha-v0-0-1-first-alpha-done">Alpha v0.0.1: first alpha (done)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#alpha-v0-0-2-tidy-the-alpha-done">Alpha v0.0.2: tidy the alpha (done)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-1-representations-and-core-api-this-release">Beta v0.1: representations and core API (this release)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-2-quantum-image-processing">Beta v0.2: quantum image processing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-3-image-analysis-and-security">Beta v0.3: image analysis and security</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-4-quantum-neural-layers">Beta v0.4: quantum neural layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-5-backends-hardware-and-noise">Beta v0.5: backends, hardware and noise</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-6-generative-models-attention-and-kernels">Beta v0.6: generative models, attention and kernels</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-7-data-and-benchmarks">Beta v0.7: data and benchmarks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-8-and-v0-9-hardening-and-release-candidates">Beta v0.8 and v0.9: hardening and release candidates</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#v1-0-0-stable">v1.0.0: stable</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#after-1-0">After 1.0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#image-representations-covered">Image representations covered</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="changelog.html#unreleased">Unreleased</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="changelog.html#fixed">Fixed</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="changelog.html#id1">0.1.0 - 2026-12-05</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="changelog.html#added">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="changelog.html#changed">Changed</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="changelog.html#id2">0.0.2 - 2026-12-05</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="changelog.html#id3">Added</a></li>
-<li class="toctree-l3"><a class="reference internal" href="changelog.html#id4">Changed</a></li>
-<li class="toctree-l3"><a class="reference internal" href="changelog.html#removed">Removed</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="changelog.html#id5">0.0.1 - 2026-12-05</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="changelog.html#id6">Added</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="releasing.html">Release process</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="releasing.html#making-a-release">Making a release</a></li>
-<li class="toctree-l2"><a class="reference internal" href="releasing.html#one-time-setup-trusted-publishing">One-time setup: trusted publishing</a></li>
-<li class="toctree-l2"><a class="reference internal" href="releasing.html#building-locally">Building locally</a></li>
-</ul>
-</li>
-</ul>
 
-        </div>
-      </div>
-    </nav>
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="#">Hanai</a>
-      </nav>
+  
+    
+  
 
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Hanai</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
-      </li>
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-mark.svg" class="logo__image only-light" alt="Hanai: quantum computer vision"/>
+    <img src="_static/logo-mark.svg" class="logo__image only-dark pst-js-only" alt="Hanai: quantum computer vision"/>
+  
+  
+    <p class="title logo__title">Hanai</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="project.html">
+    Project
+  </a>
+</li>
+
   </ul>
-  <hr/>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <a class="reference internal image-reference" href="_images/logo.svg"><img alt="Hanai: quantum computer vision" class="align-center" src="_images/logo.svg" style="width: 420px;" />
-</a>
-<section id="hanai">
-<h1>Hanai<a class="headerlink" href="#hanai" title="Link to this heading"></a></h1>
-<p>Hanai is a Python library for quantum computer vision. It brings quantum computing and
-classical machine learning together for images: quantum image encoders, quantum image
-operations, and quantum neural network layers that plug into PyTorch models. It is
-built on <a class="reference external" href="https://pennylane.ai">PennyLane</a> and <a class="reference external" href="https://pytorch.org">PyTorch</a>.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Hanai is in beta (version 0.1.0). The API may change between releases until
-1.0; every change is listed in the <a class="reference internal" href="changelog.html"><span class="doc">Changelog</span></a>. See the <a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a> for
-what each version adds.</p>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="hanai">
+<h1>Hanai<a class="headerlink" href="#hanai" title="Link to this heading">#</a></h1>
+<div class="hn-hero">
+  <div class="hn-hero__text">
+    <span class="hn-hero__badge">Beta · built on PennyLane and PyTorch</span>
+    <h2 class="hn-hero__title">Quantum computer vision, <span class="hn-gradient">in PyTorch</span></h2>
+    <p class="hn-hero__lead">
+      Hanai brings quantum computing and classical machine learning together for images:
+      quantum image encoders, quantum image operations, and quantum neural network layers
+      that plug straight into your PyTorch models.
+    </p>
+    <div class="hn-hero__actions">
+      <a class="hn-btn hn-btn--primary" href="getting-started.html">Get started</a>
+      <a class="hn-btn hn-btn--ghost" href="guide/index.html">User guide</a>
+      <a class="hn-btn hn-btn--ghost" href="api/index.html">API reference</a>
+    </div>
+    <div class="hn-install"><span class="hn-install__prompt">$</span> pip install hanai</div>
+  </div>
+  <div class="hn-hero__art" aria-hidden="true">
+    <div class="hn-hero__glow"></div>
+    <img class="dark-light" src="_static/logo-mark.svg" alt="">
+  </div>
+</div><section id="what-s-inside">
+<span id="whats-inside"></span><h2>What’s inside<a class="headerlink" href="#what-s-inside" title="Link to this heading">#</a></h2>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 hn-features docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-3 sd-row-cols-lg-3 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.4em" height="1.4em" class="sd-octicon sd-octicon-image" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 13.25A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75ZM1.75 2.5a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h.94l.03-.03 6.077-6.078a1.75 1.75 0 0 1 2.412-.06L14.5 10.31V2.75a.25.25 0 0 0-.25-.25Zm12.5 11a.25.25 0 0 0 .25-.25v-.917l-4.298-3.889a.25.25 0 0 0-.344.009L4.81 13.5ZM7 6a2 2 0 1 1-3.999.001A2 2 0 0 1 7 6ZM5.5 6a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0Z"></path></svg> Image encoders</div>
+<p class="sd-card-text">Load classical images into quantum states and decode them back: FRQI, NEQR, GQIR,
+Real Ket, qubit lattice, angle and amplitude encoding, with one shared contract.</p>
 </div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="guide/encoders.html"><span class="doc">Encoding images</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.4em" height="1.4em" class="sd-octicon sd-octicon-paintbrush" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.134 1.535c.7-.509 1.416-.942 2.076-1.155.649-.21 1.463-.267 2.069.34.603.601.568 1.411.368 2.07-.202.668-.624 1.39-1.125 2.096-1.011 1.424-2.496 2.987-3.775 4.249-1.098 1.084-2.132 1.839-3.04 2.3a3.744 3.744 0 0 1-1.055 3.217c-.431.431-1.065.691-1.657.861-.614.177-1.294.287-1.914.357A21.151 21.151 0 0 1 .797 16H.743l.007-.75H.749L.742 16a.75.75 0 0 1-.743-.742l.743-.008-.742.007v-.054a21.25 21.25 0 0 1 .13-2.284c.067-.647.187-1.287.358-1.914.17-.591.43-1.226.86-1.657a3.746 3.746 0 0 1 3.227-1.054c.466-.893 1.225-1.907 2.314-2.982 1.271-1.255 2.833-2.75 4.245-3.777ZM1.62 13.089c-.051.464-.086.929-.104 1.395.466-.018.932-.053 1.396-.104a10.511 10.511 0 0 0 1.668-.309c.526-.151.856-.325 1.011-.48a2.25 2.25 0 1 0-3.182-3.182c-.155.155-.329.485-.48 1.01a10.515 10.515 0 0 0-.309 1.67Zm10.396-10.34c-1.224.89-2.605 2.189-3.822 3.384l1.718 1.718c1.21-1.205 2.51-2.597 3.387-3.833.47-.662.78-1.227.912-1.662.134-.444.032-.551.009-.575h-.001V1.78c-.014-.014-.113-.113-.548.027-.432.14-.995.462-1.655.942Zm-4.832 7.266-.001.001a9.859 9.859 0 0 0 1.63-1.142L7.155 7.216a9.7 9.7 0 0 0-1.161 1.607c.482.302.889.71 1.19 1.192Z"></path></svg> Colour images</div>
+<p class="sd-card-text">Encode RGB and multi-channel images with MCQI, NCQI and QSMC, channel-first like
+PyTorch tensors.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="guide/colour.html"><span class="doc">Encoding colour images</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.4em" height="1.4em" class="sd-octicon sd-octicon-sync" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"></path></svg> Quantum image operations</div>
+<p class="sd-card-text">Flips, transposes and rotations on encoded images, plus quantum Hadamard edge
+detection, all as circuits.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="guide/operations.html"><span class="doc">Image operations</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.4em" height="1.4em" class="sd-octicon sd-octicon-cpu" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5.75V2h3V.75a.75.75 0 0 1 1.5 0V2h1.25c.966 0 1.75.784 1.75 1.75V5h1.25a.75.75 0 0 1 0 1.5H14v3h1.25a.75.75 0 0 1 0 1.5H14v1.25A1.75 1.75 0 0 1 12.25 14H11v1.25a.75.75 0 0 1-1.5 0V14h-3v1.25a.75.75 0 0 1-1.5 0V14H3.75A1.75 1.75 0 0 1 2 12.25V11H.75a.75.75 0 0 1 0-1.5H2v-3H.75a.75.75 0 0 1 0-1.5H2V3.75C2 2.784 2.784 2 3.75 2H5V.75a.75.75 0 0 1 1.5 0Zm5.75 11.75a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25ZM5.75 5h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.5A.75.75 0 0 1 5.75 5Zm.75 4.5h3v-3h-3Z"></path></svg> Quantum neural networks</div>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code> turns a variational circuit into a <code class="docutils literal notranslate"><span class="pre">torch.nn.Module</span></code> with broadcast,
+batched forward passes and autograd.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="guide/qnn.html"><span class="doc">Quantum neural networks with BaseQNN</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.4em" height="1.4em" class="sd-octicon sd-octicon-apps" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.25c0-.966.784-1.75 1.75-1.75h2.5c.966 0 1.75.784 1.75 1.75v2.5A1.75 1.75 0 0 1 5.75 7.5h-2.5A1.75 1.75 0 0 1 1.5 5.75Zm7 0c0-.966.784-1.75 1.75-1.75h2.5c.966 0 1.75.784 1.75 1.75v2.5a1.75 1.75 0 0 1-1.75 1.75h-2.5A1.75 1.75 0 0 1 8.5 5.75Zm-7 7c0-.966.784-1.75 1.75-1.75h2.5c.966 0 1.75.784 1.75 1.75v2.5a1.75 1.75 0 0 1-1.75 1.75h-2.5a1.75 1.75 0 0 1-1.75-1.75Zm7 0c0-.966.784-1.75 1.75-1.75h2.5c.966 0 1.75.784 1.75 1.75v2.5a1.75 1.75 0 0 1-1.75 1.75h-2.5a1.75 1.75 0 0 1-1.75-1.75ZM3.25 3a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5A.25.25 0 0 0 6 5.75v-2.5A.25.25 0 0 0 5.75 3Zm7 0a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25v-2.5a.25.25 0 0 0-.25-.25Zm-7 7a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25v-2.5a.25.25 0 0 0-.25-.25Zm7 0a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25v-2.5a.25.25 0 0 0-.25-.25Z"></path></svg> Quanvolutional layers</div>
+<p class="sd-card-text">A drop-in quantum convolution: small circuits slide over the image like kernels,
+inside any <code class="docutils literal notranslate"><span class="pre">nn.Sequential</span></code>.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="guide/layers.html"><span class="doc">Quanvolutional layer</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.4em" height="1.4em" class="sd-octicon sd-octicon-graph" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 1.75V13.5h13.75a.75.75 0 0 1 0 1.5H.75a.75.75 0 0 1-.75-.75V1.75a.75.75 0 0 1 1.5 0Zm14.28 2.53-5.25 5.25a.75.75 0 0 1-1.06 0L7 7.06 4.28 9.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.25-3.25a.75.75 0 0 1 1.06 0L10 7.94l4.72-4.72a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042Z"></path></svg> Resource estimates</div>
+<p class="sd-card-text">Count qubits, depth and two-qubit gates of every encoder and circuit before you run
+it, and compare encoders side by side.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="guide/resources.html"><span class="doc">Resource counts</span></a></div>
+</div>
+</div>
+</div>
+</section>
+<section id="get-started-in-a-minute">
+<h2>Get started in a minute<a class="headerlink" href="#get-started-in-a-minute" title="Link to this heading">#</a></h2>
+<div class="sd-tab-set hn-quickstart docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
+Install</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>hanai
+</pre></div>
+</div>
+<p>Hanai needs Python 3.11 or newer. See <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> for pre-releases and
+installing from source.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+Encode an image</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">FRQIEncoder</span>
@@ -275,147 +520,151 @@ what each version adds.</p>
 <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">circuit</span><span class="p">(</span><span class="n">image</span><span class="p">),</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">image</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#from-pypi">From PyPI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#from-testpypi-pre-releases">From TestPyPI (pre-releases)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#from-source">From source</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#optional-extras">Optional extras</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#development-setup">Development setup</a></li>
-<li class="toctree-l2"><a class="reference internal" href="installation.html#check-the-install">Check the install</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#encode-and-decode-an-image">1. Encode and decode an image</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#transform-the-encoded-image">2. Transform the encoded image</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#detect-edges">3. Detect edges</a></li>
-<li class="toctree-l2"><a class="reference internal" href="quickstart.html#put-a-quantum-layer-in-a-pytorch-model">4. Put a quantum layer in a PyTorch model</a></li>
-</ul>
-</li>
-</ul>
+</div>
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
+Train a quantum layer</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuanvolutionalLayer</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">QuanvolutionalLayer</span><span class="p">(</span><span class="n">in_channels</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>   <span class="c1"># (B, 1, 8, 8) -&gt; (B, 4, 4, 4)</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Flatten</span><span class="p">(),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>                  <span class="c1"># (16, 10)</span>
+<span class="n">logits</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                                  <span class="c1"># gradients reach the circuit</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="keep-exploring">
+<h2>Keep exploring<a class="headerlink" href="#keep-exploring" title="Link to this heading">#</a></h2>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 hn-links docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-4 sd-row-cols-lg-4 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-rocket" viewBox="0 0 16 16" aria-hidden="true"><path d="M14.064 0h.186C15.216 0 16 .784 16 1.75v.186a8.752 8.752 0 0 1-2.564 6.186l-.458.459c-.314.314-.641.616-.979.904v3.207c0 .608-.315 1.172-.833 1.49l-2.774 1.707a.749.749 0 0 1-1.11-.418l-.954-3.102a1.214 1.214 0 0 1-.145-.125L3.754 9.816a1.218 1.218 0 0 1-.124-.145L.528 8.717a.749.749 0 0 1-.418-1.11l1.71-2.774A1.748 1.748 0 0 1 3.31 4h3.204c.288-.338.59-.665.904-.979l.459-.458A8.749 8.749 0 0 1 14.064 0ZM8.938 3.623h-.002l-.458.458c-.76.76-1.437 1.598-2.02 2.5l-1.5 2.317 2.143 2.143 2.317-1.5c.902-.583 1.74-1.26 2.499-2.02l.459-.458a7.25 7.25 0 0 0 2.123-5.127V1.75a.25.25 0 0 0-.25-.25h-.186a7.249 7.249 0 0 0-5.125 2.123ZM3.56 14.56c-.732.732-2.334 1.045-3.005 1.148a.234.234 0 0 1-.201-.064.234.234 0 0 1-.064-.201c.103-.671.416-2.273 1.15-3.003a1.502 1.502 0 1 1 2.12 2.12Zm6.94-3.935c-.088.06-.177.118-.266.175l-2.35 1.521.548 1.783 1.949-1.2a.25.25 0 0 0 .119-.213ZM3.678 8.116 5.2 5.766c.058-.09.117-.178.176-.266H3.309a.25.25 0 0 0-.213.119l-1.2 1.95ZM12 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg> Quick start</div>
+<p class="sd-card-text">A tour of the five subpackages.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="quickstart.html"><span class="doc">Quick start</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-beaker" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5.782V2.5h-.25a.75.75 0 0 1 0-1.5h6.5a.75.75 0 0 1 0 1.5H11v3.282l3.666 5.76C15.619 13.04 14.543 15 12.767 15H3.233c-1.776 0-2.852-1.96-1.899-3.458Zm-2.4 6.565a.75.75 0 0 0 .633 1.153h9.534a.75.75 0 0 0 .633-1.153L12.225 10.5h-8.45ZM9.5 2.5h-3V6c0 .143-.04.283-.117.403L4.73 9h6.54L9.617 6.403A.746.746 0 0 1 9.5 6Z"></path></svg> Examples</div>
+<p class="sd-card-text">Encoder gallery and a quanvolutional MNIST classifier.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="examples.html"><span class="doc">Examples</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-milestone" viewBox="0 0 16 16" aria-hidden="true"><path d="M7.75 0a.75.75 0 0 1 .75.75V3h3.634c.414 0 .814.147 1.13.414l2.07 1.75a1.75 1.75 0 0 1 0 2.672l-2.07 1.75a1.75 1.75 0 0 1-1.13.414H8.5v5.25a.75.75 0 0 1-1.5 0V10H2.75A1.75 1.75 0 0 1 1 8.25v-3.5C1 3.784 1.784 3 2.75 3H7V.75A.75.75 0 0 1 7.75 0Zm4.384 8.5a.25.25 0 0 0 .161-.06l2.07-1.75a.248.248 0 0 0 0-.38l-2.07-1.75a.25.25 0 0 0-.161-.06H2.75a.25.25 0 0 0-.25.25v3.5c0 .138.112.25.25.25h9.384Z"></path></svg> Roadmap</div>
+<p class="sd-card-text">What each version adds, up to 1.0.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+<svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-history" viewBox="0 0 16 16" aria-hidden="true"><path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z"></path></svg> Changelog</div>
+<p class="sd-card-text">Every change, release by release.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="changelog.html"><span class="doc">Changelog</span></a></div>
+</div>
+</div>
 </div>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="guide/encoders.html">Encoding images</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#the-encoder-contract">The encoder contract</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#choosing-an-encoder">Choosing an encoder</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#frqi">FRQI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#neqr">NEQR</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#angle-encoding">Angle encoding</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#amplitude-encoding">Amplitude encoding</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#gqir-any-image-size">GQIR (any image size)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#real-ket">Real Ket</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#qubit-lattice">Qubit lattice</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#batches">Batches</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#reading-an-image-from-a-statevector">Reading an image from a statevector</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#writing-a-new-encoder">Writing a new encoder</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="guide/colour.html">Encoding colour images</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#choosing-a-colour-encoder">Choosing a colour encoder</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#mcqi">MCQI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#ncqi">NCQI</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#qsmc-and-qsnc">QSMC and QSNC</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="guide/operations.html">Image operations</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#finding-the-row-and-column-registers">Finding the row and column registers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#geometric-transformations">Geometric transformations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#edge-detection-with-qhed">Edge detection with QHED</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="guide/qnn.html">Quantum neural networks with BaseQNN</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#the-three-stages">The three stages</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#a-minimal-model">A minimal model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#rules-for-subclasses">Rules for subclasses</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#custom-weight-shapes">Custom weight shapes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#hybrid-models">Hybrid models</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#simulators-and-gradients">Simulators and gradients</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="guide/layers.html">Quanvolutional layer</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#shapes">Shapes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#parameters">Parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#usage">Usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#roadmap">Roadmap</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="guide/resources.html">Resource counts</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#counting-one-encoder">Counting one encoder</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#counting-any-circuit">Counting any circuit</a></li>
-<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#comparing-encoders">Comparing encoders</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples.html#encoder-gallery">Encoder gallery</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples.html#quanvolutional-mnist-classifier">Quanvolutional MNIST classifier</a></li>
-</ul>
-</li>
-</ul>
 </div>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="api/encoders.html">hanai.encoders</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/colour.html">Colour encoders</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/operations.html">hanai.operations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/qnn.html">hanai.qnn</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/layers.html">hanai.layers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/resources.html">hanai.resources</a></li>
-</ul>
-</li>
-</ul>
-</div>
-<div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Project</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
-<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
-<li class="toctree-l1"><a class="reference internal" href="releasing.html">Release process</a></li>
-</ul>
-</div>
-<section id="indices">
-<h2>Indices<a class="headerlink" href="#indices" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
-<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
-<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
-</ul>
 </section>
 </section>
 
 
-           </div>
-          </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="installation.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-    </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p>&#169; Copyright 2025-2026, yeray142.</p>
-  </div>
-
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
-
-</footer>
-        </div>
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="getting-started.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Getting started</p>
       </div>
-    </section>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
   </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
-</body>
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, yeray142.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
 </html>
