@@ -1,0 +1,6 @@
+﻿compare\_encoders
+=================
+
+.. currentmodule:: hanai.resources
+
+.. autofunction:: compare_encoders

@@ -1,0 +1,52 @@
+﻿NEQREncoder
+===========
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: NEQREncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~NEQREncoder.__call__
+   ~NEQREncoder.num_wires
+   ~NEQREncoder.encode
+   ~NEQREncoder.measure
+   ~NEQREncoder.decode
+   ~NEQREncoder.decode_batch
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~NEQREncoder.differentiable
+   ~NEQREncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: NEQREncoder.__call__
+
+.. automethod:: NEQREncoder.num_wires
+
+.. automethod:: NEQREncoder.encode
+
+.. automethod:: NEQREncoder.measure
+
+.. automethod:: NEQREncoder.decode
+
+.. automethod:: NEQREncoder.decode_batch
+
+.. autoattribute:: NEQREncoder.differentiable
+
+.. autoattribute:: NEQREncoder.supports_batching

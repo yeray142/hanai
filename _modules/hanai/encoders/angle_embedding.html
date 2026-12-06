@@ -29,9 +29,10 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -44,6 +45,7 @@
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hanai/encoders/angle_embedding';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -158,8 +160,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -296,8 +298,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -439,7 +441,7 @@
 
 
 <div class="viewcode-block" id="AngleEncoder">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.AngleEncoder">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AngleEncoder</span><span class="p">(</span><span class="n">ImageEncoder</span><span class="p">):</span>
 <span class="w">	</span><span class="sd">"""Rotate one qubit per pixel by ``pi * x``.</span>
 
@@ -456,22 +458,19 @@
 
 	<span class="n">_GATES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"X"</span><span class="p">:</span> <span class="n">qml</span><span class="o">.</span><span class="n">RX</span><span class="p">,</span> <span class="s2">"Y"</span><span class="p">:</span> <span class="n">qml</span><span class="o">.</span><span class="n">RY</span><span class="p">}</span>
 
-<div class="viewcode-block" id="AngleEncoder.__init__">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.AngleEncoder.__init__">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rotation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Y"</span><span class="p">):</span>
 		<span class="k">if</span> <span class="n">rotation</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_GATES</span><span class="p">:</span>
 			<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"rotation must be one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_GATES</span><span class="p">)</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">rotation</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
-		<span class="bp">self</span><span class="o">.</span><span class="n">rotation</span> <span class="o">=</span> <span class="n">rotation</span></div>
-
+		<span class="bp">self</span><span class="o">.</span><span class="n">rotation</span> <span class="o">=</span> <span class="n">rotation</span>
 
 <div class="viewcode-block" id="AngleEncoder.num_wires">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.AngleEncoder.num_wires">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.num_wires">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="nf">num_wires</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 		<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_pixels</span><span class="p">(</span><span class="n">image_shape</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="AngleEncoder.encode">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.AngleEncoder.encode">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.encode">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 		<span class="n">features</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pixels</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
 		<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_batched</span><span class="p">:</span>
@@ -480,13 +479,13 @@
 
 
 <div class="viewcode-block" id="AngleEncoder.measure">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.AngleEncoder.measure">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.measure">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">):</span>
 		<span class="k">return</span> <span class="p">[</span><span class="n">qml</span><span class="o">.</span><span class="n">expval</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">PauliZ</span><span class="p">(</span><span class="n">w</span><span class="p">))</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">wires</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="AngleEncoder.decode">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.AngleEncoder.decode">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.decode">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 		<span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_to_numpy</span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
 		<span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">image_shape</span><span class="p">)</span></div>
@@ -495,9 +494,19 @@
 
 
 <div class="viewcode-block" id="angle_embedding">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.angle_embedding">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.angle_embedding.html#hanai.encoders.angle_embedding">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">angle_embedding</span><span class="p">(</span><span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">rotation</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Y"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">	</span><span class="sd">"""Functional form of :class:`AngleEncoder`."""</span>
+<span class="w">	</span><span class="sd">"""Functional form of :class:`AngleEncoder`: ``AngleEncoder(rotation)(image, wires)``.</span>
+
+<span class="sd">	Use it inside a QNode when you only need the encoding gates; keep an encoder</span>
+<span class="sd">	instance instead when you also want to measure and decode.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		image: The image, with values in ``[0, 1]``, in the shape :class:`AngleEncoder` accepts.</span>
+<span class="sd">		wires: ``AngleEncoder(rotation).num_wires(image.shape)`` wires, in the layout :class:`AngleEncoder`</span>
+<span class="sd">			describes.</span>
+<span class="sd">		rotation: ``"Y"`` (default) or ``"X"``, as in the encoder.</span>
+<span class="sd">	"""</span>
 	<span class="n">AngleEncoder</span><span class="p">(</span><span class="n">rotation</span><span class="p">)(</span><span class="n">image</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span></div>
 
 </pre></div>

@@ -29,9 +29,10 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -44,6 +45,7 @@
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hanai/encoders/frqi_embedding';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -158,8 +160,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -296,8 +298,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -439,7 +441,7 @@
 
 
 <div class="viewcode-block" id="FRQIEncoder">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.FRQIEncoder">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FRQIEncoder</span><span class="p">(</span><span class="n">ImageEncoder</span><span class="p">):</span>
 <span class="w">	</span><span class="sd">"""Encode pixel intensities as rotation angles on one colour qubit.</span>
 
@@ -462,13 +464,13 @@
 	<span class="n">supports_batching</span> <span class="o">=</span> <span class="kc">True</span>
 
 <div class="viewcode-block" id="FRQIEncoder.num_wires">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.FRQIEncoder.num_wires">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.num_wires">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="nf">num_wires</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 		<span class="k">return</span> <span class="mi">1</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_position_qubits</span><span class="p">(</span><span class="n">image_shape</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="FRQIEncoder.encode">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.FRQIEncoder.encode">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.encode">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 		<span class="n">colour</span><span class="p">,</span> <span class="n">position</span> <span class="o">=</span> <span class="n">wires</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">wires</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
 		<span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
@@ -481,7 +483,7 @@
 
 
 <div class="viewcode-block" id="FRQIEncoder.decode">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.FRQIEncoder.decode">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.decode">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 		<span class="n">probs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_to_numpy</span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># [colour, position]</span>
 		<span class="n">n_pix</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_num_pixels</span><span class="p">(</span><span class="n">image_shape</span><span class="p">)</span>
@@ -492,9 +494,18 @@
 
 
 <div class="viewcode-block" id="frqi_embedding">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.frqi_embedding">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.frqi_embedding.html#hanai.encoders.frqi_embedding">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">frqi_embedding</span><span class="p">(</span><span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">	</span><span class="sd">"""Functional form of :class:`FRQIEncoder`: ``FRQIEncoder()(image, wires)``."""</span>
+<span class="w">	</span><span class="sd">"""Functional form of :class:`FRQIEncoder`: ``FRQIEncoder()(image, wires)``.</span>
+
+<span class="sd">	Use it inside a QNode when you only need the encoding gates; keep an encoder</span>
+<span class="sd">	instance instead when you also want to measure and decode.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		image: The image, with values in ``[0, 1]``, in the shape :class:`FRQIEncoder` accepts.</span>
+<span class="sd">		wires: ``FRQIEncoder().num_wires(image.shape)`` wires, in the layout :class:`FRQIEncoder`</span>
+<span class="sd">			describes.</span>
+<span class="sd">	"""</span>
 	<span class="n">FRQIEncoder</span><span class="p">()(</span><span class="n">image</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span></div>
 
 </pre></div>

@@ -30,9 +30,10 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -45,14 +46,15 @@
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/layers';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="hanai.resources" href="resources.html" />
-    <link rel="prev" title="hanai.qnn" href="qnn.html" />
+    <link rel="next" title="QuanvolutionalLayer" href="generated/hanai.layers.QuanvolutionalLayer.html" />
+    <link rel="prev" title="BaseQNN" href="generated/hanai.qnn.BaseQNN.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -161,8 +163,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -301,8 +303,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -389,12 +391,61 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="encoders.html">hanai.encoders</a></li>
-<li class="toctree-l1"><a class="reference internal" href="colour.html">Colour encoders</a></li>
-<li class="toctree-l1"><a class="reference internal" href="operations.html">hanai.operations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="qnn.html">hanai.qnn</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">hanai.layers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="resources.html">hanai.resources</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="encoders.html">hanai.encoders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.ImageEncoder.html">ImageEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.FRQIEncoder.html">FRQIEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.NEQREncoder.html">NEQREncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.GQIREncoder.html">GQIREncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.RealKetEncoder.html">RealKetEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.AmplitudeEncoder.html">AmplitudeEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.AngleEncoder.html">AngleEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.QubitLatticeEncoder.html">QubitLatticeEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.MCQIEncoder.html">MCQIEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.NCQIEncoder.html">NCQIEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.QSMCEncoder.html">QSMCEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.frqi_embedding.html">frqi_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.neqr_embedding.html">neqr_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.gqir_embedding.html">gqir_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.real_ket_embedding.html">real_ket_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.amplitude_embedding.html">amplitude_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.angle_embedding.html">angle_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.qubit_lattice_embedding.html">qubit_lattice_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.mcqi_embedding.html">mcqi_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.ncqi_embedding.html">ncqi_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.qsmc_embedding.html">qsmc_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.state_to_image.html">state_to_image</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="operations.html">hanai.operations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.frqi_position_registers.html">frqi_position_registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_position_registers.html">neqr_position_registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.flip_horizontal.html">flip_horizontal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.flip_vertical.html">flip_vertical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.transpose.html">transpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.rotate_90.html">rotate_90</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.rotate_180.html">rotate_180</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.rotate.html">rotate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.frqi_edge_detection.html">frqi_edge_detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.qhed.html">qhed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.decrement.html">decrement</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="qnn.html">hanai.qnn</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.qnn.BaseQNN.html">BaseQNN</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">hanai.layers</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.layers.QuanvolutionalLayer.html">QuanvolutionalLayer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">hanai.resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.encoder_resources.html">encoder_resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.circuit_resources.html">circuit_resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.compare_encoders.html">compare_encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.ResourceCount.html">ResourceCount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.resource_table.html">resource_table</a></li>
+</ul>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -458,117 +509,20 @@
   <section id="module-hanai.layers">
 <span id="hanai-layers"></span><h1>hanai.layers<a class="headerlink" href="#module-hanai.layers" title="Link to this heading">#</a></h1>
 <p>Quantum layers that plug into PyTorch models.</p>
-<p>See <a class="reference internal" href="../guide/layers.html"><span class="doc">Quanvolutional layer</span></a> for usage and <a class="reference internal" href="../examples.html"><span class="doc">Examples</span></a> for a full training script.</p>
-<dl class="py class">
-<dt class="sig sig-object py" id="hanai.layers.QuanvolutionalLayer">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hanai.layers.</span></span><span class="sig-name descname"><span class="pre">QuanvolutionalLayer</span></span><a class="reference internal" href="../_modules/hanai/layers/quanvolution.html#QuanvolutionalLayer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.layers.QuanvolutionalLayer" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="qnn.html#hanai.qnn.BaseQNN" title="hanai.qnn.base.BaseQNN"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseQNN</span></code></a></p>
-<p>Batched quanvolutional layer (Henderson et al., 2019, arXiv:1904.04767).</p>
-<p>A small quantum circuit is slid over the image like a convolution kernel. Each
-<code class="docutils literal notranslate"><span class="pre">kernel_size</span> <span class="pre">x</span> <span class="pre">kernel_size</span></code> patch (over all input channels) is angle-encoded
-onto one qubit per pixel, passed through a variational block and measured with
-<code class="docutils literal notranslate"><span class="pre">PauliZ</span></code> on every qubit, so the layer outputs <code class="docutils literal notranslate"><span class="pre">n_qubits</span></code> channels.</p>
-<p>All patches of the whole batch are extracted with <code class="docutils literal notranslate"><span class="pre">F.unfold</span></code> and evaluated in a
-single broadcast circuit execution, instead of one circuit call per patch.</p>
-<dl class="simple">
-<dt>Shape:</dt><dd><ul class="simple">
-<li><p>Input: <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">C,</span> <span class="pre">H,</span> <span class="pre">W)</span></code> with values in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code></p></li>
-<li><p>Output: <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">C</span> <span class="pre">*</span> <span class="pre">k</span> <span class="pre">*</span> <span class="pre">k,</span> <span class="pre">H_out,</span> <span class="pre">W_out)</span></code>, with <code class="docutils literal notranslate"><span class="pre">H_out</span></code>/<code class="docutils literal notranslate"><span class="pre">W_out</span></code> as for
-<code class="docutils literal notranslate"><span class="pre">nn.Conv2d</span></code> without padding or dilation. Values lie in <code class="docutils literal notranslate"><span class="pre">[-1,</span> <span class="pre">1]</span></code>.</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>in_channels</strong> – Number of input channels <code class="docutils literal notranslate"><span class="pre">C</span></code></p></li>
-<li><p><strong>kernel_size</strong> – Side <code class="docutils literal notranslate"><span class="pre">k</span></code> of the square patch</p></li>
-<li><p><strong>stride</strong> – Stride of the sliding window (defaults to <code class="docutils literal notranslate"><span class="pre">kernel_size</span></code>, as in the
-original paper)</p></li>
-<li><p><strong>n_layers</strong> – Number of variational layers</p></li>
-<li><p><strong>ansatz</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;strongly_entangling&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">qml.StronglyEntanglingLayers</span></code>, 3 angles
-per qubit per layer) or <code class="docutils literal notranslate"><span class="pre">&quot;basic_entangler&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">qml.BasicEntanglerLayers</span></code>,
-1 angle per qubit per layer, closer to the paper’s random circuits)</p></li>
-<li><p><strong>trainable</strong> – If <code class="docutils literal notranslate"><span class="pre">False</span></code> the circuit parameters are frozen at their random
-initialisation, which turns the layer into a fixed quantum feature map
-(the setting of the original paper)</p></li>
-<li><p><strong>input_scale</strong> – Pixel <code class="docutils literal notranslate"><span class="pre">p</span></code> is encoded as <code class="docutils literal notranslate"><span class="pre">RY(input_scale</span> <span class="pre">*</span> <span class="pre">p)</span></code>. The default
-<code class="docutils literal notranslate"><span class="pre">pi</span></code> maps <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> onto <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">pi]</span></code></p></li>
-<li><p><strong>device_name</strong> – PennyLane device name</p></li>
-<li><p><strong>diff_method</strong> – Differentiation method for the QNode</p></li>
-</ul>
-</dd>
-</dl>
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.layers.QuanvolutionalLayer.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_channels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stride</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ansatz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'strongly_entangling'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trainable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.141592653589793</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default.qubit'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diff_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'best'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/layers/quanvolution.html#QuanvolutionalLayer.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.layers.QuanvolutionalLayer.__init__" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>n_qubits</strong> – Number of qubits in the circuit</p></li>
-<li><p><strong>n_layers</strong> (<em>int</em>) – Number of layers in the variational circuit</p></li>
-<li><p><strong>device_name</strong> (<em>str</em>) – Name of the PennyLane device</p></li>
-<li><p><strong>diff_method</strong> (<em>str</em>) – Differentiation method for the quantum circuit</p></li>
-<li><p><strong>interface</strong> – Interface for the quantum device</p></li>
-<li><p><strong>in_channels</strong> (<em>int</em>)</p></li>
-<li><p><strong>kernel_size</strong> (<em>int</em>)</p></li>
-<li><p><strong>stride</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
-<li><p><strong>ansatz</strong> (<em>Literal</em><em>[</em><em>'strongly_entangling'</em><em>, </em><em>'basic_entangler'</em><em>]</em>)</p></li>
-<li><p><strong>trainable</strong> (<em>bool</em>)</p></li>
-<li><p><strong>input_scale</strong> (<em>float</em>)</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.layers.QuanvolutionalLayer.weight_shapes">
-<span class="sig-name descname"><span class="pre">weight_shapes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/layers/quanvolution.html#QuanvolutionalLayer.weight_shapes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.layers.QuanvolutionalLayer.weight_shapes" title="Link to this definition">#</a></dt>
-<dd><p>Parameter shape for the chosen ansatz.</p>
-<p><code class="docutils literal notranslate"><span class="pre">(n_layers,</span> <span class="pre">n_qubits,</span> <span class="pre">3)</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;strongly_entangling&quot;</span></code> and
-<code class="docutils literal notranslate"><span class="pre">(n_layers,</span> <span class="pre">n_qubits)</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;basic_entangler&quot;</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>dict[str, tuple[int, …]]</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.layers.QuanvolutionalLayer.forward">
-<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/layers/quanvolution.html#QuanvolutionalLayer.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.layers.QuanvolutionalLayer.forward" title="Link to this definition">#</a></dt>
-<dd><p>Apply the quantum kernel to every patch of every image in the batch.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>x</strong> (<em>Tensor</em>) – Tensor of shape <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">in_channels,</span> <span class="pre">H,</span> <span class="pre">W)</span></code> with values in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Tensor of shape <code class="docutils literal notranslate"><span class="pre">(B,</span> <span class="pre">out_channels,</span> <span class="pre">H_out,</span> <span class="pre">W_out)</span></code> with values in
-<code class="docutils literal notranslate"><span class="pre">[-1,</span> <span class="pre">1]</span></code>, where <code class="docutils literal notranslate"><span class="pre">out_channels</span> <span class="pre">=</span> <span class="pre">in_channels</span> <span class="pre">*</span> <span class="pre">kernel_size**2</span></code>.</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">x</span></code> is not 4-D or its channel count differs from
-    <code class="docutils literal notranslate"><span class="pre">in_channels</span></code>.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Tensor</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.layers.QuanvolutionalLayer.extra_repr">
-<span class="sig-name descname"><span class="pre">extra_repr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/layers/quanvolution.html#QuanvolutionalLayer.extra_repr"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.layers.QuanvolutionalLayer.extra_repr" title="Link to this definition">#</a></dt>
-<dd><p>Summary shown by <code class="docutils literal notranslate"><span class="pre">print(layer)</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
+<p>Every layer is a <a class="reference external" href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Module.html#torch.nn.Module" title="(in PyTorch v2.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">torch.nn.Module</span></code></a> built on <a class="reference internal" href="generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN" title="hanai.qnn.BaseQNN"><code class="xref py py-class docutils literal notranslate"><span class="pre">hanai.qnn.BaseQNN</span></code></a>, so it
+composes with classical layers inside any model. See <a class="reference internal" href="../guide/layers.html"><span class="doc">Quanvolutional layer</span></a> and the
+<a class="reference internal" href="../tutorials/quanvolution.html"><span class="doc">Quanvolutional neural networks</span></a> tutorial.</p>
+<section id="convolutional-layers">
+<h2>Convolutional layers<a class="headerlink" href="#convolutional-layers" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.layers.QuanvolutionalLayer.html#hanai.layers.QuanvolutionalLayer" title="hanai.layers.QuanvolutionalLayer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a></p></td>
+<td><p>Batched quanvolutional layer (Henderson et al., 2019, arXiv:1904.04767).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 </section>
 
 
@@ -582,20 +536,20 @@ initialisation, which turns the layer into a fixed quantum feature map
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="qnn.html"
+       href="generated/hanai.qnn.BaseQNN.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">hanai.qnn</p>
+        <p class="prev-next-title">BaseQNN</p>
       </div>
     </a>
     <a class="right-next"
-       href="resources.html"
+       href="generated/hanai.layers.QuanvolutionalLayer.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">hanai.resources</p>
+        <p class="prev-next-title">QuanvolutionalLayer</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -618,13 +572,7 @@ initialisation, which turns the layer into a fixed quantum feature map
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.layers.QuanvolutionalLayer"><code class="docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.layers.QuanvolutionalLayer.__init__"><code class="docutils literal notranslate"><span class="pre">QuanvolutionalLayer.__init__()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.layers.QuanvolutionalLayer.weight_shapes"><code class="docutils literal notranslate"><span class="pre">QuanvolutionalLayer.weight_shapes()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.layers.QuanvolutionalLayer.forward"><code class="docutils literal notranslate"><span class="pre">QuanvolutionalLayer.forward()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.layers.QuanvolutionalLayer.extra_repr"><code class="docutils literal notranslate"><span class="pre">QuanvolutionalLayer.extra_repr()</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convolutional-layers">Convolutional layers</a></li>
 </ul>
   </nav></div>
 

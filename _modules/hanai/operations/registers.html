@@ -29,9 +29,10 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -44,6 +45,7 @@
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hanai/operations/registers';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -158,8 +160,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -296,8 +298,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -443,25 +445,50 @@
 
 
 <div class="viewcode-block" id="frqi_position_registers">
-<a class="viewcode-back" href="../../../api/operations.html#hanai.operations.frqi_position_registers">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.frqi_position_registers.html#hanai.operations.frqi_position_registers">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">frqi_position_registers</span><span class="p">(</span><span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="nb">list</span><span class="p">]:</span>
 <span class="w">	</span><span class="sd">"""Return ``(row_wires, col_wires)`` for wires laid out as in :func:`hanai.encoders.frqi_embedding`.</span>
 
 <span class="sd">	``wires[0]`` is the colour qubit. The remaining wires index the row-major flattened</span>
 <span class="sd">	pixel, most significant bit first, so the first half holds the row and the second</span>
 <span class="sd">	half the column.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		wires: All the wires of an FRQI-encoded ``2^n x 2^n`` image, in encoder order.</span>
+
+<span class="sd">	Returns:</span>
+<span class="sd">		``(row_wires, col_wires)``, ``n`` wires each, most significant bit first.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If the position register cannot be split into two equal halves.</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.operations import frqi_position_registers</span>
+<span class="sd">		&gt;&gt;&gt; frqi_position_registers(range(5))</span>
+<span class="sd">		([1, 2], [3, 4])</span>
 <span class="sd">	"""</span>
 	<span class="k">return</span> <span class="n">_split</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">wires</span><span class="p">)[</span><span class="mi">1</span><span class="p">:],</span> <span class="s2">"FRQI"</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="neqr_position_registers">
-<a class="viewcode-back" href="../../../api/operations.html#hanai.operations.neqr_position_registers">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.neqr_position_registers.html#hanai.operations.neqr_position_registers">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">neqr_position_registers</span><span class="p">(</span><span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">intensity_qubits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="nb">list</span><span class="p">]:</span>
 <span class="w">	</span><span class="sd">"""Return ``(row_wires, col_wires)`` for wires laid out as in :func:`hanai.encoders.neqr_embedding`.</span>
 
 <span class="sd">	``wires[:intensity_qubits]`` hold the intensity. The rest is the big-endian, row-major</span>
 <span class="sd">	position register, so its first half is the row and its second half the column.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		wires: All the wires of an NEQR-encoded ``2^n x 2^n`` image, in encoder order.</span>
+<span class="sd">		intensity_qubits: Size of the intensity register (the encoder's</span>
+<span class="sd">			``intensity_bits``). Defaults to 8.</span>
+
+<span class="sd">	Returns:</span>
+<span class="sd">		``(row_wires, col_wires)``, ``n`` wires each, most significant bit first.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If the position register cannot be split into two equal halves.</span>
 <span class="sd">	"""</span>
 	<span class="k">return</span> <span class="n">_split</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">wires</span><span class="p">)[</span><span class="n">intensity_qubits</span><span class="p">:],</span> <span class="s2">"NEQR"</span><span class="p">)</span></div>
 

@@ -29,9 +29,10 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -44,6 +45,7 @@
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hanai/encoders/base';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -158,8 +160,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -296,8 +298,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -465,9 +467,31 @@
 
 
 <div class="viewcode-block" id="ImageEncoder">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.ImageEncoder">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ImageEncoder</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
-<span class="w">	</span><span class="sd">"""Base class for encoders that load a classical image into a quantum state."""</span>
+<span class="w">	</span><span class="sd">"""Base class for encoders that load a classical image into a quantum state.</span>
+
+<span class="sd">	Every encoder follows the same contract: :meth:`num_wires` sizes the circuit,</span>
+<span class="sd">	calling the encoder queues its gates, and :meth:`measure` plus :meth:`decode` read</span>
+<span class="sd">	the image back. To write a new encoder, subclass this and implement</span>
+<span class="sd">	:meth:`num_wires`, :meth:`encode` and :meth:`decode` (and :meth:`measure` if</span>
+<span class="sd">	``qml.probs`` on all wires is not what :meth:`decode` needs).</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; import numpy as np</span>
+<span class="sd">		&gt;&gt;&gt; import pennylane as qml</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.encoders import FRQIEncoder</span>
+<span class="sd">		&gt;&gt;&gt; image = np.array([[0.0, 0.25], [0.5, 1.0]])</span>
+<span class="sd">		&gt;&gt;&gt; encoder = FRQIEncoder()</span>
+<span class="sd">		&gt;&gt;&gt; wires = range(encoder.num_wires(image.shape))</span>
+<span class="sd">		&gt;&gt;&gt; @qml.qnode(qml.device("default.qubit"))</span>
+<span class="sd">		... def circuit():</span>
+<span class="sd">		...     encoder(image, wires)</span>
+<span class="sd">		...     return encoder.measure(wires)</span>
+<span class="sd">		&gt;&gt;&gt; np.round(encoder.decode(circuit(), image.shape), 6)</span>
+<span class="sd">		array([[0.  , 0.25],</span>
+<span class="sd">		       [0.5 , 1.  ]])</span>
+<span class="sd">	"""</span>
 
 	<span class="c1">#: Whether gradients flow from the encoded state back to the pixel values.</span>
 	<span class="n">differentiable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
@@ -483,33 +507,70 @@
 	<span class="c1"># ------------------------------------------------------------------ API</span>
 
 <div class="viewcode-block" id="ImageEncoder.num_wires">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.ImageEncoder.num_wires">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder.num_wires">[docs]</a>
 	<span class="nd">@abstractmethod</span>
 	<span class="k">def</span><span class="w"> </span><span class="nf">num_wires</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">		</span><span class="sd">"""Number of wires needed to encode an image of ``image_shape``."""</span></div>
+<span class="w">		</span><span class="sd">"""Number of wires needed to encode an image of ``image_shape``.</span>
+
+<span class="sd">		Args:</span>
+<span class="sd">			image_shape: Shape of one image, such as ``(H, W)`` or ``(C, H, W)``.</span>
+
+<span class="sd">		Returns:</span>
+<span class="sd">			The number of wires to pass to :meth:`__call__`.</span>
+<span class="sd">		"""</span></div>
 
 
 <div class="viewcode-block" id="ImageEncoder.encode">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.ImageEncoder.encode">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder.encode">[docs]</a>
 	<span class="nd">@abstractmethod</span>
 	<span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">		</span><span class="sd">"""Queue the encoding operations on ``wires``. Called by ``__call__``."""</span></div>
+<span class="w">		</span><span class="sd">"""Queue the encoding operations on ``wires``.</span>
+
+<span class="sd">		Subclasses implement this; users call the encoder itself (:meth:`__call__`),</span>
+<span class="sd">		which validates the image and the wires first.</span>
+
+<span class="sd">		Args:</span>
+<span class="sd">			image: The validated image (a batch while :meth:`__call__` runs with</span>
+<span class="sd">				``batched=True``; read pixels with ``self._pixels(image)``).</span>
+<span class="sd">			wires: Exactly :meth:`num_wires` wires.</span>
+<span class="sd">		"""</span></div>
 
 
 <div class="viewcode-block" id="ImageEncoder.measure">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.ImageEncoder.measure">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder.measure">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="nf">measure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">):</span>
-<span class="w">		</span><span class="sd">"""Measurement whose result :meth:`decode` expects. Defaults to ``qml.probs``."""</span>
+<span class="w">		</span><span class="sd">"""Measurement whose result :meth:`decode` expects.</span>
+
+<span class="sd">		Return it from the QNode after encoding. Defaults to ``qml.probs`` on all</span>
+<span class="sd">		``wires``; works with exact simulation and with finite shots.</span>
+
+<span class="sd">		Args:</span>
+<span class="sd">			wires: The wires the image was encoded on.</span>
+
+<span class="sd">		Returns:</span>
+<span class="sd">			A PennyLane measurement process.</span>
+<span class="sd">		"""</span>
 		<span class="k">return</span> <span class="n">qml</span><span class="o">.</span><span class="n">probs</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">wires</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="ImageEncoder.decode">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.ImageEncoder.decode">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder.decode">[docs]</a>
 	<span class="nd">@abstractmethod</span>
 	<span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">		</span><span class="sd">"""Rebuild an image of ``image_shape`` from the result of :meth:`measure`."""</span></div>
+<span class="w">		</span><span class="sd">"""Rebuild an image of ``image_shape`` from the result of :meth:`measure`.</span>
+
+<span class="sd">		Args:</span>
+<span class="sd">			result: What the QNode returned for :meth:`measure` (exact or estimated</span>
+<span class="sd">				from shots).</span>
+<span class="sd">			image_shape: Shape of the encoded image.</span>
+
+<span class="sd">		Returns:</span>
+<span class="sd">			The decoded image, a NumPy array of ``image_shape`` with values in ``[0, 1]``.</span>
+<span class="sd">		"""</span></div>
 
 
+<div class="viewcode-block" id="ImageEncoder.__call__">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder.__call__">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">batched</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">		</span><span class="sd">"""Validate ``image`` and ``wires``, then queue the encoding gates.</span>
 
@@ -549,10 +610,11 @@
 		<span class="k">try</span><span class="p">:</span>
 			<span class="bp">self</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
 		<span class="k">finally</span><span class="p">:</span>
-			<span class="bp">self</span><span class="o">.</span><span class="n">_batched</span> <span class="o">=</span> <span class="kc">False</span>
+			<span class="bp">self</span><span class="o">.</span><span class="n">_batched</span> <span class="o">=</span> <span class="kc">False</span></div>
+
 
 <div class="viewcode-block" id="ImageEncoder.decode_batch">
-<a class="viewcode-back" href="../../../api/encoders.html#hanai.encoders.ImageEncoder.decode_batch">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder.decode_batch">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="nf">decode_batch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">,</span> <span class="o">**</span><span class="n">decode_kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">		</span><span class="sd">"""Decode the result of a batched QNode into a stack of images.</span>
 

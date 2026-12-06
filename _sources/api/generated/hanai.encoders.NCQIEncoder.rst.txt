@@ -1,0 +1,52 @@
+﻿NCQIEncoder
+===========
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: NCQIEncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~NCQIEncoder.__call__
+   ~NCQIEncoder.num_wires
+   ~NCQIEncoder.encode
+   ~NCQIEncoder.measure
+   ~NCQIEncoder.decode
+   ~NCQIEncoder.decode_batch
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~NCQIEncoder.differentiable
+   ~NCQIEncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: NCQIEncoder.__call__
+
+.. automethod:: NCQIEncoder.num_wires
+
+.. automethod:: NCQIEncoder.encode
+
+.. automethod:: NCQIEncoder.measure
+
+.. automethod:: NCQIEncoder.decode
+
+.. automethod:: NCQIEncoder.decode_batch
+
+.. autoattribute:: NCQIEncoder.differentiable
+
+.. autoattribute:: NCQIEncoder.supports_batching

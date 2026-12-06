@@ -1,0 +1,6 @@
+﻿rotate\_90
+==========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: rotate_90

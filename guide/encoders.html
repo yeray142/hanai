@@ -30,9 +30,10 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -45,6 +46,7 @@
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -163,8 +165,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -303,8 +305,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -460,7 +462,7 @@
   <section class="tex2jax_ignore mathjax_ignore" id="encoding-images">
 <h1>Encoding images<a class="headerlink" href="#encoding-images" title="Link to this heading">#</a></h1>
 <p>An encoder loads a classical image into a quantum state. Hanai’s encoders all
-implement <a class="reference internal" href="../api/encoders.html#hanai.encoders.ImageEncoder" title="hanai.encoders.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">hanai.encoders.ImageEncoder</span></code></a>, so you can swap one for another
+implement <a class="reference internal" href="../api/generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder" title="hanai.encoders.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">hanai.encoders.ImageEncoder</span></code></a>, so you can swap one for another
 without changing the rest of the circuit.</p>
 <section id="the-encoder-contract">
 <h2>The encoder contract<a class="headerlink" href="#the-encoder-contract" title="Link to this heading">#</a></h2>
@@ -571,7 +573,7 @@ circuit (see <a class="reference internal" href="#batches">Batches</a>).</p></li
 brightness (pass <code class="docutils literal notranslate"><span class="pre">norm</span></code> to <code class="docutils literal notranslate"><span class="pre">decode</span></code>); FRQI adds one qubit and keeps each pixel’s value
 independent; NEQR is exact and suits algorithms that compare or copy pixel values;
 angle encoding needs a qubit per pixel, so use it for patches or pooled features, as
-<a class="reference internal" href="../api/layers.html#hanai.layers.QuanvolutionalLayer" title="hanai.layers.QuanvolutionalLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a> does. GQIR is NEQR for images whose sides
+<a class="reference internal" href="../api/generated/hanai.layers.QuanvolutionalLayer.html#hanai.layers.QuanvolutionalLayer" title="hanai.layers.QuanvolutionalLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a> does. GQIR is NEQR for images whose sides
 are not powers of two; Real Ket is amplitude encoding in an order that makes image
 detail show up as entanglement between scales; the qubit lattice is the shallowest
 circuit of all (depth 1) when you can afford a qubit per pixel.</p>
@@ -781,7 +783,7 @@ the images instead.</p>
 </section>
 <section id="reading-an-image-from-a-statevector">
 <h2>Reading an image from a statevector<a class="headerlink" href="#reading-an-image-from-a-statevector" title="Link to this heading">#</a></h2>
-<p>On a simulator, <a class="reference internal" href="../api/encoders.html#hanai.encoders.state_to_image" title="hanai.encoders.state_to_image"><code class="xref py py-func docutils literal notranslate"><span class="pre">state_to_image()</span></code></a> turns a <code class="docutils literal notranslate"><span class="pre">qml.state()</span></code> result
+<p>On a simulator, <a class="reference internal" href="../api/generated/hanai.encoders.state_to_image.html#hanai.encoders.state_to_image" title="hanai.encoders.state_to_image"><code class="xref py py-func docutils literal notranslate"><span class="pre">state_to_image()</span></code></a> turns a <code class="docutils literal notranslate"><span class="pre">qml.state()</span></code> result
 back into an image, using the encoder’s own <code class="docutils literal notranslate"><span class="pre">measure</span></code> and <code class="docutils literal notranslate"><span class="pre">decode</span></code>. That is handy to
 check what an operation did to an encoded image:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">state_to_image</span>
@@ -805,7 +807,7 @@ encodings.</p>
 </section>
 <section id="writing-a-new-encoder">
 <h2>Writing a new encoder<a class="headerlink" href="#writing-a-new-encoder" title="Link to this heading">#</a></h2>
-<p>Subclass <a class="reference internal" href="../api/encoders.html#hanai.encoders.ImageEncoder" title="hanai.encoders.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a> and implement <code class="docutils literal notranslate"><span class="pre">num_wires</span></code>, <code class="docutils literal notranslate"><span class="pre">encode</span></code> and
+<p>Subclass <a class="reference internal" href="../api/generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder" title="hanai.encoders.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a> and implement <code class="docutils literal notranslate"><span class="pre">num_wires</span></code>, <code class="docutils literal notranslate"><span class="pre">encode</span></code> and
 <code class="docutils literal notranslate"><span class="pre">decode</span></code>; override <code class="docutils literal notranslate"><span class="pre">measure</span></code> if <code class="docutils literal notranslate"><span class="pre">qml.probs</span></code> is not what <code class="docutils literal notranslate"><span class="pre">decode</span></code> needs, and set
 <code class="docutils literal notranslate"><span class="pre">differentiable</span> <span class="pre">=</span> <span class="pre">False</span></code> for basis encodings. <code class="docutils literal notranslate"><span class="pre">__call__</span></code> already validates the image
 and the wire count. The helper <code class="docutils literal notranslate"><span class="pre">_position_qubits(shape)</span></code> returns

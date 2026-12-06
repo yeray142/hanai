@@ -30,9 +30,10 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -45,6 +46,7 @@
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -53,7 +55,7 @@
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Colour encoders" href="colour.html" />
+    <link rel="next" title="ImageEncoder" href="generated/hanai.encoders.ImageEncoder.html" />
     <link rel="prev" title="API reference" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -163,8 +165,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -303,8 +305,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -391,12 +393,61 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">hanai.encoders</a></li>
-<li class="toctree-l1"><a class="reference internal" href="colour.html">Colour encoders</a></li>
-<li class="toctree-l1"><a class="reference internal" href="operations.html">hanai.operations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="qnn.html">hanai.qnn</a></li>
-<li class="toctree-l1"><a class="reference internal" href="layers.html">hanai.layers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="resources.html">hanai.resources</a></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">hanai.encoders</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.ImageEncoder.html">ImageEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.FRQIEncoder.html">FRQIEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.NEQREncoder.html">NEQREncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.GQIREncoder.html">GQIREncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.RealKetEncoder.html">RealKetEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.AmplitudeEncoder.html">AmplitudeEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.AngleEncoder.html">AngleEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.QubitLatticeEncoder.html">QubitLatticeEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.MCQIEncoder.html">MCQIEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.NCQIEncoder.html">NCQIEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.QSMCEncoder.html">QSMCEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.frqi_embedding.html">frqi_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.neqr_embedding.html">neqr_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.gqir_embedding.html">gqir_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.real_ket_embedding.html">real_ket_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.amplitude_embedding.html">amplitude_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.angle_embedding.html">angle_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.qubit_lattice_embedding.html">qubit_lattice_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.mcqi_embedding.html">mcqi_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.ncqi_embedding.html">ncqi_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.qsmc_embedding.html">qsmc_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.state_to_image.html">state_to_image</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="operations.html">hanai.operations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.frqi_position_registers.html">frqi_position_registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_position_registers.html">neqr_position_registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.flip_horizontal.html">flip_horizontal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.flip_vertical.html">flip_vertical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.transpose.html">transpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.rotate_90.html">rotate_90</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.rotate_180.html">rotate_180</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.rotate.html">rotate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.frqi_edge_detection.html">frqi_edge_detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.qhed.html">qhed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.decrement.html">decrement</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="qnn.html">hanai.qnn</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.qnn.BaseQNN.html">BaseQNN</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="layers.html">hanai.layers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.layers.QuanvolutionalLayer.html">QuanvolutionalLayer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">hanai.resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.encoder_resources.html">encoder_resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.circuit_resources.html">circuit_resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.compare_encoders.html">compare_encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.ResourceCount.html">ResourceCount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.resource_table.html">resource_table</a></li>
+</ul>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -460,950 +511,167 @@
   <section id="module-hanai.encoders">
 <span id="hanai-encoders"></span><h1>hanai.encoders<a class="headerlink" href="#module-hanai.encoders" title="Link to this heading">#</a></h1>
 <p>Quantum encoders for image data.</p>
-<p>Every encoder implements <a class="reference internal" href="#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">num_wires</span></code>,
+<p>Every encoder implements <a class="reference internal" href="generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">num_wires</span></code>,
 <code class="docutils literal notranslate"><span class="pre">__call__(image,</span> <span class="pre">wires)</span></code> to queue the gates, <code class="docutils literal notranslate"><span class="pre">measure(wires)</span></code> and <code class="docutils literal notranslate"><span class="pre">decode</span></code>.
 The lowercase <code class="docutils literal notranslate"><span class="pre">*_embedding</span></code> functions are one-line functional shortcuts, and
-<a class="reference internal" href="#hanai.encoders.state_to_image" title="hanai.encoders.state_to_image"><code class="xref py py-func docutils literal notranslate"><span class="pre">state_to_image()</span></code></a> decodes an image from a simulator’s statevector.</p>
-<p>See <a class="reference internal" href="../guide/encoders.html"><span class="doc">Encoding images</span></a> for the wire layouts and worked examples.</p>
-<section id="shared-interface">
-<h2>Shared interface<a class="headerlink" href="#shared-interface" title="Link to this heading">#</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="hanai.encoders.ImageEncoder">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">ImageEncoder</span></span><a class="reference internal" href="../_modules/hanai/encoders/base.html#ImageEncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.ImageEncoder" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
-<p>Base class for encoders that load a classical image into a quantum state.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="hanai.encoders.ImageEncoder.differentiable">
-<span class="sig-name descname"><span class="pre">differentiable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#hanai.encoders.ImageEncoder.differentiable" title="Link to this definition">#</a></dt>
-<dd><p>Whether gradients flow from the encoded state back to the pixel values.</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="hanai.encoders.ImageEncoder.supports_batching">
-<span class="sig-name descname"><span class="pre">supports_batching</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#hanai.encoders.ImageEncoder.supports_batching" title="Link to this definition">#</a></dt>
-<dd><p>Whether <code class="docutils literal notranslate"><span class="pre">encoder(images,</span> <span class="pre">wires,</span> <span class="pre">batched=True)</span></code> works. Batches use PennyLane’s
-parameter broadcasting, so they need a circuit whose gates do not depend on the
-pixel values; basis encodings (NEQR, GQIR, NCQI) cannot batch.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.ImageEncoder.num_wires">
-<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">num_wires</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/base.html#ImageEncoder.num_wires"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.ImageEncoder.num_wires" title="Link to this definition">#</a></dt>
-<dd><p>Number of wires needed to encode an image of <code class="docutils literal notranslate"><span class="pre">image_shape</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.ImageEncoder.encode">
-<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/base.html#ImageEncoder.encode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.ImageEncoder.encode" title="Link to this definition">#</a></dt>
-<dd><p>Queue the encoding operations on <code class="docutils literal notranslate"><span class="pre">wires</span></code>. Called by <code class="docutils literal notranslate"><span class="pre">__call__</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.ImageEncoder.measure">
-<span class="sig-name descname"><span class="pre">measure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/base.html#ImageEncoder.measure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.ImageEncoder.measure" title="Link to this definition">#</a></dt>
-<dd><p>Measurement whose result <a class="reference internal" href="#hanai.encoders.ImageEncoder.decode" title="hanai.encoders.ImageEncoder.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a> expects. Defaults to <code class="docutils literal notranslate"><span class="pre">qml.probs</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>wires</strong> (<em>Sequence</em>)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.ImageEncoder.decode">
-<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/base.html#ImageEncoder.decode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.ImageEncoder.decode" title="Link to this definition">#</a></dt>
-<dd><p>Rebuild an image of <code class="docutils literal notranslate"><span class="pre">image_shape</span></code> from the result of <a class="reference internal" href="#hanai.encoders.ImageEncoder.measure" title="hanai.encoders.ImageEncoder.measure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">measure()</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>result</strong> (<em>Any</em>)</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.ImageEncoder.decode_batch">
-<span class="sig-name descname"><span class="pre">decode_batch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">decode_kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/base.html#ImageEncoder.decode_batch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.ImageEncoder.decode_batch" title="Link to this definition">#</a></dt>
-<dd><p>Decode the result of a batched QNode into a stack of images.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>result</strong> (<em>Any</em>) – What the QNode returned for <code class="docutils literal notranslate"><span class="pre">encoder(images,</span> <span class="pre">wires,</span> <span class="pre">batched=True)</span></code>
-followed by <code class="docutils literal notranslate"><span class="pre">encoder.measure(wires)</span></code>.</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>) – Shape of one image.</p></li>
-<li><p><strong>**decode_kwargs</strong> (<em>Any</em>) – Passed on to <a class="reference internal" href="#hanai.encoders.ImageEncoder.decode" title="hanai.encoders.ImageEncoder.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a>. A list or 1-D array with one
-value per image (such as <code class="docutils literal notranslate"><span class="pre">norm=</span></code> for amplitude encodings) is split, so
-each image gets its own value.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>An array of shape <code class="docutils literal notranslate"><span class="pre">(batch,</span> <span class="pre">*image_shape)</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
+<a class="reference internal" href="generated/hanai.encoders.state_to_image.html#hanai.encoders.state_to_image" title="hanai.encoders.state_to_image"><code class="xref py py-func docutils literal notranslate"><span class="pre">state_to_image()</span></code></a> decodes an image from a simulator’s statevector.</p>
+<p>Load classical images into quantum states and read them back. Every encoder shares the
+<a class="reference internal" href="generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder" title="hanai.encoders.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a> contract, so encoders are interchangeable inside a circuit. The
+<a class="reference internal" href="../guide/encoders.html"><span class="doc">Encoding images</span></a> and <a class="reference internal" href="../guide/colour.html"><span class="doc">Encoding colour images</span></a> guides explain each wire layout with
+worked examples, and <a class="reference internal" href="../tutorials/encoder_gallery.html"><span class="doc">Comparing quantum image encoders</span></a> compares them.</p>
+<section id="base-class">
+<h2>Base class<a class="headerlink" href="#base-class" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder" title="hanai.encoders.ImageEncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a></p></td>
+<td><p>Base class for encoders that load a classical image into a quantum state.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="encoders">
-<h2>Encoders<a class="headerlink" href="#encoders" title="Link to this heading">#</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="hanai.encoders.FRQIEncoder">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">FRQIEncoder</span></span><a class="reference internal" href="../_modules/hanai/encoders/frqi_embedding.html#FRQIEncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.FRQIEncoder" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a></p>
-<p>Encode pixel intensities as rotation angles on one colour qubit.</p>
-<p>The prepared state is</p>
-<div class="math notranslate nohighlight">
-\[|I\rangle = \frac{1}{\sqrt{2^n}} \sum_{k}
-\left(\cos\theta_k |0\rangle + \sin\theta_k |1\rangle\right) |k\rangle,
-\qquad \theta_k = \frac{\pi}{2} x_k,\]</div>
-<p>so a pixel value <code class="docutils literal notranslate"><span class="pre">x_k</span></code> in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> maps linearly to an angle in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">pi/2]</span></code>.
-The map is smooth, so gradients flow back to the pixels (any autodiff interface).</p>
-<p>Wire layout: <code class="docutils literal notranslate"><span class="pre">wires[0]</span></code> is the colour qubit, <code class="docutils literal notranslate"><span class="pre">wires[1:]</span></code> is the big-endian
-position register (<code class="docutils literal notranslate"><span class="pre">ceil(log2(num_pixels))</span></code> qubits). Positions past the last
-pixel are left at angle 0. Supports batches (<code class="docutils literal notranslate"><span class="pre">batched=True</span></code>).</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="hanai.encoders.FRQIEncoder.supports_batching">
-<span class="sig-name descname"><span class="pre">supports_batching</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#hanai.encoders.FRQIEncoder.supports_batching" title="Link to this definition">#</a></dt>
-<dd><p>Whether <code class="docutils literal notranslate"><span class="pre">encoder(images,</span> <span class="pre">wires,</span> <span class="pre">batched=True)</span></code> works. Batches use PennyLane’s
-parameter broadcasting, so they need a circuit whose gates do not depend on the
-pixel values; basis encodings (NEQR, GQIR, NCQI) cannot batch.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.FRQIEncoder.num_wires">
-<span class="sig-name descname"><span class="pre">num_wires</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/frqi_embedding.html#FRQIEncoder.num_wires"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.FRQIEncoder.num_wires" title="Link to this definition">#</a></dt>
-<dd><p>Number of wires needed to encode an image of <code class="docutils literal notranslate"><span class="pre">image_shape</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.FRQIEncoder.encode">
-<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/frqi_embedding.html#FRQIEncoder.encode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.FRQIEncoder.encode" title="Link to this definition">#</a></dt>
-<dd><p>Queue the encoding operations on <code class="docutils literal notranslate"><span class="pre">wires</span></code>. Called by <code class="docutils literal notranslate"><span class="pre">__call__</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.FRQIEncoder.decode">
-<span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/frqi_embedding.html#FRQIEncoder.decode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.FRQIEncoder.decode" title="Link to this definition">#</a></dt>
-<dd><p>Rebuild an image of <code class="docutils literal notranslate"><span class="pre">image_shape</span></code> from the result of <code class="xref py py-meth docutils literal notranslate"><span class="pre">measure()</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>result</strong> (<em>Any</em>)</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="hanai.encoders.NEQREncoder">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">NEQREncoder</span></span><a class="reference internal" href="../_modules/hanai/encoders/neqr_embedding.html#NEQREncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.NEQREncoder" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a></p>
-<p>Encode each quantised pixel intensity in a <code class="docutils literal notranslate"><span class="pre">q</span></code>-qubit basis register.</p>
-<p>The prepared state is</p>
-<div class="math notranslate nohighlight">
-\[|I\rangle = \frac{1}{\sqrt{2^n}} \sum_k |v_k\rangle |k\rangle,
-\qquad v_k = \mathrm{round}\left(x_k (2^q - 1)\right).\]</div>
-<p>Wire layout: <code class="docutils literal notranslate"><span class="pre">wires[:q]</span></code> is the intensity register (most significant bit
-first), <code class="docutils literal notranslate"><span class="pre">wires[q:]</span></code> is the big-endian position register
-(<code class="docutils literal notranslate"><span class="pre">ceil(log2(num_pixels))</span></code> qubits). For a <code class="docutils literal notranslate"><span class="pre">2^m</span> <span class="pre">x</span> <span class="pre">2^m</span></code> image this is the
-usual NEQR layout of <code class="docutils literal notranslate"><span class="pre">m</span></code> row qubits followed by <code class="docutils literal notranslate"><span class="pre">m</span></code> column qubits.</p>
-<p>NEQR is a basis encoding, so it is not differentiable with respect to pixels.
-Decoding is exact from any measurement that keeps one shot per pixel.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>intensity_bits</strong> – Number of qubits <code class="docutils literal notranslate"><span class="pre">q</span></code> in the intensity register, so pixel
-values are quantised to <code class="docutils literal notranslate"><span class="pre">2^q</span></code> grey levels. Defaults to 8 (256 levels).</p>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="hanai.encoders.NEQREncoder.differentiable">
-<span class="sig-name descname"><span class="pre">differentiable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#hanai.encoders.NEQREncoder.differentiable" title="Link to this definition">#</a></dt>
-<dd><p>Whether gradients flow from the encoded state back to the pixel values.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.NEQREncoder.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">intensity_bits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/neqr_embedding.html#NEQREncoder.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.NEQREncoder.__init__" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>intensity_bits</strong> (<em>int</em>)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.NEQREncoder.num_wires">
-<span class="sig-name descname"><span class="pre">num_wires</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/neqr_embedding.html#NEQREncoder.num_wires"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.NEQREncoder.num_wires" title="Link to this definition">#</a></dt>
-<dd><p>Number of wires needed to encode an image of <code class="docutils literal notranslate"><span class="pre">image_shape</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.NEQREncoder.encode">
-<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/neqr_embedding.html#NEQREncoder.encode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.NEQREncoder.encode" title="Link to this definition">#</a></dt>
-<dd><p>Queue the encoding operations on <code class="docutils literal notranslate"><span class="pre">wires</span></code>. Called by <code class="docutils literal notranslate"><span class="pre">__call__</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.NEQREncoder.decode">
-<span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/neqr_embedding.html#NEQREncoder.decode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.NEQREncoder.decode" title="Link to this definition">#</a></dt>
-<dd><p>Rebuild an image of <code class="docutils literal notranslate"><span class="pre">image_shape</span></code> from the result of <code class="xref py py-meth docutils literal notranslate"><span class="pre">measure()</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>result</strong> (<em>Any</em>)</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="hanai.encoders.AngleEncoder">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">AngleEncoder</span></span><a class="reference internal" href="../_modules/hanai/encoders/angle_embedding.html#AngleEncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AngleEncoder" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a></p>
-<p>Rotate one qubit per pixel by <code class="docutils literal notranslate"><span class="pre">pi</span> <span class="pre">*</span> <span class="pre">x</span></code>.</p>
-<p>Each wire ends in <code class="docutils literal notranslate"><span class="pre">cos(pi</span> <span class="pre">x/2)|0&gt;</span> <span class="pre">+</span> <span class="pre">sin(pi</span> <span class="pre">x/2)|1&gt;</span></code> (up to a phase for <code class="docutils literal notranslate"><span class="pre">&quot;X&quot;</span></code>),
-so <code class="docutils literal notranslate"><span class="pre">&lt;Z&gt;</span> <span class="pre">=</span> <span class="pre">cos(pi</span> <span class="pre">x)</span></code> and decoding is <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">arccos(&lt;Z&gt;)</span> <span class="pre">/</span> <span class="pre">pi</span></code>. Uses as many
-wires as pixels, so it suits small images, patches or pooled features.
-Differentiable in every interface.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>rotation</strong> – <code class="docutils literal notranslate"><span class="pre">&quot;Y&quot;</span></code> (default, real amplitudes) or <code class="docutils literal notranslate"><span class="pre">&quot;X&quot;</span></code>.</p>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="hanai.encoders.AngleEncoder.supports_batching">
-<span class="sig-name descname"><span class="pre">supports_batching</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#hanai.encoders.AngleEncoder.supports_batching" title="Link to this definition">#</a></dt>
-<dd><p>Whether <code class="docutils literal notranslate"><span class="pre">encoder(images,</span> <span class="pre">wires,</span> <span class="pre">batched=True)</span></code> works. Batches use PennyLane’s
-parameter broadcasting, so they need a circuit whose gates do not depend on the
-pixel values; basis encodings (NEQR, GQIR, NCQI) cannot batch.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.AngleEncoder.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Y'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/angle_embedding.html#AngleEncoder.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AngleEncoder.__init__" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>rotation</strong> (<em>str</em>)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.AngleEncoder.num_wires">
-<span class="sig-name descname"><span class="pre">num_wires</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/angle_embedding.html#AngleEncoder.num_wires"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AngleEncoder.num_wires" title="Link to this definition">#</a></dt>
-<dd><p>Number of wires needed to encode an image of <code class="docutils literal notranslate"><span class="pre">image_shape</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.AngleEncoder.encode">
-<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/angle_embedding.html#AngleEncoder.encode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AngleEncoder.encode" title="Link to this definition">#</a></dt>
-<dd><p>Queue the encoding operations on <code class="docutils literal notranslate"><span class="pre">wires</span></code>. Called by <code class="docutils literal notranslate"><span class="pre">__call__</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.AngleEncoder.measure">
-<span class="sig-name descname"><span class="pre">measure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/angle_embedding.html#AngleEncoder.measure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AngleEncoder.measure" title="Link to this definition">#</a></dt>
-<dd><p>Measurement whose result <a class="reference internal" href="#hanai.encoders.AngleEncoder.decode" title="hanai.encoders.AngleEncoder.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a> expects. Defaults to <code class="docutils literal notranslate"><span class="pre">qml.probs</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>wires</strong> (<em>Sequence</em>)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.AngleEncoder.decode">
-<span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/angle_embedding.html#AngleEncoder.decode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AngleEncoder.decode" title="Link to this definition">#</a></dt>
-<dd><p>Rebuild an image of <code class="docutils literal notranslate"><span class="pre">image_shape</span></code> from the result of <a class="reference internal" href="#hanai.encoders.AngleEncoder.measure" title="hanai.encoders.AngleEncoder.measure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">measure()</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>result</strong> (<em>Any</em>)</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">AmplitudeEncoder</span></span><a class="reference internal" href="../_modules/hanai/encoders/amplitude_embedding.html#AmplitudeEncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a></p>
-<p>Load the L2-normalised image into the amplitudes of <code class="docutils literal notranslate"><span class="pre">ceil(log2(N))</span></code> qubits.</p>
-<p>The state is <code class="docutils literal notranslate"><span class="pre">sum_k</span> <span class="pre">(x_k</span> <span class="pre">/</span> <span class="pre">||x||)</span> <span class="pre">|k&gt;</span></code>, zero-padded up to a power of two.
-This is the most qubit-efficient encoding, but the overall scale <code class="docutils literal notranslate"><span class="pre">||x||</span></code> is
-lost: pass <code class="docutils literal notranslate"><span class="pre">norm</span></code> to <a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.decode" title="hanai.encoders.AmplitudeEncoder.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a> to restore it, otherwise the decoded
-image has unit L2 norm. Differentiable in every interface.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.supports_batching">
-<span class="sig-name descname"><span class="pre">supports_batching</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.supports_batching" title="Link to this definition">#</a></dt>
-<dd><p>Whether <code class="docutils literal notranslate"><span class="pre">encoder(images,</span> <span class="pre">wires,</span> <span class="pre">batched=True)</span></code> works. Batches use PennyLane’s
-parameter broadcasting, so they need a circuit whose gates do not depend on the
-pixel values; basis encodings (NEQR, GQIR, NCQI) cannot batch.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.num_wires">
-<span class="sig-name descname"><span class="pre">num_wires</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/amplitude_embedding.html#AmplitudeEncoder.num_wires"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.num_wires" title="Link to this definition">#</a></dt>
-<dd><p>Number of wires needed to encode an image of <code class="docutils literal notranslate"><span class="pre">image_shape</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.encode">
-<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/amplitude_embedding.html#AmplitudeEncoder.encode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.encode" title="Link to this definition">#</a></dt>
-<dd><p>Queue the encoding operations on <code class="docutils literal notranslate"><span class="pre">wires</span></code>. Called by <code class="docutils literal notranslate"><span class="pre">__call__</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.decode">
-<span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/amplitude_embedding.html#AmplitudeEncoder.decode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.decode" title="Link to this definition">#</a></dt>
-<dd><p>Rebuild an image of <code class="docutils literal notranslate"><span class="pre">image_shape</span></code> from the result of <code class="xref py py-meth docutils literal notranslate"><span class="pre">measure()</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>result</strong> (<em>Any</em>)</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
-<li><p><strong>norm</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="hanai.encoders.GQIREncoder">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">GQIREncoder</span></span><a class="reference internal" href="../_modules/hanai/encoders/gqir_embedding.html#GQIREncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.GQIREncoder" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a></p>
-<p>NEQR for images of any size: one position register per image axis.</p>
-<p>For an <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">x</span> <span class="pre">W</span></code> image with <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">ceil(log2</span> <span class="pre">H)</span></code> and <code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">=</span> <span class="pre">ceil(log2</span> <span class="pre">W)</span></code>, the
-prepared state is</p>
-<div class="math notranslate nohighlight">
-\[|I\rangle = \frac{1}{\sqrt{2^{h+w}}} \sum_{y=0}^{H-1} \sum_{x=0}^{W-1}
-|v_{yx}\rangle |y\rangle |x\rangle,
-\qquad v_{yx} = \mathrm{round}\left(x_{yx} (2^q - 1)\right),\]</div>
-<p>and every <code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">x)</span></code> outside the image keeps intensity 0. Unlike
-<a class="reference internal" href="#hanai.encoders.NEQREncoder" title="hanai.encoders.NEQREncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">NEQREncoder</span></code></a>, which flattens the image into one position register, the
-row and the column always have their own registers, so <code class="docutils literal notranslate"><span class="pre">|y&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">|x&gt;</span></code> are
-the true coordinates even when <code class="docutils literal notranslate"><span class="pre">W</span></code> is not a power of two (for a <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">x</span> <span class="pre">5</span></code> image,
-pixel <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">2)</span></code> is <code class="docutils literal notranslate"><span class="pre">|01&gt;|010&gt;</span></code>). On <code class="docutils literal notranslate"><span class="pre">2^m</span> <span class="pre">x</span> <span class="pre">2^n</span></code> images GQIR is INEQR
-(Jiang and Wang, 2015), and on <code class="docutils literal notranslate"><span class="pre">2^n</span> <span class="pre">x</span> <span class="pre">2^n</span></code> images it prepares the same state as
-NEQR.</p>
-<p>The encoder accepts images of any number of axes: each axis <code class="docutils literal notranslate"><span class="pre">d</span></code> of length
-<code class="docutils literal notranslate"><span class="pre">L_d</span></code> gets a big-endian register of <code class="docutils literal notranslate"><span class="pre">ceil(log2</span> <span class="pre">L_d)</span></code> qubits (at least one), in
-axis order. A <code class="docutils literal notranslate"><span class="pre">(C,</span> <span class="pre">H,</span> <span class="pre">W)</span></code> image therefore gets channel, row and column
-registers.</p>
-<p>Wire layout: <code class="docutils literal notranslate"><span class="pre">wires[:q]</span></code> is the intensity register (most significant bit
-first), followed by the axis registers; <a class="reference internal" href="#hanai.encoders.GQIREncoder.registers" title="hanai.encoders.GQIREncoder.registers"><code class="xref py py-meth docutils literal notranslate"><span class="pre">registers()</span></code></a> splits a wire list for
-you. GQIR is a basis encoding, so it is not differentiable with respect to pixels.
-Decoding takes the most likely intensity at each position, so it is exact on a
-simulator and needs only enough shots to see every position once.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>intensity_bits</strong> – Number of qubits <code class="docutils literal notranslate"><span class="pre">q</span></code> in the intensity register, so pixel
-values are quantised to <code class="docutils literal notranslate"><span class="pre">2^q</span></code> grey levels. Defaults to 8 (256 levels).</p>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="hanai.encoders.GQIREncoder.differentiable">
-<span class="sig-name descname"><span class="pre">differentiable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#hanai.encoders.GQIREncoder.differentiable" title="Link to this definition">#</a></dt>
-<dd><p>Whether gradients flow from the encoded state back to the pixel values.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.GQIREncoder.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">intensity_bits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/gqir_embedding.html#GQIREncoder.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.GQIREncoder.__init__" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>intensity_bits</strong> (<em>int</em>)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.GQIREncoder.num_wires">
-<span class="sig-name descname"><span class="pre">num_wires</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/gqir_embedding.html#GQIREncoder.num_wires"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.GQIREncoder.num_wires" title="Link to this definition">#</a></dt>
-<dd><p>Intensity qubits plus <code class="docutils literal notranslate"><span class="pre">ceil(log2</span> <span class="pre">L)</span></code> (at least 1) qubits per image axis.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.GQIREncoder.registers">
-<span class="sig-name descname"><span class="pre">registers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/gqir_embedding.html#GQIREncoder.registers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.GQIREncoder.registers" title="Link to this definition">#</a></dt>
-<dd><p>Split <code class="docutils literal notranslate"><span class="pre">wires</span></code> into <code class="docutils literal notranslate"><span class="pre">(intensity_wires,</span> <span class="pre">[axis_0_wires,</span> <span class="pre">axis_1_wires,</span> <span class="pre">...])</span></code>.</p>
-<p>For a 2-D image this is <code class="docutils literal notranslate"><span class="pre">(intensity,</span> <span class="pre">[row_wires,</span> <span class="pre">col_wires])</span></code>, ready for
-position-register operations that act on rows or columns.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">wires</span></code> does not hold exactly <a class="reference internal" href="#hanai.encoders.GQIREncoder.num_wires" title="hanai.encoders.GQIREncoder.num_wires"><code class="xref py py-meth docutils literal notranslate"><span class="pre">num_wires()</span></code></a> wires.</p>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>Tuple</em>[list, <em>List</em>[list]]</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.GQIREncoder.encode">
-<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/gqir_embedding.html#GQIREncoder.encode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.GQIREncoder.encode" title="Link to this definition">#</a></dt>
-<dd><p>Hadamards on the position registers, then one multi-controlled X per set intensity bit.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.GQIREncoder.decode">
-<span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/gqir_embedding.html#GQIREncoder.decode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.GQIREncoder.decode" title="Link to this definition">#</a></dt>
-<dd><p>Most likely intensity at each pixel’s <code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">x)</span></code> position, scaled back to <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>result</strong> (<em>Any</em>)</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="hanai.encoders.RealKetEncoder">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">RealKetEncoder</span></span><a class="reference internal" href="../_modules/hanai/encoders/real_ket_embedding.html#RealKetEncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.RealKetEncoder" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a></p>
-<p>Amplitude encoding with the pixels ordered as a quadtree, coarse to fine.</p>
-<p>For a <code class="docutils literal notranslate"><span class="pre">2^n</span> <span class="pre">x</span> <span class="pre">2^n</span></code> image, wires <code class="docutils literal notranslate"><span class="pre">2i</span></code> and <code class="docutils literal notranslate"><span class="pre">2i</span> <span class="pre">+</span> <span class="pre">1</span></code> pick the row half and the
-column half at level <code class="docutils literal notranslate"><span class="pre">i</span></code> of the quadtree, so each pair of qubits chooses one of
-four quadrants and the next pair zooms into it:</p>
-<div class="math notranslate nohighlight">
-\[|I\rangle = \frac{1}{\lVert x \rVert} \sum_{y, x}
-x_{yx}\, |y_{n-1} x_{n-1}\rangle |y_{n-2} x_{n-2}\rangle \cdots |y_0 x_0\rangle.\]</div>
-<p>The amplitudes are those of <a class="reference internal" href="#hanai.encoders.AmplitudeEncoder" title="hanai.encoders.AmplitudeEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code></a>; only the qubit order
-changes. In this order the entanglement between the first <code class="docutils literal notranslate"><span class="pre">2i</span></code> wires and the
-rest measures how much detail the image has below level <code class="docutils literal notranslate"><span class="pre">i</span></code>, which is what
-Latorre used to compress images by truncating that entanglement.</p>
-<p>Other sizes and shapes: each axis of length <code class="docutils literal notranslate"><span class="pre">L</span></code> is padded to <code class="docutils literal notranslate"><span class="pre">2^ceil(log2</span> <span class="pre">L)</span></code>
-(at least 2) with black pixels, and the axes’ bits are interleaved, most
-significant first, in axis order. When one axis runs out of bits the others
-continue alone, so a <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">x</span> <span class="pre">8</span></code> image uses wires <code class="docutils literal notranslate"><span class="pre">y0</span> <span class="pre">x2</span> <span class="pre">x1</span> <span class="pre">x0</span></code>.
-<a class="reference internal" href="#hanai.encoders.RealKetEncoder.wire_bits" title="hanai.encoders.RealKetEncoder.wire_bits"><code class="xref py py-meth docutils literal notranslate"><span class="pre">wire_bits()</span></code></a> lists which axis and bit each wire holds.</p>
-<p>As with amplitude encoding the overall scale <code class="docutils literal notranslate"><span class="pre">||x||</span></code> is lost: pass <code class="docutils literal notranslate"><span class="pre">norm</span></code> to
-<a class="reference internal" href="#hanai.encoders.RealKetEncoder.decode" title="hanai.encoders.RealKetEncoder.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a> to restore it. Differentiable in every interface.</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="hanai.encoders.RealKetEncoder.supports_batching">
-<span class="sig-name descname"><span class="pre">supports_batching</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#hanai.encoders.RealKetEncoder.supports_batching" title="Link to this definition">#</a></dt>
-<dd><p>Whether <code class="docutils literal notranslate"><span class="pre">encoder(images,</span> <span class="pre">wires,</span> <span class="pre">batched=True)</span></code> works. Batches use PennyLane’s
-parameter broadcasting, so they need a circuit whose gates do not depend on the
-pixel values; basis encodings (NEQR, GQIR, NCQI) cannot batch.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.RealKetEncoder.num_wires">
-<span class="sig-name descname"><span class="pre">num_wires</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/real_ket_embedding.html#RealKetEncoder.num_wires"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.RealKetEncoder.num_wires" title="Link to this definition">#</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">ceil(log2</span> <span class="pre">L)</span></code> (at least 1) qubits per image axis of length <code class="docutils literal notranslate"><span class="pre">L</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.RealKetEncoder.wire_bits">
-<span class="sig-name descname"><span class="pre">wire_bits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/real_ket_embedding.html#RealKetEncoder.wire_bits"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.RealKetEncoder.wire_bits" title="Link to this definition">#</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">(axis,</span> <span class="pre">bit)</span></code> held by each wire, in wire order; bit 0 is the least significant.</p>
-<p>For a <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">x</span> <span class="pre">4</span></code> image this is <code class="docutils literal notranslate"><span class="pre">[(0,</span> <span class="pre">1),</span> <span class="pre">(1,</span> <span class="pre">1),</span> <span class="pre">(0,</span> <span class="pre">0),</span> <span class="pre">(1,</span> <span class="pre">0)]</span></code>: row high bit,
-column high bit, row low bit, column low bit.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>List</em>[<em>Tuple</em>[int, int]]</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.RealKetEncoder.encode">
-<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/real_ket_embedding.html#RealKetEncoder.encode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.RealKetEncoder.encode" title="Link to this definition">#</a></dt>
-<dd><p>Reorder the pixels into quadtree order and load them with <code class="docutils literal notranslate"><span class="pre">qml.AmplitudeEmbedding</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.RealKetEncoder.decode">
-<span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/real_ket_embedding.html#RealKetEncoder.decode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.RealKetEncoder.decode" title="Link to this definition">#</a></dt>
-<dd><p>Square roots of the probabilities, put back in row-major order and scaled by <code class="docutils literal notranslate"><span class="pre">norm</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>result</strong> (<em>Any</em>)</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
-<li><p><strong>norm</strong> (<em>float</em><em> | </em><em>None</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="hanai.encoders.QubitLatticeEncoder">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">QubitLatticeEncoder</span></span><a class="reference internal" href="../_modules/hanai/encoders/qubit_lattice_embedding.html#QubitLatticeEncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.QubitLatticeEncoder" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a></p>
-<p>Store every pixel in its own qubit, optionally in several identical copies.</p>
-<p>Pixel <code class="docutils literal notranslate"><span class="pre">x</span></code> becomes</p>
-<div class="math notranslate nohighlight">
-\[|p\rangle = \cos\theta |0\rangle + \sin\theta |1\rangle,
-\qquad \theta = \frac{\pi}{2} x,\]</div>
-<p>the same single-qubit state as FRQI’s colour qubit, but with no position
-register: the image is a product state on a lattice of qubits. That makes the
-state cheap to prepare (one <code class="docutils literal notranslate"><span class="pre">RY</span></code> per qubit, depth 1) and lets local operations
-act on neighbouring pixels directly, at the price of one qubit per pixel.</p>
-<p>A single qubit reveals its pixel only statistically, so the original proposal
-keeps several copies of the lattice and reads the value from all of them.
-<code class="docutils literal notranslate"><span class="pre">copies=c</span></code> prepares <code class="docutils literal notranslate"><span class="pre">c</span></code> lattices; <a class="reference internal" href="#hanai.encoders.QubitLatticeEncoder.decode" title="hanai.encoders.QubitLatticeEncoder.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a> averages them, so <code class="docutils literal notranslate"><span class="pre">c</span></code>
-copies with <code class="docutils literal notranslate"><span class="pre">s</span></code> shots give the error of <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">*</span> <span class="pre">s</span></code> shots.</p>
-<p>Wire layout: copy-major, then row-major: wire <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">*</span> <span class="pre">N</span> <span class="pre">+</span> <span class="pre">k</span></code> holds pixel <code class="docutils literal notranslate"><span class="pre">k</span></code> of
-copy <code class="docutils literal notranslate"><span class="pre">c</span></code>. <a class="reference internal" href="#hanai.encoders.QubitLatticeEncoder.lattice" title="hanai.encoders.QubitLatticeEncoder.lattice"><code class="xref py py-meth docutils literal notranslate"><span class="pre">lattice()</span></code></a> returns the wires as an array shaped like the image.
-Differentiable in every interface.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>copies</strong> – Number of copies of the lattice. Defaults to 1.</p>
-</dd>
-</dl>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="hanai.encoders.QubitLatticeEncoder.supports_batching">
-<span class="sig-name descname"><span class="pre">supports_batching</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#hanai.encoders.QubitLatticeEncoder.supports_batching" title="Link to this definition">#</a></dt>
-<dd><p>Whether <code class="docutils literal notranslate"><span class="pre">encoder(images,</span> <span class="pre">wires,</span> <span class="pre">batched=True)</span></code> works. Batches use PennyLane’s
-parameter broadcasting, so they need a circuit whose gates do not depend on the
-pixel values; basis encodings (NEQR, GQIR, NCQI) cannot batch.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.QubitLatticeEncoder.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">copies</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/qubit_lattice_embedding.html#QubitLatticeEncoder.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.QubitLatticeEncoder.__init__" title="Link to this definition">#</a></dt>
-<dd><dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>copies</strong> (<em>int</em>)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.QubitLatticeEncoder.num_wires">
-<span class="sig-name descname"><span class="pre">num_wires</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/qubit_lattice_embedding.html#QubitLatticeEncoder.num_wires"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.QubitLatticeEncoder.num_wires" title="Link to this definition">#</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">copies</span></code> times the number of pixels.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>int</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.QubitLatticeEncoder.lattice">
-<span class="sig-name descname"><span class="pre">lattice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/qubit_lattice_embedding.html#QubitLatticeEncoder.lattice"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.QubitLatticeEncoder.lattice" title="Link to this definition">#</a></dt>
-<dd><p>Wires arranged as an object array of shape <code class="docutils literal notranslate"><span class="pre">(copies,</span> <span class="pre">*image_shape)</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">lattice(wires,</span> <span class="pre">shape)[c,</span> <span class="pre">y,</span> <span class="pre">x]</span></code> is the wire that holds pixel <code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">x)</span></code> of
-copy <code class="docutils literal notranslate"><span class="pre">c</span></code>, so neighbours on the image are neighbours in the array.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">wires</span></code> does not hold exactly <a class="reference internal" href="#hanai.encoders.QubitLatticeEncoder.num_wires" title="hanai.encoders.QubitLatticeEncoder.num_wires"><code class="xref py py-meth docutils literal notranslate"><span class="pre">num_wires()</span></code></a> wires.</p>
-</dd>
-<dt class="field-even">Parameters<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.QubitLatticeEncoder.encode">
-<span class="sig-name descname"><span class="pre">encode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/qubit_lattice_embedding.html#QubitLatticeEncoder.encode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.QubitLatticeEncoder.encode" title="Link to this definition">#</a></dt>
-<dd><p>One <code class="docutils literal notranslate"><span class="pre">RY(pi</span> <span class="pre">x)</span></code> per qubit, repeated on every copy.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.QubitLatticeEncoder.measure">
-<span class="sig-name descname"><span class="pre">measure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/qubit_lattice_embedding.html#QubitLatticeEncoder.measure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.QubitLatticeEncoder.measure" title="Link to this definition">#</a></dt>
-<dd><p>One <code class="docutils literal notranslate"><span class="pre">qml.probs</span></code> per wire, so shot noise on each pixel stays independent.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>wires</strong> (<em>Sequence</em>)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="hanai.encoders.QubitLatticeEncoder.decode">
-<span class="sig-name descname"><span class="pre">decode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/qubit_lattice_embedding.html#QubitLatticeEncoder.decode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.QubitLatticeEncoder.decode" title="Link to this definition">#</a></dt>
-<dd><p>Average <code class="docutils literal notranslate"><span class="pre">P(1)</span></code> over the copies and invert <code class="docutils literal notranslate"><span class="pre">P(1)</span> <span class="pre">=</span> <span class="pre">sin^2(pi</span> <span class="pre">x</span> <span class="pre">/</span> <span class="pre">2)</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>result</strong> (<em>Any</em>)</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
+<section id="grey-scale-encoders">
+<h2>Grey-scale encoders<a class="headerlink" href="#grey-scale-encoders" title="Link to this heading">#</a></h2>
+<p>Encoders for single-channel images of any shape (<code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">W)</span></code>, <code class="docutils literal notranslate"><span class="pre">(N,)</span></code>, …).</p>
+<div class="pst-scrollable-table-container"><table class="hn-api-table table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 20.0%" />
+<col style="width: 58.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Encoder</p></th>
+<th class="head"><p>Qubits for <span class="math notranslate nohighlight">\(N\)</span> pixels</p></th>
+<th class="head"><p>Stores a pixel as</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder" title="hanai.encoders.FRQIEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">FRQIEncoder</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(1 + \lceil\log_2 N\rceil\)</span></p></td>
+<td><p>an angle on one colour qubit</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder" title="hanai.encoders.NEQREncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">NEQREncoder</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(q + \lceil\log_2 N\rceil\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(q\)</span> bits, in a basis state</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.GQIREncoder.html#hanai.encoders.GQIREncoder" title="hanai.encoders.GQIREncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">GQIREncoder</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(q + \lceil\log_2 H\rceil + \lceil\log_2 W\rceil\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(q\)</span> bits, with one register per axis</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.RealKetEncoder.html#hanai.encoders.RealKetEncoder" title="hanai.encoders.RealKetEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">RealKetEncoder</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(\lceil\log_2 H\rceil + \lceil\log_2 W\rceil\)</span></p></td>
+<td><p>an amplitude, positions in quadtree order</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder" title="hanai.encoders.AmplitudeEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(\lceil\log_2 N\rceil\)</span></p></td>
+<td><p>an amplitude</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder" title="hanai.encoders.AngleEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">AngleEncoder</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(N\)</span></p></td>
+<td><p>a rotation on its own qubit</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.QubitLatticeEncoder.html#hanai.encoders.QubitLatticeEncoder" title="hanai.encoders.QubitLatticeEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">QubitLatticeEncoder</span></code></a></p></td>
+<td><p><span class="math notranslate nohighlight">\(N \times\)</span> copies</p></td>
+<td><p>a rotation on its own qubit(s)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder" title="hanai.encoders.FRQIEncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FRQIEncoder</span></code></a></p></td>
+<td><p>Encode pixel intensities as rotation angles on one colour qubit.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder" title="hanai.encoders.NEQREncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NEQREncoder</span></code></a></p></td>
+<td><p>Encode each quantised pixel intensity in a <code class="docutils literal notranslate"><span class="pre">q</span></code>-qubit basis register.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.GQIREncoder.html#hanai.encoders.GQIREncoder" title="hanai.encoders.GQIREncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GQIREncoder</span></code></a></p></td>
+<td><p>NEQR for images of any size: one position register per image axis.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.RealKetEncoder.html#hanai.encoders.RealKetEncoder" title="hanai.encoders.RealKetEncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RealKetEncoder</span></code></a></p></td>
+<td><p>Amplitude encoding with the pixels ordered as a quadtree, coarse to fine.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder" title="hanai.encoders.AmplitudeEncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code></a></p></td>
+<td><p>Load the L2-normalised image into the amplitudes of <code class="docutils literal notranslate"><span class="pre">ceil(log2(N))</span></code> qubits.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder" title="hanai.encoders.AngleEncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AngleEncoder</span></code></a></p></td>
+<td><p>Rotate one qubit per pixel by <code class="docutils literal notranslate"><span class="pre">pi</span> <span class="pre">*</span> <span class="pre">x</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.QubitLatticeEncoder.html#hanai.encoders.QubitLatticeEncoder" title="hanai.encoders.QubitLatticeEncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QubitLatticeEncoder</span></code></a></p></td>
+<td><p>Store every pixel in its own qubit, optionally in several identical copies.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="colour-encoders">
+<h2>Colour encoders<a class="headerlink" href="#colour-encoders" title="Link to this heading">#</a></h2>
+<p>Encoders for channel-first images, <code class="docutils literal notranslate"><span class="pre">(C,</span> <span class="pre">H,</span> <span class="pre">W)</span></code> as in PyTorch.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.MCQIEncoder.html#hanai.encoders.MCQIEncoder" title="hanai.encoders.MCQIEncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MCQIEncoder</span></code></a></p></td>
+<td><p>Encode every colour channel as an FRQI-style angle on one shared colour qubit.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.NCQIEncoder.html#hanai.encoders.NCQIEncoder" title="hanai.encoders.NCQIEncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NCQIEncoder</span></code></a></p></td>
+<td><p>Encode every channel's quantised value in a basis register: NEQR for colour.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.QSMCEncoder.html#hanai.encoders.QSMCEncoder" title="hanai.encoders.QSMCEncoder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QSMCEncoder</span></code></a></p></td>
+<td><p>Encode each pixel's colour and its coordinate as two angle qubits (QSMC &amp; QSNC).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 <section id="functional-shortcuts">
 <h2>Functional shortcuts<a class="headerlink" href="#functional-shortcuts" title="Link to this heading">#</a></h2>
-<p>Each shortcut builds the encoder and calls it once, for use inside a QNode when you do
-not need <a class="reference internal" href="#hanai.encoders.ImageEncoder.decode" title="hanai.encoders.ImageEncoder.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a>.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.encoders.frqi_embedding">
-<span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">frqi_embedding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/frqi_embedding.html#frqi_embedding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.frqi_embedding" title="Link to this definition">#</a></dt>
-<dd><p>Functional form of <a class="reference internal" href="#hanai.encoders.FRQIEncoder" title="hanai.encoders.FRQIEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">FRQIEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">FRQIEncoder()(image,</span> <span class="pre">wires)</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.encoders.neqr_embedding">
-<span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">neqr_embedding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intensity_bits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/neqr_embedding.html#neqr_embedding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.neqr_embedding" title="Link to this definition">#</a></dt>
-<dd><p>Functional form of <a class="reference internal" href="#hanai.encoders.NEQREncoder" title="hanai.encoders.NEQREncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">NEQREncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">NEQREncoder(intensity_bits)(image,</span> <span class="pre">wires)</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>intensity_bits</strong> (<em>int</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.encoders.angle_embedding">
-<span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">angle_embedding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Y'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/angle_embedding.html#angle_embedding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.angle_embedding" title="Link to this definition">#</a></dt>
-<dd><p>Functional form of <a class="reference internal" href="#hanai.encoders.AngleEncoder" title="hanai.encoders.AngleEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">AngleEncoder</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>rotation</strong> (<em>str</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.encoders.amplitude_embedding">
-<span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">amplitude_embedding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/amplitude_embedding.html#amplitude_embedding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.amplitude_embedding" title="Link to this definition">#</a></dt>
-<dd><p>Functional form of <a class="reference internal" href="#hanai.encoders.AmplitudeEncoder" title="hanai.encoders.AmplitudeEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code></a>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.encoders.gqir_embedding">
-<span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">gqir_embedding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intensity_bits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/gqir_embedding.html#gqir_embedding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.gqir_embedding" title="Link to this definition">#</a></dt>
-<dd><p>Functional form of <a class="reference internal" href="#hanai.encoders.GQIREncoder" title="hanai.encoders.GQIREncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">GQIREncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">GQIREncoder(intensity_bits)(image,</span> <span class="pre">wires)</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>intensity_bits</strong> (<em>int</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.encoders.real_ket_embedding">
-<span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">real_ket_embedding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/real_ket_embedding.html#real_ket_embedding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.real_ket_embedding" title="Link to this definition">#</a></dt>
-<dd><p>Functional form of <a class="reference internal" href="#hanai.encoders.RealKetEncoder" title="hanai.encoders.RealKetEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">RealKetEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">RealKetEncoder()(image,</span> <span class="pre">wires)</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.encoders.qubit_lattice_embedding">
-<span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">qubit_lattice_embedding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copies</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/qubit_lattice_embedding.html#qubit_lattice_embedding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.qubit_lattice_embedding" title="Link to this definition">#</a></dt>
-<dd><p>Functional form of <a class="reference internal" href="#hanai.encoders.QubitLatticeEncoder" title="hanai.encoders.QubitLatticeEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">QubitLatticeEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder(copies)(image,</span> <span class="pre">wires)</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>Any</em>)</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>copies</strong> (<em>int</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
+<p>Each function builds the encoder with its default arguments and calls it once, for use
+inside a QNode when you do not need <a class="reference internal" href="generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder.decode" title="hanai.encoders.ImageEncoder.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a>.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.frqi_embedding.html#hanai.encoders.frqi_embedding" title="hanai.encoders.frqi_embedding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frqi_embedding</span></code></a></p></td>
+<td><p>Functional form of <a class="reference internal" href="generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder" title="hanai.encoders.FRQIEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">FRQIEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">FRQIEncoder()(image,</span> <span class="pre">wires)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.neqr_embedding.html#hanai.encoders.neqr_embedding" title="hanai.encoders.neqr_embedding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">neqr_embedding</span></code></a></p></td>
+<td><p>Functional form of <a class="reference internal" href="generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder" title="hanai.encoders.NEQREncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">NEQREncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">NEQREncoder(intensity_bits)(image,</span> <span class="pre">wires)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.gqir_embedding.html#hanai.encoders.gqir_embedding" title="hanai.encoders.gqir_embedding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gqir_embedding</span></code></a></p></td>
+<td><p>Functional form of <a class="reference internal" href="generated/hanai.encoders.GQIREncoder.html#hanai.encoders.GQIREncoder" title="hanai.encoders.GQIREncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">GQIREncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">GQIREncoder(intensity_bits)(image,</span> <span class="pre">wires)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.real_ket_embedding.html#hanai.encoders.real_ket_embedding" title="hanai.encoders.real_ket_embedding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">real_ket_embedding</span></code></a></p></td>
+<td><p>Functional form of <a class="reference internal" href="generated/hanai.encoders.RealKetEncoder.html#hanai.encoders.RealKetEncoder" title="hanai.encoders.RealKetEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">RealKetEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">RealKetEncoder()(image,</span> <span class="pre">wires)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.amplitude_embedding.html#hanai.encoders.amplitude_embedding" title="hanai.encoders.amplitude_embedding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">amplitude_embedding</span></code></a></p></td>
+<td><p>Functional form of <a class="reference internal" href="generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder" title="hanai.encoders.AmplitudeEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder()(image,</span> <span class="pre">wires)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.angle_embedding.html#hanai.encoders.angle_embedding" title="hanai.encoders.angle_embedding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">angle_embedding</span></code></a></p></td>
+<td><p>Functional form of <a class="reference internal" href="generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder" title="hanai.encoders.AngleEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">AngleEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">AngleEncoder(rotation)(image,</span> <span class="pre">wires)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.qubit_lattice_embedding.html#hanai.encoders.qubit_lattice_embedding" title="hanai.encoders.qubit_lattice_embedding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qubit_lattice_embedding</span></code></a></p></td>
+<td><p>Functional form of <a class="reference internal" href="generated/hanai.encoders.QubitLatticeEncoder.html#hanai.encoders.QubitLatticeEncoder" title="hanai.encoders.QubitLatticeEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">QubitLatticeEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder(copies)(image,</span> <span class="pre">wires)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.mcqi_embedding.html#hanai.encoders.mcqi_embedding" title="hanai.encoders.mcqi_embedding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mcqi_embedding</span></code></a></p></td>
+<td><p>Functional form of <a class="reference internal" href="generated/hanai.encoders.MCQIEncoder.html#hanai.encoders.MCQIEncoder" title="hanai.encoders.MCQIEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">MCQIEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">MCQIEncoder()(image,</span> <span class="pre">wires)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.ncqi_embedding.html#hanai.encoders.ncqi_embedding" title="hanai.encoders.ncqi_embedding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ncqi_embedding</span></code></a></p></td>
+<td><p>Functional form of <a class="reference internal" href="generated/hanai.encoders.NCQIEncoder.html#hanai.encoders.NCQIEncoder" title="hanai.encoders.NCQIEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">NCQIEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">NCQIEncoder(intensity_bits)(image,</span> <span class="pre">wires)</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.qsmc_embedding.html#hanai.encoders.qsmc_embedding" title="hanai.encoders.qsmc_embedding"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qsmc_embedding</span></code></a></p></td>
+<td><p>Functional form of <a class="reference internal" href="generated/hanai.encoders.QSMCEncoder.html#hanai.encoders.QSMCEncoder" title="hanai.encoders.QSMCEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">QSMCEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">QSMCEncoder()(image,</span> <span class="pre">wires)</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 <section id="reading-states">
 <h2>Reading states<a class="headerlink" href="#reading-states" title="Link to this heading">#</a></h2>
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.encoders.state_to_image">
-<span class="sig-prename descclassname"><span class="pre">hanai.encoders.</span></span><span class="sig-name descname"><span class="pre">state_to_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encoder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_shape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wires</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">decode_kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/encoders/readout.html#state_to_image"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.state_to_image" title="Link to this definition">#</a></dt>
-<dd><p>Decode the image that <code class="docutils literal notranslate"><span class="pre">encoder</span></code> would read from a statevector.</p>
-<p>Use it to check a circuit on a simulator: run the circuit with
-<code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">qml.state()</span></code>, then turn the state back into an image without writing a
-second QNode for the encoder’s measurement. The state is loaded exactly, and
-<code class="docutils literal notranslate"><span class="pre">encoder.measure</span></code> and <code class="docutils literal notranslate"><span class="pre">encoder.decode</span></code> are applied to it, so the result is what
-an infinite number of shots would give.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>encoder</strong> (<a class="reference internal" href="#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><em>ImageEncoder</em></a>) – The encoder whose layout the state follows.</p></li>
-<li><p><strong>state</strong> (<em>Any</em>) – A normalised statevector of <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">**</span> <span class="pre">len(wires)</span></code> amplitudes, as returned
-by <code class="docutils literal notranslate"><span class="pre">qml.state()</span></code> (NumPy, torch, …).</p></li>
-<li><p><strong>image_shape</strong> (<em>Tuple</em><em>[</em><em>int</em><em>, </em><em>...</em><em>]</em>) – Shape of the image to rebuild.</p></li>
-<li><p><strong>wires</strong> (<em>Sequence</em><em> | </em><em>None</em>) – Encoder wires, in the order the state lists them. Defaults to
-<code class="docutils literal notranslate"><span class="pre">range(encoder.num_wires(image_shape))</span></code>.</p></li>
-<li><p><strong>**decode_kwargs</strong> (<em>Any</em>) – Passed on to <code class="docutils literal notranslate"><span class="pre">encoder.decode</span></code>, such as <code class="docutils literal notranslate"><span class="pre">norm=</span></code> for
-<a class="reference internal" href="#hanai.encoders.AmplitudeEncoder" title="hanai.encoders.AmplitudeEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code></a> and <a class="reference internal" href="#hanai.encoders.RealKetEncoder" title="hanai.encoders.RealKetEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">RealKetEncoder</span></code></a>.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The decoded image, of shape <code class="docutils literal notranslate"><span class="pre">image_shape</span></code>.</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>ValueError</strong> – If the state’s length does not match the number of wires.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>ndarray</em></p>
-</dd>
-</dl>
-</dd></dl>
-
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.state_to_image.html#hanai.encoders.state_to_image" title="hanai.encoders.state_to_image"><code class="xref py py-obj docutils literal notranslate"><span class="pre">state_to_image</span></code></a></p></td>
+<td><p>Decode the image that <code class="docutils literal notranslate"><span class="pre">encoder</span></code> would read from a statevector.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 </section>
 
@@ -1427,11 +695,11 @@ by <code class="docutils literal notranslate"><span class="pre">qml.state()</spa
       </div>
     </a>
     <a class="right-next"
-       href="colour.html"
+       href="generated/hanai.encoders.ImageEncoder.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Colour encoders</p>
+        <p class="prev-next-title">ImageEncoder</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1454,94 +722,11 @@ by <code class="docutils literal notranslate"><span class="pre">qml.state()</spa
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-interface">Shared interface</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.ImageEncoder"><code class="docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.ImageEncoder.differentiable"><code class="docutils literal notranslate"><span class="pre">ImageEncoder.differentiable</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.ImageEncoder.supports_batching"><code class="docutils literal notranslate"><span class="pre">ImageEncoder.supports_batching</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.ImageEncoder.num_wires"><code class="docutils literal notranslate"><span class="pre">ImageEncoder.num_wires()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.ImageEncoder.encode"><code class="docutils literal notranslate"><span class="pre">ImageEncoder.encode()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.ImageEncoder.measure"><code class="docutils literal notranslate"><span class="pre">ImageEncoder.measure()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.ImageEncoder.decode"><code class="docutils literal notranslate"><span class="pre">ImageEncoder.decode()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.ImageEncoder.decode_batch"><code class="docutils literal notranslate"><span class="pre">ImageEncoder.decode_batch()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#encoders">Encoders</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.FRQIEncoder"><code class="docutils literal notranslate"><span class="pre">FRQIEncoder</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.FRQIEncoder.supports_batching"><code class="docutils literal notranslate"><span class="pre">FRQIEncoder.supports_batching</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.FRQIEncoder.num_wires"><code class="docutils literal notranslate"><span class="pre">FRQIEncoder.num_wires()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.FRQIEncoder.encode"><code class="docutils literal notranslate"><span class="pre">FRQIEncoder.encode()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.FRQIEncoder.decode"><code class="docutils literal notranslate"><span class="pre">FRQIEncoder.decode()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.NEQREncoder"><code class="docutils literal notranslate"><span class="pre">NEQREncoder</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.NEQREncoder.differentiable"><code class="docutils literal notranslate"><span class="pre">NEQREncoder.differentiable</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.NEQREncoder.__init__"><code class="docutils literal notranslate"><span class="pre">NEQREncoder.__init__()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.NEQREncoder.num_wires"><code class="docutils literal notranslate"><span class="pre">NEQREncoder.num_wires()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.NEQREncoder.encode"><code class="docutils literal notranslate"><span class="pre">NEQREncoder.encode()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.NEQREncoder.decode"><code class="docutils literal notranslate"><span class="pre">NEQREncoder.decode()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AngleEncoder"><code class="docutils literal notranslate"><span class="pre">AngleEncoder</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AngleEncoder.supports_batching"><code class="docutils literal notranslate"><span class="pre">AngleEncoder.supports_batching</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AngleEncoder.__init__"><code class="docutils literal notranslate"><span class="pre">AngleEncoder.__init__()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AngleEncoder.num_wires"><code class="docutils literal notranslate"><span class="pre">AngleEncoder.num_wires()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AngleEncoder.encode"><code class="docutils literal notranslate"><span class="pre">AngleEncoder.encode()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AngleEncoder.measure"><code class="docutils literal notranslate"><span class="pre">AngleEncoder.measure()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AngleEncoder.decode"><code class="docutils literal notranslate"><span class="pre">AngleEncoder.decode()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.supports_batching"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.supports_batching</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.num_wires"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.num_wires()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.encode"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.encode()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.decode"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.decode()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.GQIREncoder"><code class="docutils literal notranslate"><span class="pre">GQIREncoder</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.GQIREncoder.differentiable"><code class="docutils literal notranslate"><span class="pre">GQIREncoder.differentiable</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.GQIREncoder.__init__"><code class="docutils literal notranslate"><span class="pre">GQIREncoder.__init__()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.GQIREncoder.num_wires"><code class="docutils literal notranslate"><span class="pre">GQIREncoder.num_wires()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.GQIREncoder.registers"><code class="docutils literal notranslate"><span class="pre">GQIREncoder.registers()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.GQIREncoder.encode"><code class="docutils literal notranslate"><span class="pre">GQIREncoder.encode()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.GQIREncoder.decode"><code class="docutils literal notranslate"><span class="pre">GQIREncoder.decode()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.RealKetEncoder"><code class="docutils literal notranslate"><span class="pre">RealKetEncoder</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.RealKetEncoder.supports_batching"><code class="docutils literal notranslate"><span class="pre">RealKetEncoder.supports_batching</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.RealKetEncoder.num_wires"><code class="docutils literal notranslate"><span class="pre">RealKetEncoder.num_wires()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.RealKetEncoder.wire_bits"><code class="docutils literal notranslate"><span class="pre">RealKetEncoder.wire_bits()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.RealKetEncoder.encode"><code class="docutils literal notranslate"><span class="pre">RealKetEncoder.encode()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.RealKetEncoder.decode"><code class="docutils literal notranslate"><span class="pre">RealKetEncoder.decode()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.QubitLatticeEncoder"><code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.QubitLatticeEncoder.supports_batching"><code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder.supports_batching</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.QubitLatticeEncoder.__init__"><code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder.__init__()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.QubitLatticeEncoder.num_wires"><code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder.num_wires()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.QubitLatticeEncoder.lattice"><code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder.lattice()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.QubitLatticeEncoder.encode"><code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder.encode()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.QubitLatticeEncoder.measure"><code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder.measure()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.QubitLatticeEncoder.decode"><code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder.decode()</span></code></a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-shortcuts">Functional shortcuts</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.frqi_embedding"><code class="docutils literal notranslate"><span class="pre">frqi_embedding()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.neqr_embedding"><code class="docutils literal notranslate"><span class="pre">neqr_embedding()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.angle_embedding"><code class="docutils literal notranslate"><span class="pre">angle_embedding()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.amplitude_embedding"><code class="docutils literal notranslate"><span class="pre">amplitude_embedding()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.gqir_embedding"><code class="docutils literal notranslate"><span class="pre">gqir_embedding()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.real_ket_embedding"><code class="docutils literal notranslate"><span class="pre">real_ket_embedding()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.qubit_lattice_embedding"><code class="docutils literal notranslate"><span class="pre">qubit_lattice_embedding()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-states">Reading states</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.state_to_image"><code class="docutils literal notranslate"><span class="pre">state_to_image()</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#base-class">Base class</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grey-scale-encoders">Grey-scale encoders</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#colour-encoders">Colour encoders</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-shortcuts">Functional shortcuts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-states">Reading states</a></li>
 </ul>
   </nav></div>
 

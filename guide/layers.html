@@ -30,9 +30,10 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -45,6 +46,7 @@
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guide/layers';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -161,8 +163,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -301,8 +303,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -457,9 +459,9 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="quanvolutional-layer">
 <h1>Quanvolutional layer<a class="headerlink" href="#quanvolutional-layer" title="Link to this heading">#</a></h1>
-<p><a class="reference internal" href="../api/layers.html#hanai.layers.QuanvolutionalLayer" title="hanai.layers.QuanvolutionalLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">hanai.layers.QuanvolutionalLayer</span></code></a> is the quanvolutional layer of Henderson,
+<p><a class="reference internal" href="../api/generated/hanai.layers.QuanvolutionalLayer.html#hanai.layers.QuanvolutionalLayer" title="hanai.layers.QuanvolutionalLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">hanai.layers.QuanvolutionalLayer</span></code></a> is the quanvolutional layer of Henderson,
 Shakya, Pradhan and Cook, “Quanvolutional Neural Networks: Powering Image Recognition
-with Quantum Circuits” (2019, arXiv:1904.04767), built on <a class="reference internal" href="../api/qnn.html#hanai.qnn.BaseQNN" title="hanai.qnn.BaseQNN"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseQNN</span></code></a>.</p>
+with Quantum Circuits” (2019, arXiv:1904.04767), built on <a class="reference internal" href="../api/generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN" title="hanai.qnn.BaseQNN"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseQNN</span></code></a>.</p>
 <p>A small quantum circuit slides over the image like a convolution kernel:</p>
 <ol class="arabic simple">
 <li><p>Each <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">x</span> <span class="pre">k</span></code> patch, over all input channels, is angle-encoded with one qubit per
@@ -552,7 +554,7 @@ extracted with <code class="docutils literal notranslate"><span class="pre">F.un
 </div>
 <p>With <code class="docutils literal notranslate"><span class="pre">trainable=False</span></code> the outputs never change, so compute the quantum features once
 (under <code class="docutils literal notranslate"><span class="pre">torch.no_grad()</span></code>) and train only the classical head on them. That is what
-<a class="reference internal" href="../examples.html"><span class="doc">Examples</span></a> does by default, and it is much faster than recomputing the circuit
+the MNIST example script in <a class="reference internal" href="../tutorials/index.html"><span class="doc">Tutorials</span></a> does by default, and it is much faster than recomputing the circuit
 every epoch.</p>
 <p>For speed, use <code class="docutils literal notranslate"><span class="pre">device_name=&quot;lightning.qubit&quot;,</span> <span class="pre">diff_method=&quot;adjoint&quot;</span></code>.</p>
 </section>

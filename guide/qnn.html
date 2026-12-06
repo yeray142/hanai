@@ -30,9 +30,10 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -45,6 +46,7 @@
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guide/qnn';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -161,8 +163,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -301,8 +303,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -457,7 +459,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="quantum-neural-networks-with-baseqnn">
 <h1>Quantum neural networks with BaseQNN<a class="headerlink" href="#quantum-neural-networks-with-baseqnn" title="Link to this heading">#</a></h1>
-<p><a class="reference internal" href="../api/qnn.html#hanai.qnn.BaseQNN" title="hanai.qnn.BaseQNN"><code class="xref py py-class docutils literal notranslate"><span class="pre">hanai.qnn.BaseQNN</span></code></a> turns a circuit description into a <code class="docutils literal notranslate"><span class="pre">torch.nn.Module</span></code>. You
+<p><a class="reference internal" href="../api/generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN" title="hanai.qnn.BaseQNN"><code class="xref py py-class docutils literal notranslate"><span class="pre">hanai.qnn.BaseQNN</span></code></a> turns a circuit description into a <code class="docutils literal notranslate"><span class="pre">torch.nn.Module</span></code>. You
 describe the circuit in three stages and the base class does the rest: it builds one
 QNode, wraps it in <code class="docutils literal notranslate"><span class="pre">qml.qnn.TorchLayer</span></code>, registers the circuit weights as PyTorch
 parameters, and evaluates a whole batch in a single broadcast circuit execution.</p>

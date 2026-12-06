@@ -30,9 +30,10 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -45,13 +46,14 @@
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guide/resources';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Examples" href="../examples.html" />
+    <link rel="next" title="Tutorials" href="../tutorials/index.html" />
     <link rel="prev" title="Quanvolutional layer" href="layers.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -161,8 +163,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -301,8 +303,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -463,8 +465,8 @@ the qubits, depth and gates of an encoder or of any circuit, so you can choose a
 representation before you run anything.</p>
 <section id="counting-one-encoder">
 <h2>Counting one encoder<a class="headerlink" href="#counting-one-encoder" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/resources.html#hanai.resources.encoder_resources" title="hanai.resources.encoder_resources"><code class="xref py py-func docutils literal notranslate"><span class="pre">encoder_resources()</span></code></a> takes an encoder and an image (or just its
-shape) and returns a <a class="reference internal" href="../api/resources.html#hanai.resources.ResourceCount" title="hanai.resources.ResourceCount"><code class="xref py py-class docutils literal notranslate"><span class="pre">ResourceCount</span></code></a>:</p>
+<p><a class="reference internal" href="../api/generated/hanai.resources.encoder_resources.html#hanai.resources.encoder_resources" title="hanai.resources.encoder_resources"><code class="xref py py-func docutils literal notranslate"><span class="pre">encoder_resources()</span></code></a> takes an encoder and an image (or just its
+shape) and returns a <a class="reference internal" href="../api/generated/hanai.resources.ResourceCount.html#hanai.resources.ResourceCount" title="hanai.resources.ResourceCount"><code class="xref py py-class docutils literal notranslate"><span class="pre">ResourceCount</span></code></a>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">FRQIEncoder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">hanai.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">encoder_resources</span>
 
@@ -538,7 +540,7 @@ fixed pseudo-random image with values in <code class="docutils literal notransla
 </section>
 <section id="counting-any-circuit">
 <h2>Counting any circuit<a class="headerlink" href="#counting-any-circuit" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/resources.html#hanai.resources.circuit_resources" title="hanai.resources.circuit_resources"><code class="xref py py-func docutils literal notranslate"><span class="pre">circuit_resources()</span></code></a> records any quantum function, so you can
+<p><a class="reference internal" href="../api/generated/hanai.resources.circuit_resources.html#hanai.resources.circuit_resources" title="hanai.resources.circuit_resources"><code class="xref py py-func docutils literal notranslate"><span class="pre">circuit_resources()</span></code></a> records any quantum function, so you can
 count an encoder followed by an operation:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">frqi_position_registers</span><span class="p">,</span> <span class="n">rotate_90</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">hanai.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">circuit_resources</span>
@@ -559,8 +561,8 @@ count an encoder followed by an operation:</p>
 </section>
 <section id="comparing-encoders">
 <h2>Comparing encoders<a class="headerlink" href="#comparing-encoders" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/resources.html#hanai.resources.compare_encoders" title="hanai.resources.compare_encoders"><code class="xref py py-func docutils literal notranslate"><span class="pre">compare_encoders()</span></code></a> runs several encoders on the same image, and
-<a class="reference internal" href="../api/resources.html#hanai.resources.resource_table" title="hanai.resources.resource_table"><code class="xref py py-func docutils literal notranslate"><span class="pre">resource_table()</span></code></a> formats the result as a Markdown table:</p>
+<p><a class="reference internal" href="../api/generated/hanai.resources.compare_encoders.html#hanai.resources.compare_encoders" title="hanai.resources.compare_encoders"><code class="xref py py-func docutils literal notranslate"><span class="pre">compare_encoders()</span></code></a> runs several encoders on the same image, and
+<a class="reference internal" href="../api/generated/hanai.resources.resource_table.html#hanai.resources.resource_table" title="hanai.resources.resource_table"><code class="xref py py-func docutils literal notranslate"><span class="pre">resource_table()</span></code></a> formats the result as a Markdown table:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmplitudeEncoder</span><span class="p">,</span> <span class="n">AngleEncoder</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">hanai.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">compare_encoders</span><span class="p">,</span> <span class="n">resource_table</span>
 
@@ -820,7 +822,7 @@ on three colour qubits, so it needs the fewest qubits, while NCQI stores each
 channel as a basis string, so its qubit count grows with the bit depth. QSMC also
 puts the coordinates in angles, so every pixel costs two controlled rotations.</p></li>
 <li><p><strong>Angle encoding</strong> has depth 1 but needs one qubit per pixel, so it only fits small
-patches, as in <a class="reference internal" href="../api/layers.html#hanai.layers.QuanvolutionalLayer" title="hanai.layers.QuanvolutionalLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a>.</p></li>
+patches, as in <a class="reference internal" href="../api/generated/hanai.layers.QuanvolutionalLayer.html#hanai.layers.QuanvolutionalLayer" title="hanai.layers.QuanvolutionalLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a>.</p></li>
 </ul>
 <p>These counts use PennyLane’s default decompositions. They are a reproducible baseline
 for comparing representations, not the best compilation possible: a compiler with
@@ -848,11 +850,11 @@ ancilla qubits or a native multi-controlled gate can do much better on FRQI and 
       </div>
     </a>
     <a class="right-next"
-       href="../examples.html"
+       href="../tutorials/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Examples</p>
+        <p class="prev-next-title">Tutorials</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

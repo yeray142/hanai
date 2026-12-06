@@ -29,9 +29,10 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -44,6 +45,7 @@
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hanai/layers/quanvolution';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -158,8 +160,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -296,8 +298,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -437,7 +439,7 @@
 
 
 <div class="viewcode-block" id="QuanvolutionalLayer">
-<a class="viewcode-back" href="../../../api/layers.html#hanai.layers.QuanvolutionalLayer">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.layers.QuanvolutionalLayer.html#hanai.layers.QuanvolutionalLayer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">QuanvolutionalLayer</span><span class="p">(</span><span class="n">BaseQNN</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Batched quanvolutional layer (Henderson et al., 2019, arXiv:1904.04767).</span>
@@ -456,25 +458,35 @@
 <span class="sd">          ``nn.Conv2d`` without padding or dilation. Values lie in ``[-1, 1]``.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        in_channels: Number of input channels ``C``</span>
-<span class="sd">        kernel_size: Side ``k`` of the square patch</span>
+<span class="sd">        in_channels: Number of input channels ``C``.</span>
+<span class="sd">        kernel_size: Side ``k`` of the square patch.</span>
 <span class="sd">        stride: Stride of the sliding window (defaults to ``kernel_size``, as in the</span>
-<span class="sd">            original paper)</span>
-<span class="sd">        n_layers: Number of variational layers</span>
+<span class="sd">            original paper).</span>
+<span class="sd">        n_layers: Number of variational layers.</span>
 <span class="sd">        ansatz: ``"strongly_entangling"`` (``qml.StronglyEntanglingLayers``, 3 angles</span>
 <span class="sd">            per qubit per layer) or ``"basic_entangler"`` (``qml.BasicEntanglerLayers``,</span>
-<span class="sd">            1 angle per qubit per layer, closer to the paper's random circuits)</span>
+<span class="sd">            1 angle per qubit per layer, closer to the paper's random circuits).</span>
 <span class="sd">        trainable: If ``False`` the circuit parameters are frozen at their random</span>
 <span class="sd">            initialisation, which turns the layer into a fixed quantum feature map</span>
-<span class="sd">            (the setting of the original paper)</span>
+<span class="sd">            (the setting of the original paper).</span>
 <span class="sd">        input_scale: Pixel ``p`` is encoded as ``RY(input_scale * p)``. The default</span>
-<span class="sd">            ``pi`` maps ``[0, 1]`` onto ``[0, pi]``</span>
-<span class="sd">        device_name: PennyLane device name</span>
-<span class="sd">        diff_method: Differentiation method for the QNode</span>
+<span class="sd">            ``pi`` maps ``[0, 1]`` onto ``[0, pi]``.</span>
+<span class="sd">        device_name: PennyLane device name.</span>
+<span class="sd">        diff_method: Differentiation method for the QNode.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; import torch</span>
+<span class="sd">        &gt;&gt;&gt; import torch.nn as nn</span>
+<span class="sd">        &gt;&gt;&gt; from hanai.layers import QuanvolutionalLayer</span>
+<span class="sd">        &gt;&gt;&gt; model = nn.Sequential(</span>
+<span class="sd">        ...     QuanvolutionalLayer(in_channels=1, kernel_size=2),   # (B, 1, 8, 8) -&gt; (B, 4, 4, 4)</span>
+<span class="sd">        ...     nn.Flatten(),</span>
+<span class="sd">        ...     nn.Linear(4 * 4 * 4, 10),</span>
+<span class="sd">        ... )</span>
+<span class="sd">        &gt;&gt;&gt; model(torch.rand(16, 1, 8, 8)).shape</span>
+<span class="sd">        torch.Size([16, 10])</span>
 <span class="sd">    """</span>
 
-<div class="viewcode-block" id="QuanvolutionalLayer.__init__">
-<a class="viewcode-back" href="../../../api/layers.html#hanai.layers.QuanvolutionalLayer.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
             <span class="n">in_channels</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
@@ -510,11 +522,10 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">out_channels</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">trainable</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">quantum_layer</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span></div>
-
+            <span class="bp">self</span><span class="o">.</span><span class="n">quantum_layer</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 
 <div class="viewcode-block" id="QuanvolutionalLayer.weight_shapes">
-<a class="viewcode-back" href="../../../api/layers.html#hanai.layers.QuanvolutionalLayer.weight_shapes">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.layers.QuanvolutionalLayer.html#hanai.layers.QuanvolutionalLayer.weight_shapes">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">weight_shapes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""Parameter shape for the chosen ansatz.</span>
 
@@ -539,7 +550,7 @@
         <span class="k">return</span> <span class="p">[</span><span class="n">qml</span><span class="o">.</span><span class="n">expval</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">PauliZ</span><span class="p">(</span><span class="n">w</span><span class="p">))</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">)]</span>
 
 <div class="viewcode-block" id="QuanvolutionalLayer.forward">
-<a class="viewcode-back" href="../../../api/layers.html#hanai.layers.QuanvolutionalLayer.forward">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.layers.QuanvolutionalLayer.html#hanai.layers.QuanvolutionalLayer.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Apply the quantum kernel to every patch of every image in the batch.</span>
 
@@ -573,7 +584,7 @@
 
 
 <div class="viewcode-block" id="QuanvolutionalLayer.extra_repr">
-<a class="viewcode-back" href="../../../api/layers.html#hanai.layers.QuanvolutionalLayer.extra_repr">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.layers.QuanvolutionalLayer.html#hanai.layers.QuanvolutionalLayer.extra_repr">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">extra_repr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Summary shown by ``print(layer)``."""</span>
         <span class="k">return</span> <span class="p">(</span>

@@ -1,0 +1,32 @@
+﻿
+QuanvolutionalLayer
+===================
+
+.. currentmodule:: hanai.layers
+
+.. autoclass:: QuanvolutionalLayer
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~QuanvolutionalLayer.weight_shapes
+   ~QuanvolutionalLayer.forward
+   ~QuanvolutionalLayer.extra_repr
+
+
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: QuanvolutionalLayer.weight_shapes
+
+.. automethod:: QuanvolutionalLayer.forward
+
+.. automethod:: QuanvolutionalLayer.extra_repr

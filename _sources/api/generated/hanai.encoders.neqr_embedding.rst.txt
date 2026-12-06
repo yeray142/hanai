@@ -1,0 +1,6 @@
+﻿neqr\_embedding
+===============
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: neqr_embedding

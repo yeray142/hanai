@@ -16,6 +16,7 @@ html_theme.sidebar_secondary.remove: true
     </p>
     <div class="hn-hero__actions">
       <a class="hn-btn hn-btn--primary" href="getting-started.html">Get started</a>
+      <a class="hn-btn hn-btn--ghost" href="tutorials/index.html">Tutorials</a>
       <a class="hn-btn hn-btn--ghost" href="guide/index.html">User guide</a>
       <a class="hn-btn hn-btn--ghost" href="api/index.html">API reference</a>
     </div>
@@ -146,11 +147,11 @@ logits.sum().backward()                                  # gradients reach the c
 A tour of the five subpackages.
 :::
 
-:::{grid-item-card} {octicon}`beaker` Examples
-:link: examples
+:::{grid-item-card} {octicon}`mortar-board` Tutorials
+:link: tutorials/index
 :link-type: doc
 
-Encoder gallery and a quanvolutional MNIST classifier.
+Runnable notebooks, from your first quantum image to research experiments.
 :::
 
 :::{grid-item-card} {octicon}`milestone` Roadmap
@@ -174,7 +175,7 @@ Every change, release by release.
 
 getting-started
 guide/index
-examples
+tutorials/index
 api/index
 project
 ```

@@ -1,0 +1,6 @@
+﻿frqi\_position\_registers
+=========================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: frqi_position_registers

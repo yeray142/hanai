@@ -1,0 +1,55 @@
+﻿RealKetEncoder
+==============
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: RealKetEncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~RealKetEncoder.__call__
+   ~RealKetEncoder.num_wires
+   ~RealKetEncoder.encode
+   ~RealKetEncoder.measure
+   ~RealKetEncoder.decode
+   ~RealKetEncoder.decode_batch
+   ~RealKetEncoder.wire_bits
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~RealKetEncoder.differentiable
+   ~RealKetEncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: RealKetEncoder.__call__
+
+.. automethod:: RealKetEncoder.num_wires
+
+.. automethod:: RealKetEncoder.encode
+
+.. automethod:: RealKetEncoder.measure
+
+.. automethod:: RealKetEncoder.decode
+
+.. automethod:: RealKetEncoder.decode_batch
+
+.. automethod:: RealKetEncoder.wire_bits
+
+.. autoattribute:: RealKetEncoder.differentiable
+
+.. autoattribute:: RealKetEncoder.supports_batching

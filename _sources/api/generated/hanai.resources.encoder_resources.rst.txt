@@ -1,0 +1,6 @@
+﻿encoder\_resources
+==================
+
+.. currentmodule:: hanai.resources
+
+.. autofunction:: encoder_resources

@@ -1,0 +1,55 @@
+﻿QubitLatticeEncoder
+===================
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: QubitLatticeEncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~QubitLatticeEncoder.__call__
+   ~QubitLatticeEncoder.num_wires
+   ~QubitLatticeEncoder.encode
+   ~QubitLatticeEncoder.measure
+   ~QubitLatticeEncoder.decode
+   ~QubitLatticeEncoder.decode_batch
+   ~QubitLatticeEncoder.lattice
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~QubitLatticeEncoder.differentiable
+   ~QubitLatticeEncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: QubitLatticeEncoder.__call__
+
+.. automethod:: QubitLatticeEncoder.num_wires
+
+.. automethod:: QubitLatticeEncoder.encode
+
+.. automethod:: QubitLatticeEncoder.measure
+
+.. automethod:: QubitLatticeEncoder.decode
+
+.. automethod:: QubitLatticeEncoder.decode_batch
+
+.. automethod:: QubitLatticeEncoder.lattice
+
+.. autoattribute:: QubitLatticeEncoder.differentiable
+
+.. autoattribute:: QubitLatticeEncoder.supports_batching

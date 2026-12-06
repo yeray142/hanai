@@ -1,0 +1,6 @@
+﻿rotate
+======
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: rotate

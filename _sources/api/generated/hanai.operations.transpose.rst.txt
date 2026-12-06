@@ -1,0 +1,6 @@
+﻿transpose
+=========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: transpose

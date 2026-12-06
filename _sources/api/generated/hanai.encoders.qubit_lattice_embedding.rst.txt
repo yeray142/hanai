@@ -1,0 +1,6 @@
+﻿qubit\_lattice\_embedding
+=========================
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: qubit_lattice_embedding

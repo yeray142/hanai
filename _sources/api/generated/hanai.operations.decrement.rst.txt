@@ -1,0 +1,6 @@
+﻿decrement
+=========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: decrement

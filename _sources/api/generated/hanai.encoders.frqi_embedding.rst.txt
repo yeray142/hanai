@@ -1,0 +1,6 @@
+﻿frqi\_embedding
+===============
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: frqi_embedding

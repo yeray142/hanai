@@ -1,36 +1,56 @@
 hanai.operations
 ================
 
+.. currentmodule:: hanai.operations
+
 .. automodule:: hanai.operations
    :no-members:
 
-See :doc:`/guide/operations` for worked examples.
+Operations take the wires they act on, so you apply them inside your own QNode after an
+encoder. See :doc:`/guide/operations` and the :doc:`/tutorials/image_transforms` and
+:doc:`/tutorials/edge_detection` tutorials.
 
 Register helpers
 ----------------
 
-.. autofunction:: hanai.operations.frqi_position_registers
-.. autofunction:: hanai.operations.neqr_position_registers
+Split an encoder's wires into the row and column registers that the operations act on.
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   frqi_position_registers
+   neqr_position_registers
 
 Geometric transformations
 -------------------------
 
-.. automodule:: hanai.operations.geometric
-   :no-members:
+Permutations of the position basis states, built from ``X`` and ``SWAP`` gates only:
+:math:`O(\log N)` gates, no ancillas.
 
-.. autofunction:: hanai.operations.flip_horizontal
-.. autofunction:: hanai.operations.flip_vertical
-.. autofunction:: hanai.operations.transpose
-.. autofunction:: hanai.operations.rotate_90
-.. autofunction:: hanai.operations.rotate_180
-.. autofunction:: hanai.operations.rotate
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
 
-Edge detection (QHED)
----------------------
+   flip_horizontal
+   flip_vertical
+   transpose
+   rotate_90
+   rotate_180
+   rotate
 
-.. automodule:: hanai.operations.edge_detection
-   :no-members:
+Edge detection
+--------------
 
-.. autofunction:: hanai.operations.qhed
-.. autofunction:: hanai.operations.decrement
-.. autofunction:: hanai.operations.frqi_edge_detection
+Quantum Hadamard Edge Detection (QHED, Yao et al., 2017) and its building blocks.
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   frqi_edge_detection
+   qhed
+   decrement

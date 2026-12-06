@@ -1,0 +1,6 @@
+﻿angle\_embedding
+================
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: angle_embedding

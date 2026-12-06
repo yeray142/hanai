@@ -1,0 +1,6 @@
+﻿neqr\_position\_registers
+=========================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: neqr_position_registers

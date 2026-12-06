@@ -1,0 +1,52 @@
+﻿ImageEncoder
+============
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: ImageEncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~ImageEncoder.__call__
+   ~ImageEncoder.num_wires
+   ~ImageEncoder.encode
+   ~ImageEncoder.measure
+   ~ImageEncoder.decode
+   ~ImageEncoder.decode_batch
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~ImageEncoder.differentiable
+   ~ImageEncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: ImageEncoder.__call__
+
+.. automethod:: ImageEncoder.num_wires
+
+.. automethod:: ImageEncoder.encode
+
+.. automethod:: ImageEncoder.measure
+
+.. automethod:: ImageEncoder.decode
+
+.. automethod:: ImageEncoder.decode_batch
+
+.. autoattribute:: ImageEncoder.differentiable
+
+.. autoattribute:: ImageEncoder.supports_batching

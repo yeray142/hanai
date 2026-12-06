@@ -1,0 +1,52 @@
+﻿AngleEncoder
+============
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: AngleEncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~AngleEncoder.__call__
+   ~AngleEncoder.num_wires
+   ~AngleEncoder.encode
+   ~AngleEncoder.measure
+   ~AngleEncoder.decode
+   ~AngleEncoder.decode_batch
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~AngleEncoder.differentiable
+   ~AngleEncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: AngleEncoder.__call__
+
+.. automethod:: AngleEncoder.num_wires
+
+.. automethod:: AngleEncoder.encode
+
+.. automethod:: AngleEncoder.measure
+
+.. automethod:: AngleEncoder.decode
+
+.. automethod:: AngleEncoder.decode_batch
+
+.. autoattribute:: AngleEncoder.differentiable
+
+.. autoattribute:: AngleEncoder.supports_batching

@@ -1,0 +1,6 @@
+﻿circuit\_resources
+==================
+
+.. currentmodule:: hanai.resources
+
+.. autofunction:: circuit_resources

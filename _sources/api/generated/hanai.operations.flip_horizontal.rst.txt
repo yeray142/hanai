@@ -1,0 +1,6 @@
+﻿flip\_horizontal
+================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: flip_horizontal

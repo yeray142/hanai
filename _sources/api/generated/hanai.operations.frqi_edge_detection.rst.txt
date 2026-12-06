@@ -1,0 +1,6 @@
+﻿frqi\_edge\_detection
+=====================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: frqi_edge_detection

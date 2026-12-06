@@ -1,0 +1,41 @@
+﻿
+BaseQNN
+=======
+
+.. currentmodule:: hanai.qnn
+
+.. autoclass:: BaseQNN
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~BaseQNN.weight_shapes
+   ~BaseQNN.forward
+   ~BaseQNN._encoding_layer
+   ~BaseQNN._variational_layer
+   ~BaseQNN._measurement_layer
+   ~BaseQNN._circuit
+
+
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: BaseQNN.weight_shapes
+
+.. automethod:: BaseQNN.forward
+
+.. automethod:: BaseQNN._encoding_layer
+
+.. automethod:: BaseQNN._variational_layer
+
+.. automethod:: BaseQNN._measurement_layer
+
+.. automethod:: BaseQNN._circuit

@@ -29,9 +29,10 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -44,6 +45,7 @@
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hanai/operations/geometric';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -158,8 +160,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -296,8 +298,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -451,27 +453,50 @@
 
 
 <div class="viewcode-block" id="flip_horizontal">
-<a class="viewcode-back" href="../../../api/operations.html#hanai.operations.flip_horizontal">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.flip_horizontal.html#hanai.operations.flip_horizontal">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">flip_horizontal</span><span class="p">(</span><span class="n">col_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">):</span>
-<span class="w">	</span><span class="sd">"""Mirror the image left-right: pixel column ``x`` maps to ``2^n - 1 - x``."""</span>
+<span class="w">	</span><span class="sd">"""Mirror the image left-right: pixel column ``x`` maps to ``2^n - 1 - x``.</span>
+
+<span class="sd">	One ``X`` gate per column qubit, the same as ``np.fliplr`` on the image.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		col_wires: The column register (most significant bit first).</span>
+<span class="sd">	"""</span>
 	<span class="k">for</span> <span class="n">wire</span> <span class="ow">in</span> <span class="n">col_wires</span><span class="p">:</span>
 		<span class="n">qml</span><span class="o">.</span><span class="n">PauliX</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">wire</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="flip_vertical">
-<a class="viewcode-back" href="../../../api/operations.html#hanai.operations.flip_vertical">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.flip_vertical.html#hanai.operations.flip_vertical">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">flip_vertical</span><span class="p">(</span><span class="n">row_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">):</span>
-<span class="w">	</span><span class="sd">"""Mirror the image top-bottom: pixel row ``y`` maps to ``2^n - 1 - y``."""</span>
+<span class="w">	</span><span class="sd">"""Mirror the image top-bottom: pixel row ``y`` maps to ``2^n - 1 - y``.</span>
+
+<span class="sd">	One ``X`` gate per row qubit, the same as ``np.flipud`` on the image.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		row_wires: The row register (most significant bit first).</span>
+<span class="sd">	"""</span>
 	<span class="k">for</span> <span class="n">wire</span> <span class="ow">in</span> <span class="n">row_wires</span><span class="p">:</span>
 		<span class="n">qml</span><span class="o">.</span><span class="n">PauliX</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">wire</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="transpose">
-<a class="viewcode-back" href="../../../api/operations.html#hanai.operations.transpose">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.transpose.html#hanai.operations.transpose">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">transpose</span><span class="p">(</span><span class="n">row_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">col_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">):</span>
-<span class="w">	</span><span class="sd">"""Transpose the image (reflect across the main diagonal) by swapping the registers."""</span>
+<span class="w">	</span><span class="sd">"""Transpose the image (reflect across the main diagonal) by swapping the registers.</span>
+
+<span class="sd">	One ``SWAP`` per pair of row and column qubits, the same as ``np.transpose``.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		row_wires: The row register (most significant bit first).</span>
+<span class="sd">		col_wires: The column register (most significant bit first), the same size as</span>
+<span class="sd">			``row_wires``.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If the registers differ in size (the image is not square).</span>
+<span class="sd">	"""</span>
 	<span class="n">_check_square</span><span class="p">(</span><span class="n">row_wires</span><span class="p">,</span> <span class="n">col_wires</span><span class="p">)</span>
 	<span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">row_wires</span><span class="p">,</span> <span class="n">col_wires</span><span class="p">):</span>
 		<span class="n">qml</span><span class="o">.</span><span class="n">SWAP</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">])</span></div>
@@ -479,21 +504,55 @@
 
 
 <div class="viewcode-block" id="rotate_180">
-<a class="viewcode-back" href="../../../api/operations.html#hanai.operations.rotate_180">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.rotate_180.html#hanai.operations.rotate_180">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rotate_180</span><span class="p">(</span><span class="n">row_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">col_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">):</span>
-<span class="w">	</span><span class="sd">"""Rotate the image by 180 degrees."""</span>
+<span class="w">	</span><span class="sd">"""Rotate the image by 180 degrees: :func:`flip_vertical` then :func:`flip_horizontal`.</span>
+
+<span class="sd">	The same as ``np.rot90(image, 2)``. Works on rectangular images too.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		row_wires: The row register (most significant bit first).</span>
+<span class="sd">		col_wires: The column register (most significant bit first), the same size as</span>
+<span class="sd">			``row_wires``.</span>
+<span class="sd">	"""</span>
 	<span class="n">flip_vertical</span><span class="p">(</span><span class="n">row_wires</span><span class="p">)</span>
 	<span class="n">flip_horizontal</span><span class="p">(</span><span class="n">col_wires</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="rotate_90">
-<a class="viewcode-back" href="../../../api/operations.html#hanai.operations.rotate_90">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.rotate_90.html#hanai.operations.rotate_90">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rotate_90</span><span class="p">(</span><span class="n">row_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">col_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">clockwise</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
 <span class="w">	</span><span class="sd">"""Rotate the image by 90 degrees (counter-clockwise by default).</span>
 
-<span class="sd">	Counter-clockwise: ``out[i, j] = in[j, N-1-i]``, i.e. ``|r&gt;|c&gt; -&gt; |N-1-c&gt;|c'=r&gt;``,</span>
-<span class="sd">	built as a horizontal flip followed by a transpose. Clockwise uses a vertical flip.</span>
+<span class="sd">	Counter-clockwise, ``out[i, j] = in[j, N-1-i]`` (the same as ``np.rot90``), built</span>
+<span class="sd">	as a horizontal flip followed by a transpose. Clockwise uses a vertical flip</span>
+<span class="sd">	instead (``np.rot90(image, -1)``).</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		row_wires: The row register (most significant bit first).</span>
+<span class="sd">		col_wires: The column register (most significant bit first), the same size as</span>
+<span class="sd">			``row_wires``.</span>
+<span class="sd">		clockwise: Rotate clockwise instead.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If the registers differ in size (the image is not square).</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; import numpy as np</span>
+<span class="sd">		&gt;&gt;&gt; import pennylane as qml</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.encoders import FRQIEncoder, state_to_image</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.operations import frqi_position_registers, rotate_90</span>
+<span class="sd">		&gt;&gt;&gt; image = np.array([[0.0, 0.25], [0.5, 1.0]])</span>
+<span class="sd">		&gt;&gt;&gt; encoder = FRQIEncoder()</span>
+<span class="sd">		&gt;&gt;&gt; wires = list(range(encoder.num_wires(image.shape)))</span>
+<span class="sd">		&gt;&gt;&gt; @qml.qnode(qml.device("default.qubit"))</span>
+<span class="sd">		... def circuit():</span>
+<span class="sd">		...     encoder(image, wires)</span>
+<span class="sd">		...     rotate_90(*frqi_position_registers(wires))</span>
+<span class="sd">		...     return qml.state()</span>
+<span class="sd">		&gt;&gt;&gt; np.allclose(state_to_image(encoder, circuit(), image.shape), np.rot90(image))</span>
+<span class="sd">		True</span>
 <span class="sd">	"""</span>
 	<span class="n">_check_square</span><span class="p">(</span><span class="n">row_wires</span><span class="p">,</span> <span class="n">col_wires</span><span class="p">)</span>
 	<span class="k">if</span> <span class="n">clockwise</span><span class="p">:</span>
@@ -505,9 +564,22 @@
 
 
 <div class="viewcode-block" id="rotate">
-<a class="viewcode-back" href="../../../api/operations.html#hanai.operations.rotate">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.rotate.html#hanai.operations.rotate">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rotate</span><span class="p">(</span><span class="n">row_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">col_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">quarter_turns</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-<span class="w">	</span><span class="sd">"""Rotate counter-clockwise by ``quarter_turns * 90`` degrees (negative values turn clockwise)."""</span>
+<span class="w">	</span><span class="sd">"""Rotate counter-clockwise by ``quarter_turns * 90`` degrees.</span>
+
+<span class="sd">	The same as ``np.rot90(image, quarter_turns)``; negative values turn clockwise and</span>
+<span class="sd">	multiples of 4 add no gates.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		row_wires: The row register (most significant bit first).</span>
+<span class="sd">		col_wires: The column register (most significant bit first), the same size as</span>
+<span class="sd">			``row_wires``.</span>
+<span class="sd">		quarter_turns: Number of counter-clockwise quarter turns.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If an odd number of turns is asked for on a non-square image.</span>
+<span class="sd">	"""</span>
 	<span class="n">k</span> <span class="o">=</span> <span class="n">quarter_turns</span> <span class="o">%</span> <span class="mi">4</span>
 	<span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
 		<span class="n">rotate_90</span><span class="p">(</span><span class="n">row_wires</span><span class="p">,</span> <span class="n">col_wires</span><span class="p">)</span>

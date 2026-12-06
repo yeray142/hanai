@@ -1,0 +1,6 @@
+﻿amplitude\_embedding
+====================
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: amplitude_embedding

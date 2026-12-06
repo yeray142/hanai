@@ -1,0 +1,58 @@
+﻿QSMCEncoder
+===========
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: QSMCEncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~QSMCEncoder.__call__
+   ~QSMCEncoder.num_wires
+   ~QSMCEncoder.encode
+   ~QSMCEncoder.measure
+   ~QSMCEncoder.decode
+   ~QSMCEncoder.decode_batch
+   ~QSMCEncoder.coordinate_angles
+   ~QSMCEncoder.decode_coordinates
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~QSMCEncoder.differentiable
+   ~QSMCEncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: QSMCEncoder.__call__
+
+.. automethod:: QSMCEncoder.num_wires
+
+.. automethod:: QSMCEncoder.encode
+
+.. automethod:: QSMCEncoder.measure
+
+.. automethod:: QSMCEncoder.decode
+
+.. automethod:: QSMCEncoder.decode_batch
+
+.. automethod:: QSMCEncoder.coordinate_angles
+
+.. automethod:: QSMCEncoder.decode_coordinates
+
+.. autoattribute:: QSMCEncoder.differentiable
+
+.. autoattribute:: QSMCEncoder.supports_batching

@@ -1,0 +1,6 @@
+﻿qsmc\_embedding
+===============
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: qsmc_embedding

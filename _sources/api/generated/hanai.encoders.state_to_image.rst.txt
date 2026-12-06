@@ -1,0 +1,6 @@
+﻿state\_to\_image
+================
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: state_to_image

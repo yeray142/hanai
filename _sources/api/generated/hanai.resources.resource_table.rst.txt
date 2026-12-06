@@ -1,0 +1,6 @@
+﻿resource\_table
+===============
+
+.. currentmodule:: hanai.resources
+
+.. autofunction:: resource_table

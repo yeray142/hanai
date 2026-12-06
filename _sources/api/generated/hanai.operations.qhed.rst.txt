@@ -1,0 +1,6 @@
+﻿qhed
+====
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: qhed

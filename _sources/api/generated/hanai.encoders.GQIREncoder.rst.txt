@@ -1,0 +1,55 @@
+﻿GQIREncoder
+===========
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: GQIREncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~GQIREncoder.__call__
+   ~GQIREncoder.num_wires
+   ~GQIREncoder.encode
+   ~GQIREncoder.measure
+   ~GQIREncoder.decode
+   ~GQIREncoder.decode_batch
+   ~GQIREncoder.registers
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~GQIREncoder.differentiable
+   ~GQIREncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: GQIREncoder.__call__
+
+.. automethod:: GQIREncoder.num_wires
+
+.. automethod:: GQIREncoder.encode
+
+.. automethod:: GQIREncoder.measure
+
+.. automethod:: GQIREncoder.decode
+
+.. automethod:: GQIREncoder.decode_batch
+
+.. automethod:: GQIREncoder.registers
+
+.. autoattribute:: GQIREncoder.differentiable
+
+.. autoattribute:: GQIREncoder.supports_batching

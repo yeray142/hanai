@@ -1,0 +1,6 @@
+﻿mcqi\_embedding
+===============
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: mcqi_embedding

@@ -1,10 +1,21 @@
 hanai.layers
 ============
 
+.. currentmodule:: hanai.layers
+
 .. automodule:: hanai.layers
    :no-members:
 
-See :doc:`/guide/layers` for usage and :doc:`/examples` for a full training script.
+Every layer is a :class:`torch.nn.Module` built on :class:`hanai.qnn.BaseQNN`, so it
+composes with classical layers inside any model. See :doc:`/guide/layers` and the
+:doc:`/tutorials/quanvolution` tutorial.
 
-.. autoclass:: hanai.layers.QuanvolutionalLayer
-   :members: forward, weight_shapes
+Convolutional layers
+--------------------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/torch_class.rst
+   :nosignatures:
+
+   QuanvolutionalLayer

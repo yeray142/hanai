@@ -1,0 +1,52 @@
+﻿ResourceCount
+=============
+
+.. currentmodule:: hanai.resources
+
+.. autoclass:: ResourceCount
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~ResourceCount.as_dict
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~ResourceCount.decomposed
+   ~ResourceCount.num_wires
+   ~ResourceCount.depth
+   ~ResourceCount.num_gates
+   ~ResourceCount.two_qubit_gates
+   ~ResourceCount.multi_qubit_gates
+   ~ResourceCount.gate_counts
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: ResourceCount.as_dict
+
+.. autoattribute:: ResourceCount.decomposed
+
+.. autoattribute:: ResourceCount.num_wires
+
+.. autoattribute:: ResourceCount.depth
+
+.. autoattribute:: ResourceCount.num_gates
+
+.. autoattribute:: ResourceCount.two_qubit_gates
+
+.. autoattribute:: ResourceCount.multi_qubit_gates
+
+.. autoattribute:: ResourceCount.gate_counts

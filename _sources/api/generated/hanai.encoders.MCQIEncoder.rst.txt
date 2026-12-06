@@ -1,0 +1,52 @@
+﻿MCQIEncoder
+===========
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: MCQIEncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~MCQIEncoder.__call__
+   ~MCQIEncoder.num_wires
+   ~MCQIEncoder.encode
+   ~MCQIEncoder.measure
+   ~MCQIEncoder.decode
+   ~MCQIEncoder.decode_batch
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~MCQIEncoder.differentiable
+   ~MCQIEncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: MCQIEncoder.__call__
+
+.. automethod:: MCQIEncoder.num_wires
+
+.. automethod:: MCQIEncoder.encode
+
+.. automethod:: MCQIEncoder.measure
+
+.. automethod:: MCQIEncoder.decode
+
+.. automethod:: MCQIEncoder.decode_batch
+
+.. autoattribute:: MCQIEncoder.differentiable
+
+.. autoattribute:: MCQIEncoder.supports_batching

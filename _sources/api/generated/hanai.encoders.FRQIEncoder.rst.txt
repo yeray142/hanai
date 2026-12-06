@@ -1,0 +1,52 @@
+﻿FRQIEncoder
+===========
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: FRQIEncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~FRQIEncoder.__call__
+   ~FRQIEncoder.num_wires
+   ~FRQIEncoder.encode
+   ~FRQIEncoder.measure
+   ~FRQIEncoder.decode
+   ~FRQIEncoder.decode_batch
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~FRQIEncoder.differentiable
+   ~FRQIEncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: FRQIEncoder.__call__
+
+.. automethod:: FRQIEncoder.num_wires
+
+.. automethod:: FRQIEncoder.encode
+
+.. automethod:: FRQIEncoder.measure
+
+.. automethod:: FRQIEncoder.decode
+
+.. automethod:: FRQIEncoder.decode_batch
+
+.. autoattribute:: FRQIEncoder.differentiable
+
+.. autoattribute:: FRQIEncoder.supports_batching

@@ -1,0 +1,52 @@
+﻿AmplitudeEncoder
+================
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: AmplitudeEncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~AmplitudeEncoder.__call__
+   ~AmplitudeEncoder.num_wires
+   ~AmplitudeEncoder.encode
+   ~AmplitudeEncoder.measure
+   ~AmplitudeEncoder.decode
+   ~AmplitudeEncoder.decode_batch
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~AmplitudeEncoder.differentiable
+   ~AmplitudeEncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: AmplitudeEncoder.__call__
+
+.. automethod:: AmplitudeEncoder.num_wires
+
+.. automethod:: AmplitudeEncoder.encode
+
+.. automethod:: AmplitudeEncoder.measure
+
+.. automethod:: AmplitudeEncoder.decode
+
+.. automethod:: AmplitudeEncoder.decode_batch
+
+.. autoattribute:: AmplitudeEncoder.differentiable
+
+.. autoattribute:: AmplitudeEncoder.supports_batching

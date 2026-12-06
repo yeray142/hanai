@@ -1,0 +1,6 @@
+﻿gqir\_embedding
+===============
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: gqir_embedding

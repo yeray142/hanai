@@ -30,9 +30,10 @@
 <link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -45,6 +46,7 @@
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script src="_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'changelog';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -161,8 +163,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -301,8 +303,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -462,9 +464,35 @@ the API; every break is listed with a migration note.</p>
 section becomes the new version, and the release is tagged <code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code>.</p>
 <section id="unreleased">
 <h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.1.0...dev">Unreleased</a><a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Tutorials gallery on the docs site: Jupyter notebooks in <code class="docutils literal notranslate"><span class="pre">docs/tutorials/</span></code> are rendered
+as pages (myst-nb) with a filterable card gallery, level badges, and “Run in Colab”,
+“Download notebook” and “View on GitHub” buttons. Nine tutorials, beginner to
+advanced: your first quantum image, reading images back (shots, <code class="docutils literal notranslate"><span class="pre">state_to_image</span></code>,
+batches), geometric transforms, comparing encoders, colour images, QHED edge
+detection, training a <code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code> classifier, quanvolutional networks, and resource
+estimation. Adding one takes a notebook and a few lines of metadata
+(<code class="docutils literal notranslate"><span class="pre">docs/tutorials/contributing.md</span></code>); the test suite runs every tutorial and checks its
+metadata and saved outputs.</p></li>
+<li><p>Runnable <code class="docutils literal notranslate"><span class="pre">Example:</span></code> sections in the docstrings of <code class="docutils literal notranslate"><span class="pre">ImageEncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code>,
+<code class="docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code>, <code class="docutils literal notranslate"><span class="pre">ResourceCount</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_90</span></code>, <code class="docutils literal notranslate"><span class="pre">qhed</span></code>, <code class="docutils literal notranslate"><span class="pre">frqi_edge_detection</span></code> and
+<code class="docutils literal notranslate"><span class="pre">frqi_position_registers</span></code>, checked by <code class="docutils literal notranslate"><span class="pre">tests/docs/test_docstring_examples.py</span></code>.</p></li>
+</ul>
+</section>
 <section id="changed">
 <h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>API reference rebuilt with autosummary: one page per class and function, grouped by
+subpackage and section (base class, grey-scale and colour encoders, functional
+shortcuts, geometric transforms, edge detection, …), each class page with method and
+attribute summary tables. The colour encoders moved into the <code class="docutils literal notranslate"><span class="pre">hanai.encoders</span></code> page.</p></li>
+<li><p>Docstrings use Google style throughout, with <code class="docutils literal notranslate"><span class="pre">Args</span></code>, <code class="docutils literal notranslate"><span class="pre">Returns</span></code> and <code class="docutils literal notranslate"><span class="pre">Raises</span></code> on every
+public function (<code class="docutils literal notranslate"><span class="pre">hanai.operations</span></code> used NumPy style before).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/encoder_gallery.ipynb</span></code> moved to <code class="docutils literal notranslate"><span class="pre">docs/tutorials/encoder_gallery.ipynb</span></code>; the
+Examples page became the Tutorials page. The <code class="docutils literal notranslate"><span class="pre">docs</span></code> extra adds <code class="docutils literal notranslate"><span class="pre">myst-nb</span></code>, the <code class="docutils literal notranslate"><span class="pre">dev</span></code>
+extra adds <code class="docutils literal notranslate"><span class="pre">nbconvert</span></code> and <code class="docutils literal notranslate"><span class="pre">ipykernel</span></code> (for <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">tutorials</span></code>).</p></li>
 <li><p>New documentation site design: the PyData Sphinx theme with Hanai’s pink-to-violet
 palette, light and dark mode, a landing page (hero, feature cards, tabbed quick start),
 section pages with cards, and copy buttons on code blocks. The <code class="docutils literal notranslate"><span class="pre">docs</span></code> extra now
@@ -486,8 +514,8 @@ repository’s default <code class="docutils literal notranslate"><span class="p
 and the first merge of <code class="docutils literal notranslate"><span class="pre">dev</span></code> into <code class="docutils literal notranslate"><span class="pre">master</span></code>. Ten encoders now share one interface
 (seven of them encode batches), with resource counts and a release gate: every encoder
 round-trips on 4x4 and 8x8 images. No breaking changes from 0.0.2.</p>
-<section id="added">
-<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<section id="id2">
+<span id="added-1"></span><h3>Added<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Encoders <code class="docutils literal notranslate"><span class="pre">GQIREncoder</span></code> (NEQR for any image size, one position register per axis;
 INEQR on <code class="docutils literal notranslate"><span class="pre">2^m</span> <span class="pre">x</span> <span class="pre">2^n</span></code> images), <code class="docutils literal notranslate"><span class="pre">RealKetEncoder</span></code> (quadtree-ordered amplitude encoding)
@@ -520,8 +548,8 @@ environment <code class="docutils literal notranslate"><span class="pre">pypi</s
 passed. Tags on <code class="docutils literal notranslate"><span class="pre">dev</span></code> and pre-release tags stop at TestPyPI.</p></li>
 </ul>
 </section>
-<section id="id2">
-<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<section id="id3">
+<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Version 0.1.0; the package classifier is now “Development Status :: 4 - Beta”.</p></li>
 <li><p>Installation docs and README point at PyPI (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">hanai</span></code>); TestPyPI stays
@@ -530,12 +558,12 @@ available for release candidates.</p></li>
 </ul>
 </section>
 </section>
-<section id="id3">
-<span id="002---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2">0.0.2</a> - 2026-12-05<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<span id="002---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2">0.0.2</a> - 2026-12-05<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <p>Alpha v0.0.2, “tidy the alpha”: no new algorithms, a cleaner public API and the
 release tooling the beta releases need.</p>
-<section id="id4">
-<span id="added-1"></span><h3>Added<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id5">
+<span id="added-2"></span><h3>Added<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code> now exports <code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code>, so <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">hanai.qnn</span> <span class="pre">import</span> <span class="pre">BaseQNN</span></code> works.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">hanai</span></code> imports all four subpackages (<code class="docutils literal notranslate"><span class="pre">hanai.encoders</span></code>, <code class="docutils literal notranslate"><span class="pre">hanai.operations</span></code>,
@@ -556,8 +584,8 @@ examples, roadmap, changelog and release-process pages.</p></li>
 only <code class="docutils literal notranslate"><span class="pre">master</span></code> deploys to GitHub Pages.</p></li>
 </ul>
 </section>
-<section id="id5">
-<span id="changed-2"></span><h3>Changed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<section id="id6">
+<span id="changed-2"></span><h3>Changed<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Version 0.0.2.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">hanai.layers.quanvolution</span></code> imports <code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code> from its public path <code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code>.</p></li>
@@ -575,11 +603,11 @@ subpackage. Migration: none needed for code that imported from <code class="docu
 </ul>
 </section>
 </section>
-<section id="id6">
-<span id="001---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/tree/v0.0.1">0.0.1</a> - 2026-12-05<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
-<p>First alpha on <code class="docutils literal notranslate"><span class="pre">dev</span></code>. Covers the original 2025 work and pull requests #4 to #8.</p>
 <section id="id7">
-<span id="added-2"></span><h3>Added<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<span id="001---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/tree/v0.0.1">0.0.1</a> - 2026-12-05<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>First alpha on <code class="docutils literal notranslate"><span class="pre">dev</span></code>. Covers the original 2025 work and pull requests #4 to #8.</p>
+<section id="id8">
+<span id="added-3"></span><h3>Added<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">hanai.encoders</span></code>: a shared <code class="docutils literal notranslate"><span class="pre">ImageEncoder</span></code> interface (<code class="docutils literal notranslate"><span class="pre">num_wires</span></code>, <code class="docutils literal notranslate"><span class="pre">__call__</span></code>,
 <code class="docutils literal notranslate"><span class="pre">measure</span></code>, <code class="docutils literal notranslate"><span class="pre">decode</span></code>) with <code class="docutils literal notranslate"><span class="pre">FRQIEncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">NEQREncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">AngleEncoder</span></code> and
@@ -645,23 +673,24 @@ on Python 3.11 and 3.13, Sphinx docs, README and logo.</p></li>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">Unreleased</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">0.1.0 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Changed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">0.0.2 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Changed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">0.0.2 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">0.0.1 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Added</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">0.0.1 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Added</a></li>
 </ul>
 </li>
 </ul>

@@ -30,9 +30,10 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -45,14 +46,17 @@
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/operations';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../_static/logo-mark.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="hanai.qnn" href="qnn.html" />
-    <link rel="prev" title="Colour encoders" href="colour.html" />
+    <link rel="next" title="frqi_position_registers" href="generated/hanai.operations.frqi_position_registers.html" />
+    <link rel="prev" title="state_to_image" href="generated/hanai.encoders.state_to_image.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -161,8 +165,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -301,8 +305,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -389,12 +393,61 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="encoders.html">hanai.encoders</a></li>
-<li class="toctree-l1"><a class="reference internal" href="colour.html">Colour encoders</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">hanai.operations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="qnn.html">hanai.qnn</a></li>
-<li class="toctree-l1"><a class="reference internal" href="layers.html">hanai.layers</a></li>
-<li class="toctree-l1"><a class="reference internal" href="resources.html">hanai.resources</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="encoders.html">hanai.encoders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.ImageEncoder.html">ImageEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.FRQIEncoder.html">FRQIEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.NEQREncoder.html">NEQREncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.GQIREncoder.html">GQIREncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.RealKetEncoder.html">RealKetEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.AmplitudeEncoder.html">AmplitudeEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.AngleEncoder.html">AngleEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.QubitLatticeEncoder.html">QubitLatticeEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.MCQIEncoder.html">MCQIEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.NCQIEncoder.html">NCQIEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.QSMCEncoder.html">QSMCEncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.frqi_embedding.html">frqi_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.neqr_embedding.html">neqr_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.gqir_embedding.html">gqir_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.real_ket_embedding.html">real_ket_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.amplitude_embedding.html">amplitude_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.angle_embedding.html">angle_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.qubit_lattice_embedding.html">qubit_lattice_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.mcqi_embedding.html">mcqi_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.ncqi_embedding.html">ncqi_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.qsmc_embedding.html">qsmc_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.state_to_image.html">state_to_image</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">hanai.operations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.frqi_position_registers.html">frqi_position_registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_position_registers.html">neqr_position_registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.flip_horizontal.html">flip_horizontal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.flip_vertical.html">flip_vertical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.transpose.html">transpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.rotate_90.html">rotate_90</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.rotate_180.html">rotate_180</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.rotate.html">rotate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.frqi_edge_detection.html">frqi_edge_detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.qhed.html">qhed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.decrement.html">decrement</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="qnn.html">hanai.qnn</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.qnn.BaseQNN.html">BaseQNN</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="layers.html">hanai.layers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.layers.QuanvolutionalLayer.html">QuanvolutionalLayer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">hanai.resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.encoder_resources.html">encoder_resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.circuit_resources.html">circuit_resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.compare_encoders.html">compare_encoders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.ResourceCount.html">ResourceCount</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.resource_table.html">resource_table</a></li>
+</ul>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -461,207 +514,69 @@
 <p>Geometric transformations (flips, transpose, rotations) implemented as permutations of the
 position qubits, and Quantum Hadamard Edge Detection (QHED). They act on images already
 loaded with <a class="reference internal" href="encoders.html#module-hanai.encoders" title="hanai.encoders"><code class="xref py py-mod docutils literal notranslate"><span class="pre">hanai.encoders</span></code></a> (FRQI or NEQR) or with amplitude encoding.</p>
-<p>See <a class="reference internal" href="../guide/operations.html"><span class="doc">Image operations</span></a> for worked examples.</p>
+<p>Operations take the wires they act on, so you apply them inside your own QNode after an
+encoder. See <a class="reference internal" href="../guide/operations.html"><span class="doc">Image operations</span></a> and the <a class="reference internal" href="../tutorials/image_transforms.html"><span class="doc">Flip and rotate images with quantum gates</span></a> and
+<a class="reference internal" href="../tutorials/edge_detection.html"><span class="doc">Quantum edge detection with QHED</span></a> tutorials.</p>
 <section id="register-helpers">
 <h2>Register helpers<a class="headerlink" href="#register-helpers" title="Link to this heading">#</a></h2>
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.operations.frqi_position_registers">
-<span class="sig-prename descclassname"><span class="pre">hanai.operations.</span></span><span class="sig-name descname"><span class="pre">frqi_position_registers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/operations/registers.html#frqi_position_registers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.operations.frqi_position_registers" title="Link to this definition">#</a></dt>
-<dd><p>Return <code class="docutils literal notranslate"><span class="pre">(row_wires,</span> <span class="pre">col_wires)</span></code> for wires laid out as in <a class="reference internal" href="encoders.html#hanai.encoders.frqi_embedding" title="hanai.encoders.frqi_embedding"><code class="xref py py-func docutils literal notranslate"><span class="pre">hanai.encoders.frqi_embedding()</span></code></a>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">wires[0]</span></code> is the colour qubit. The remaining wires index the row-major flattened
-pixel, most significant bit first, so the first half holds the row and the second
-half the column.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>wires</strong> (<em>Sequence</em>)</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Tuple</em>[list, list]</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.operations.neqr_position_registers">
-<span class="sig-prename descclassname"><span class="pre">hanai.operations.</span></span><span class="sig-name descname"><span class="pre">neqr_position_registers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">intensity_qubits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/operations/registers.html#neqr_position_registers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.operations.neqr_position_registers" title="Link to this definition">#</a></dt>
-<dd><p>Return <code class="docutils literal notranslate"><span class="pre">(row_wires,</span> <span class="pre">col_wires)</span></code> for wires laid out as in <a class="reference internal" href="encoders.html#hanai.encoders.neqr_embedding" title="hanai.encoders.neqr_embedding"><code class="xref py py-func docutils literal notranslate"><span class="pre">hanai.encoders.neqr_embedding()</span></code></a>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">wires[:intensity_qubits]</span></code> hold the intensity. The rest is the big-endian, row-major
-position register, so its first half is the row and its second half the column.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>intensity_qubits</strong> (<em>int</em>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Tuple</em>[list, list]</p>
-</dd>
-</dl>
-</dd></dl>
-
+<p>Split an encoder’s wires into the row and column registers that the operations act on.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.frqi_position_registers.html#hanai.operations.frqi_position_registers" title="hanai.operations.frqi_position_registers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frqi_position_registers</span></code></a></p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">(row_wires,</span> <span class="pre">col_wires)</span></code> for wires laid out as in <a class="reference internal" href="generated/hanai.encoders.frqi_embedding.html#hanai.encoders.frqi_embedding" title="hanai.encoders.frqi_embedding"><code class="xref py py-func docutils literal notranslate"><span class="pre">hanai.encoders.frqi_embedding()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.neqr_position_registers.html#hanai.operations.neqr_position_registers" title="hanai.operations.neqr_position_registers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">neqr_position_registers</span></code></a></p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">(row_wires,</span> <span class="pre">col_wires)</span></code> for wires laid out as in <a class="reference internal" href="generated/hanai.encoders.neqr_embedding.html#hanai.encoders.neqr_embedding" title="hanai.encoders.neqr_embedding"><code class="xref py py-func docutils literal notranslate"><span class="pre">hanai.encoders.neqr_embedding()</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="module-hanai.operations.geometric">
-<span id="geometric-transformations"></span><h2>Geometric transformations<a class="headerlink" href="#module-hanai.operations.geometric" title="Link to this heading">#</a></h2>
-<p>Geometric transformations of quantum images through position-qubit permutations.</p>
-<p>All operations act only on the position registers, so they work for any encoding that
-stores pixel coordinates in computational basis states (FRQI, NEQR, amplitude encoding).
-Use <a class="reference internal" href="#hanai.operations.frqi_position_registers" title="hanai.operations.frqi_position_registers"><code class="xref py py-func docutils literal notranslate"><span class="pre">hanai.operations.frqi_position_registers()</span></code></a> or
-<a class="reference internal" href="#hanai.operations.neqr_position_registers" title="hanai.operations.neqr_position_registers"><code class="xref py py-func docutils literal notranslate"><span class="pre">hanai.operations.neqr_position_registers()</span></code></a> to obtain <code class="docutils literal notranslate"><span class="pre">row_wires</span></code> and <code class="docutils literal notranslate"><span class="pre">col_wires</span></code>.</p>
-<p>Every transformation is a permutation of basis states built from X and SWAP gates only,
-so its depth is O(n) for a 2^n x 2^n image, with no ancillas and no multi-controlled gates.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.operations.flip_horizontal">
-<span class="sig-prename descclassname"><span class="pre">hanai.operations.</span></span><span class="sig-name descname"><span class="pre">flip_horizontal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">col_wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/operations/geometric.html#flip_horizontal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.operations.flip_horizontal" title="Link to this definition">#</a></dt>
-<dd><p>Mirror the image left-right: pixel column <code class="docutils literal notranslate"><span class="pre">x</span></code> maps to <code class="docutils literal notranslate"><span class="pre">2^n</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">x</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>col_wires</strong> (<em>Sequence</em>)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.operations.flip_vertical">
-<span class="sig-prename descclassname"><span class="pre">hanai.operations.</span></span><span class="sig-name descname"><span class="pre">flip_vertical</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row_wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/operations/geometric.html#flip_vertical"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.operations.flip_vertical" title="Link to this definition">#</a></dt>
-<dd><p>Mirror the image top-bottom: pixel row <code class="docutils literal notranslate"><span class="pre">y</span></code> maps to <code class="docutils literal notranslate"><span class="pre">2^n</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">y</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>row_wires</strong> (<em>Sequence</em>)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.operations.transpose">
-<span class="sig-prename descclassname"><span class="pre">hanai.operations.</span></span><span class="sig-name descname"><span class="pre">transpose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row_wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/operations/geometric.html#transpose"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.operations.transpose" title="Link to this definition">#</a></dt>
-<dd><p>Transpose the image (reflect across the main diagonal) by swapping the registers.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>row_wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>col_wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.operations.rotate_90">
-<span class="sig-prename descclassname"><span class="pre">hanai.operations.</span></span><span class="sig-name descname"><span class="pre">rotate_90</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row_wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clockwise</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/operations/geometric.html#rotate_90"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.operations.rotate_90" title="Link to this definition">#</a></dt>
-<dd><p>Rotate the image by 90 degrees (counter-clockwise by default).</p>
-<p>Counter-clockwise: <code class="docutils literal notranslate"><span class="pre">out[i,</span> <span class="pre">j]</span> <span class="pre">=</span> <span class="pre">in[j,</span> <span class="pre">N-1-i]</span></code>, i.e. <code class="docutils literal notranslate"><span class="pre">|r&gt;|c&gt;</span> <span class="pre">-&gt;</span> <span class="pre">|N-1-c&gt;|c'=r&gt;</span></code>,
-built as a horizontal flip followed by a transpose. Clockwise uses a vertical flip.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>row_wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>col_wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>clockwise</strong> (<em>bool</em>)</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.operations.rotate_180">
-<span class="sig-prename descclassname"><span class="pre">hanai.operations.</span></span><span class="sig-name descname"><span class="pre">rotate_180</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row_wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/operations/geometric.html#rotate_180"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.operations.rotate_180" title="Link to this definition">#</a></dt>
-<dd><p>Rotate the image by 180 degrees.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>row_wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>col_wires</strong> (<em>Sequence</em>)</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.operations.rotate">
-<span class="sig-prename descclassname"><span class="pre">hanai.operations.</span></span><span class="sig-name descname"><span class="pre">rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">row_wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quarter_turns</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/operations/geometric.html#rotate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.operations.rotate" title="Link to this definition">#</a></dt>
-<dd><p>Rotate counter-clockwise by <code class="docutils literal notranslate"><span class="pre">quarter_turns</span> <span class="pre">*</span> <span class="pre">90</span></code> degrees (negative values turn clockwise).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>row_wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>col_wires</strong> (<em>Sequence</em>)</p></li>
-<li><p><strong>quarter_turns</strong> (<em>int</em>)</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
+<section id="geometric-transformations">
+<h2>Geometric transformations<a class="headerlink" href="#geometric-transformations" title="Link to this heading">#</a></h2>
+<p>Permutations of the position basis states, built from <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">SWAP</span></code> gates only:
+<span class="math notranslate nohighlight">\(O(\log N)\)</span> gates, no ancillas.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.flip_horizontal.html#hanai.operations.flip_horizontal" title="hanai.operations.flip_horizontal"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flip_horizontal</span></code></a></p></td>
+<td><p>Mirror the image left-right: pixel column <code class="docutils literal notranslate"><span class="pre">x</span></code> maps to <code class="docutils literal notranslate"><span class="pre">2^n</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">x</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.flip_vertical.html#hanai.operations.flip_vertical" title="hanai.operations.flip_vertical"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flip_vertical</span></code></a></p></td>
+<td><p>Mirror the image top-bottom: pixel row <code class="docutils literal notranslate"><span class="pre">y</span></code> maps to <code class="docutils literal notranslate"><span class="pre">2^n</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">y</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.transpose.html#hanai.operations.transpose" title="hanai.operations.transpose"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transpose</span></code></a></p></td>
+<td><p>Transpose the image (reflect across the main diagonal) by swapping the registers.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.rotate_90.html#hanai.operations.rotate_90" title="hanai.operations.rotate_90"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rotate_90</span></code></a></p></td>
+<td><p>Rotate the image by 90 degrees (counter-clockwise by default).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.rotate_180.html#hanai.operations.rotate_180" title="hanai.operations.rotate_180"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rotate_180</span></code></a></p></td>
+<td><p>Rotate the image by 180 degrees: <a class="reference internal" href="generated/hanai.operations.flip_vertical.html#hanai.operations.flip_vertical" title="hanai.operations.flip_vertical"><code class="xref py py-func docutils literal notranslate"><span class="pre">flip_vertical()</span></code></a> then <a class="reference internal" href="generated/hanai.operations.flip_horizontal.html#hanai.operations.flip_horizontal" title="hanai.operations.flip_horizontal"><code class="xref py py-func docutils literal notranslate"><span class="pre">flip_horizontal()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.rotate.html#hanai.operations.rotate" title="hanai.operations.rotate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rotate</span></code></a></p></td>
+<td><p>Rotate counter-clockwise by <code class="docutils literal notranslate"><span class="pre">quarter_turns</span> <span class="pre">*</span> <span class="pre">90</span></code> degrees.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
-<section id="module-hanai.operations.edge_detection">
-<span id="edge-detection-qhed"></span><h2>Edge detection (QHED)<a class="headerlink" href="#module-hanai.operations.edge_detection" title="Link to this heading">#</a></h2>
-<p>Quantum Hadamard Edge Detection (QHED).</p>
-<p>Implements the QHED scheme of Yao et al., “Quantum Image Processing and Its Application to
-Edge Detection: Theory and Experiment”, Phys. Rev. X 7, 031041 (2017), in its
-single-ancilla form: the ancilla is put in <code class="docutils literal notranslate"><span class="pre">|+&gt;</span></code> as the least significant bit of a
-position register, the combined register is decremented by one (a cyclic amplitude
-permutation), and a final Hadamard on the ancilla leaves, on the <code class="docutils literal notranslate"><span class="pre">ancilla</span> <span class="pre">=</span> <span class="pre">1</span></code> branch,
-amplitudes proportional to <code class="docutils literal notranslate"><span class="pre">c_k</span> <span class="pre">-</span> <span class="pre">c_{k+1}</span></code> for neighbouring pixels along that register.</p>
-<p>Because only position registers are touched, the circuit applies unchanged to FRQI
-states (post-select the colour qubit on <code class="docutils literal notranslate"><span class="pre">|1&gt;</span></code>, whose amplitudes are <code class="docutils literal notranslate"><span class="pre">sin(pi</span> <span class="pre">x</span> <span class="pre">/</span> <span class="pre">2)</span> <span class="pre">/</span> <span class="pre">sqrt(N)</span></code>)
-and to amplitude-encoded images.</p>
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.operations.qhed">
-<span class="sig-prename descclassname"><span class="pre">hanai.operations.</span></span><span class="sig-name descname"><span class="pre">qhed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position_wires</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ancilla</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/operations/edge_detection.html#qhed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.operations.qhed" title="Link to this definition">#</a></dt>
-<dd><p>Apply single-ancilla QHED along the axis indexed by <code class="docutils literal notranslate"><span class="pre">position_wires</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>position_wires</strong> (<em>Sequence</em>) – The register whose neighbouring values are differenced: the column register for
-horizontal gradients (vertical edges), the row register for vertical gradients.</p></li>
-<li><p><strong>ancilla</strong> – A fresh wire in <code class="docutils literal notranslate"><span class="pre">|0&gt;</span></code>. On the <code class="docutils literal notranslate"><span class="pre">ancilla</span> <span class="pre">=</span> <span class="pre">1</span></code> branch the amplitude at position
-<code class="docutils literal notranslate"><span class="pre">k</span></code> is <code class="docutils literal notranslate"><span class="pre">(c_k</span> <span class="pre">-</span> <span class="pre">c_{k+1</span> <span class="pre">mod</span> <span class="pre">N})</span> <span class="pre">/</span> <span class="pre">2</span></code>; the last position wraps around.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.operations.decrement">
-<span class="sig-prename descclassname"><span class="pre">hanai.operations.</span></span><span class="sig-name descname"><span class="pre">decrement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wires</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/operations/edge_detection.html#decrement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.operations.decrement" title="Link to this definition">#</a></dt>
-<dd><p>Cyclic decrement <code class="docutils literal notranslate"><span class="pre">|k&gt;</span> <span class="pre">-&gt;</span> <span class="pre">|k</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">mod</span> <span class="pre">2^m&gt;</span></code> of the register <code class="docutils literal notranslate"><span class="pre">wires</span></code> (MSB first).</p>
-<p>Bit <code class="docutils literal notranslate"><span class="pre">i</span></code> flips exactly when every less significant bit is 0, so the circuit is one
-(multi-)controlled X per qubit, conditioned on zeros, applied from MSB down to LSB.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>wires</strong> (<em>Sequence</em>)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="hanai.operations.frqi_edge_detection">
-<span class="sig-prename descclassname"><span class="pre">hanai.operations.</span></span><span class="sig-name descname"><span class="pre">frqi_edge_detection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'both'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/hanai/operations/edge_detection.html#frqi_edge_detection"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.operations.frqi_edge_detection" title="Link to this definition">#</a></dt>
-<dd><p>Detect edges in a square grayscale image with FRQI encoding and QHED.</p>
-<p>Simulates the circuit exactly on <code class="docutils literal notranslate"><span class="pre">default.qubit</span></code> and reconstructs the gradient
-magnitude from the outcome probabilities of <code class="docutils literal notranslate"><span class="pre">colour</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">ancilla</span> <span class="pre">=</span> <span class="pre">1</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>image</strong> (<em>torch.Tensor</em>) – Square <code class="docutils literal notranslate"><span class="pre">(2^n,</span> <span class="pre">2^n)</span></code> tensor with values in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p></li>
-<li><p><strong>direction</strong> (<em>str</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;horizontal&quot;</span></code> (differences along x, finds vertical edges), <code class="docutils literal notranslate"><span class="pre">&quot;vertical&quot;</span></code>
-(differences along y) or <code class="docutils literal notranslate"><span class="pre">&quot;both&quot;</span></code> (maximum of the two).</p></li>
-<li><p><strong>wrap</strong> (<em>bool</em>) – Keep the cyclic difference between the last and first pixel of each line. By
-default that boundary column/row is set to 0.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">|s(y,</span> <span class="pre">x)</span> <span class="pre">-</span> <span class="pre">s(y,</span> <span class="pre">x+1)|</span></code> (or the vertical analogue), same shape as <code class="docutils literal notranslate"><span class="pre">image</span></code>, where
-<code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">sin(pi</span> <span class="pre">*</span> <span class="pre">I</span> <span class="pre">/</span> <span class="pre">2)</span></code> is the colour-qubit amplitude FRQI stores for each pixel. <code class="docutils literal notranslate"><span class="pre">s</span></code>
-is monotone in <code class="docutils literal notranslate"><span class="pre">I</span></code> and equals it at 0 and 1, so a step between black and white
-gives an edge strength of exactly 1.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>np.ndarray</p>
-</dd>
-</dl>
-</dd></dl>
-
+<section id="edge-detection">
+<h2>Edge detection<a class="headerlink" href="#edge-detection" title="Link to this heading">#</a></h2>
+<p>Quantum Hadamard Edge Detection (QHED, Yao et al., 2017) and its building blocks.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.frqi_edge_detection.html#hanai.operations.frqi_edge_detection" title="hanai.operations.frqi_edge_detection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frqi_edge_detection</span></code></a></p></td>
+<td><p>Detect edges in a square grey-scale image with FRQI encoding and QHED.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.qhed.html#hanai.operations.qhed" title="hanai.operations.qhed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qhed</span></code></a></p></td>
+<td><p>Apply single-ancilla QHED along the axis indexed by <code class="docutils literal notranslate"><span class="pre">position_wires</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.decrement.html#hanai.operations.decrement" title="hanai.operations.decrement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">decrement</span></code></a></p></td>
+<td><p>Cyclic decrement <code class="docutils literal notranslate"><span class="pre">|k&gt;</span> <span class="pre">-&gt;</span> <span class="pre">|k</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">mod</span> <span class="pre">2^m&gt;</span></code> of the register <code class="docutils literal notranslate"><span class="pre">wires</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 </section>
 
@@ -676,20 +591,20 @@ gives an edge strength of exactly 1.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="colour.html"
+       href="generated/hanai.encoders.state_to_image.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Colour encoders</p>
+        <p class="prev-next-title">state_to_image</p>
       </div>
     </a>
     <a class="right-next"
-       href="qnn.html"
+       href="generated/hanai.operations.frqi_position_registers.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">hanai.qnn</p>
+        <p class="prev-next-title">frqi_position_registers</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -712,26 +627,9 @@ gives an edge strength of exactly 1.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#register-helpers">Register helpers</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.operations.frqi_position_registers"><code class="docutils literal notranslate"><span class="pre">frqi_position_registers()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.operations.neqr_position_registers"><code class="docutils literal notranslate"><span class="pre">neqr_position_registers()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-hanai.operations.geometric">Geometric transformations</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.operations.flip_horizontal"><code class="docutils literal notranslate"><span class="pre">flip_horizontal()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.operations.flip_vertical"><code class="docutils literal notranslate"><span class="pre">flip_vertical()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.operations.transpose"><code class="docutils literal notranslate"><span class="pre">transpose()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.operations.rotate_90"><code class="docutils literal notranslate"><span class="pre">rotate_90()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.operations.rotate_180"><code class="docutils literal notranslate"><span class="pre">rotate_180()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.operations.rotate"><code class="docutils literal notranslate"><span class="pre">rotate()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-hanai.operations.edge_detection">Edge detection (QHED)</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.operations.qhed"><code class="docutils literal notranslate"><span class="pre">qhed()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.operations.decrement"><code class="docutils literal notranslate"><span class="pre">decrement()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.operations.frqi_edge_detection"><code class="docutils literal notranslate"><span class="pre">frqi_edge_detection()</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#register-helpers">Register helpers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometric-transformations">Geometric transformations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edge-detection">Edge detection</a></li>
 </ul>
   </nav></div>
 

@@ -29,9 +29,10 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -44,6 +45,7 @@
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hanai/qnn/base';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -158,8 +160,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -296,8 +298,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -437,7 +439,7 @@
 
 
 <div class="viewcode-block" id="BaseQNN">
-<a class="viewcode-back" href="../../../api/qnn.html#hanai.qnn.BaseQNN">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BaseQNN</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">,</span> <span class="n">ABC</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Base class for Quantum Neural Networks.</span>
@@ -450,10 +452,42 @@
 <span class="sd">    Because inputs arrive batched, ``_encoding_layer`` must index features along the</span>
 <span class="sd">    last axis (``x[..., i]``) rather than the first (``x[i]``), and use operations</span>
 <span class="sd">    that support broadcasting (``qml.RX``, ``qml.AngleEmbedding``, ...).</span>
+
+<span class="sd">    Subclasses implement :meth:`_encoding_layer`, :meth:`_variational_layer` and</span>
+<span class="sd">    :meth:`_measurement_layer`, and override :meth:`weight_shapes` when the</span>
+<span class="sd">    variational block needs another parameter layout. Set any attribute those methods</span>
+<span class="sd">    use *before* calling ``super().__init__``, which builds the QNode.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        n_qubits: Number of qubits (wires) in the circuit.</span>
+<span class="sd">        n_layers: Number of layers in the variational block; used by the default</span>
+<span class="sd">            :meth:`weight_shapes`.</span>
+<span class="sd">        device_name: Name of the PennyLane device, such as ``"default.qubit"`` or</span>
+<span class="sd">            ``"lightning.qubit"`` (from the ``lightning`` extra).</span>
+<span class="sd">        diff_method: Differentiation method for the QNode. ``"best"`` picks</span>
+<span class="sd">            backpropagation on ``default.qubit``; use ``"adjoint"`` with</span>
+<span class="sd">            ``lightning.qubit``.</span>
+<span class="sd">        interface: Machine-learning interface of the QNode. Keep ``"torch"``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If ``n_qubits`` or ``n_layers`` is not a positive integer.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; import pennylane as qml</span>
+<span class="sd">        &gt;&gt;&gt; import torch</span>
+<span class="sd">        &gt;&gt;&gt; from hanai.qnn import BaseQNN</span>
+<span class="sd">        &gt;&gt;&gt; class TinyClassifier(BaseQNN):</span>
+<span class="sd">        ...     def _encoding_layer(self, x):</span>
+<span class="sd">        ...         qml.AngleEmbedding(x, wires=range(self.n_qubits), rotation="Y")</span>
+<span class="sd">        ...     def _variational_layer(self, params):</span>
+<span class="sd">        ...         qml.StronglyEntanglingLayers(params, wires=range(self.n_qubits))</span>
+<span class="sd">        ...     def _measurement_layer(self):</span>
+<span class="sd">        ...         return qml.expval(qml.PauliZ(0))</span>
+<span class="sd">        &gt;&gt;&gt; model = TinyClassifier(n_qubits=4, n_layers=2)</span>
+<span class="sd">        &gt;&gt;&gt; model(torch.rand(8, 4)).shape</span>
+<span class="sd">        torch.Size([8])</span>
 <span class="sd">    """</span>
 
-<div class="viewcode-block" id="BaseQNN.__init__">
-<a class="viewcode-back" href="../../../api/qnn.html#hanai.qnn.BaseQNN.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
             <span class="bp">self</span><span class="p">,</span>
             <span class="n">n_qubits</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
@@ -463,14 +497,7 @@
                 <span class="s2">"best"</span><span class="p">,</span> <span class="s2">"device"</span><span class="p">,</span> <span class="s2">"backprop"</span><span class="p">,</span> <span class="s2">"adjoint"</span><span class="p">,</span> <span class="s2">"parameter-shift"</span><span class="p">,</span> <span class="s2">"hadamard"</span><span class="p">,</span> <span class="s2">"finite-diff"</span><span class="p">,</span> <span class="s2">"spsa"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"best"</span><span class="p">,</span>
             <span class="n">interface</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Interface</span> <span class="o">=</span> <span class="s2">"torch"</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Args:</span>
-<span class="sd">            n_qubits: Number of qubits in the circuit</span>
-<span class="sd">            n_layers: Number of layers in the variational circuit</span>
-<span class="sd">            device_name: Name of the PennyLane device</span>
-<span class="sd">            diff_method: Differentiation method for the quantum circuit</span>
-<span class="sd">            interface: Interface for the quantum device</span>
-<span class="sd">        """</span>
+<span class="w">        </span><span class="sd">"""Build the QNode and wrap it as a ``TorchLayer`` (see the class docstring)."""</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
         <span class="c1"># Validate input parameters</span>
@@ -492,11 +519,10 @@
             <span class="n">interface</span><span class="o">=</span><span class="n">interface</span><span class="p">,</span>
             <span class="n">diff_method</span><span class="o">=</span><span class="n">diff_method</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">quantum_layer</span> <span class="o">=</span> <span class="n">qml</span><span class="o">.</span><span class="n">qnn</span><span class="o">.</span><span class="n">TorchLayer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qnode</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight_shapes</span><span class="p">())</span></div>
-
+        <span class="bp">self</span><span class="o">.</span><span class="n">quantum_layer</span> <span class="o">=</span> <span class="n">qml</span><span class="o">.</span><span class="n">qnn</span><span class="o">.</span><span class="n">TorchLayer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qnode</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">weight_shapes</span><span class="p">())</span>
 
 <div class="viewcode-block" id="BaseQNN.weight_shapes">
-<a class="viewcode-back" href="../../../api/qnn.html#hanai.qnn.BaseQNN.weight_shapes">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN.weight_shapes">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">weight_shapes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Shapes of the trainable circuit parameters, keyed by ``_circuit`` argument name.</span>
@@ -507,6 +533,8 @@
         <span class="k">return</span> <span class="p">{</span><span class="s2">"weights"</span><span class="p">:</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_layers</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">,</span> <span class="mi">3</span><span class="p">)}</span></div>
 
 
+<div class="viewcode-block" id="BaseQNN._encoding_layer">
+<a class="viewcode-back" href="../../../api/generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN._encoding_layer">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_encoding_layer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -516,8 +544,11 @@
 <span class="sd">            x: Input tensor, either one sample of shape ``(n_features,)`` or a batch of</span>
 <span class="sd">                shape ``(batch, n_features)``. Index features with ``x[..., i]``.</span>
 <span class="sd">        """</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
 
+
+<div class="viewcode-block" id="BaseQNN._variational_layer">
+<a class="viewcode-back" href="../../../api/generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN._variational_layer">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_variational_layer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -526,8 +557,11 @@
 <span class="sd">        Args:</span>
 <span class="sd">            params: Trainable parameters for the variational circuit</span>
 <span class="sd">        """</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
 
+
+<div class="viewcode-block" id="BaseQNN._measurement_layer">
+<a class="viewcode-back" href="../../../api/generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN._measurement_layer">[docs]</a>
     <span class="nd">@abstractmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_measurement_layer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MeasurementProcess</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">MeasurementProcess</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -537,8 +571,11 @@
 <span class="sd">            A PennyLane measurement, or a sequence of measurements (stacked by</span>
 <span class="sd">            TorchLayer into the last output dimension)</span>
 <span class="sd">        """</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
 
+
+<div class="viewcode-block" id="BaseQNN._circuit">
+<a class="viewcode-back" href="../../../api/generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN._circuit">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">_circuit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">weights</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Quantum circuit implementation.</span>
@@ -555,10 +592,11 @@
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_encoding_layer</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_variational_layer</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_measurement_layer</span><span class="p">()</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_measurement_layer</span><span class="p">()</span></div>
+
 
 <div class="viewcode-block" id="BaseQNN.forward">
-<a class="viewcode-back" href="../../../api/qnn.html#hanai.qnn.BaseQNN.forward">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN.forward">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Forward pass of the quantum neural network.</span>

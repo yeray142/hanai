@@ -1,0 +1,6 @@
+﻿real\_ket\_embedding
+====================
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: real_ket_embedding

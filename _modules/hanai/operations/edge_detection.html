@@ -29,9 +29,10 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e9bf2a41" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -44,6 +45,7 @@
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hanai/operations/edge_detection';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
@@ -158,8 +160,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -296,8 +298,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../examples.html">
-    Examples
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
   </a>
 </li>
 
@@ -452,12 +454,17 @@
 
 
 <div class="viewcode-block" id="decrement">
-<a class="viewcode-back" href="../../../api/operations.html#hanai.operations.decrement">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.decrement.html#hanai.operations.decrement">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">decrement</span><span class="p">(</span><span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">):</span>
-<span class="w">	</span><span class="sd">"""Cyclic decrement ``|k&gt; -&gt; |k - 1 mod 2^m&gt;`` of the register ``wires`` (MSB first).</span>
+<span class="w">	</span><span class="sd">"""Cyclic decrement ``|k&gt; -&gt; |k - 1 mod 2^m&gt;`` of the register ``wires``.</span>
 
 <span class="sd">	Bit ``i`` flips exactly when every less significant bit is 0, so the circuit is one</span>
-<span class="sd">	(multi-)controlled X per qubit, conditioned on zeros, applied from MSB down to LSB.</span>
+<span class="sd">	(multi-)controlled X per qubit, conditioned on zeros, applied from the most</span>
+<span class="sd">	significant bit down to the least significant one. :func:`qhed` uses it to pair</span>
+<span class="sd">	every position with its neighbour.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		wires: The ``m`` wires of the register, most significant bit first.</span>
 <span class="sd">	"""</span>
 	<span class="n">wires</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span>
 	<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
@@ -468,18 +475,35 @@
 
 
 <div class="viewcode-block" id="qhed">
-<a class="viewcode-back" href="../../../api/operations.html#hanai.operations.qhed">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.qhed.html#hanai.operations.qhed">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">qhed</span><span class="p">(</span><span class="n">position_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">ancilla</span><span class="p">):</span>
 <span class="w">	</span><span class="sd">"""Apply single-ancilla QHED along the axis indexed by ``position_wires``.</span>
 
-<span class="sd">	Parameters</span>
-<span class="sd">	----------</span>
-<span class="sd">	position_wires : Sequence</span>
-<span class="sd">		The register whose neighbouring values are differenced: the column register for</span>
-<span class="sd">		horizontal gradients (vertical edges), the row register for vertical gradients.</span>
-<span class="sd">	ancilla</span>
-<span class="sd">		A fresh wire in ``|0&gt;``. On the ``ancilla = 1`` branch the amplitude at position</span>
-<span class="sd">		``k`` is ``(c_k - c_{k+1 mod N}) / 2``; the last position wraps around.</span>
+<span class="sd">	A Hadamard on the ancilla, a cyclic :func:`decrement` of the register extended by</span>
+<span class="sd">	the ancilla as its least significant bit, and a second Hadamard. Afterwards, on the</span>
+<span class="sd">	``ancilla = 1`` branch, the amplitude at position ``k`` is</span>
+<span class="sd">	``(c_k - c_{k+1 mod N}) / 2``, where ``c_k`` are the amplitudes before the call;</span>
+<span class="sd">	the last position wraps around.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		position_wires: The register whose neighbouring values are differenced: the</span>
+<span class="sd">			column register for horizontal gradients (vertical edges), the row register</span>
+<span class="sd">			for vertical gradients. Get it from</span>
+<span class="sd">			:func:`~hanai.operations.frqi_position_registers` or</span>
+<span class="sd">			:func:`~hanai.operations.neqr_position_registers`.</span>
+<span class="sd">		ancilla: A fresh wire in ``|0&gt;``, not part of the image.</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; import numpy as np</span>
+<span class="sd">		&gt;&gt;&gt; import pennylane as qml</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.operations import qhed</span>
+<span class="sd">		&gt;&gt;&gt; @qml.qnode(qml.device("default.qubit", wires=3))</span>
+<span class="sd">		... def circuit():</span>
+<span class="sd">		...     qml.AmplitudeEmbedding([0, 0, 1, 1], wires=[0, 1], normalize=True)</span>
+<span class="sd">		...     qhed([0, 1], ancilla=2)</span>
+<span class="sd">		...     return qml.probs(wires=[2, 0, 1])</span>
+<span class="sd">		&gt;&gt;&gt; np.round(circuit()[4:], 3)   # ancilla = 1: |c_k - c_{k+1}|^2 / 4</span>
+<span class="sd">		array([0.   , 0.125, 0.   , 0.125])</span>
 <span class="sd">	"""</span>
 	<span class="n">qml</span><span class="o">.</span><span class="n">Hadamard</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">ancilla</span><span class="p">)</span>
 	<span class="n">decrement</span><span class="p">([</span><span class="o">*</span><span class="n">position_wires</span><span class="p">,</span> <span class="n">ancilla</span><span class="p">])</span>
@@ -488,31 +512,39 @@
 
 
 <div class="viewcode-block" id="frqi_edge_detection">
-<a class="viewcode-back" href="../../../api/operations.html#hanai.operations.frqi_edge_detection">[docs]</a>
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.frqi_edge_detection.html#hanai.operations.frqi_edge_detection">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">frqi_edge_detection</span><span class="p">(</span><span class="n">image</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"both"</span><span class="p">,</span> <span class="n">wrap</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">	</span><span class="sd">"""Detect edges in a square grayscale image with FRQI encoding and QHED.</span>
+<span class="w">	</span><span class="sd">"""Detect edges in a square grey-scale image with FRQI encoding and QHED.</span>
 
-<span class="sd">	Simulates the circuit exactly on ``default.qubit`` and reconstructs the gradient</span>
-<span class="sd">	magnitude from the outcome probabilities of ``colour = 1, ancilla = 1``.</span>
+<span class="sd">	Encodes the image with :class:`~hanai.encoders.FRQIEncoder`, applies :func:`qhed`</span>
+<span class="sd">	to the column or row register, simulates the circuit exactly on</span>
+<span class="sd">	``default.qubit`` and reconstructs the gradient magnitude from the outcome</span>
+<span class="sd">	probabilities of ``colour = 1, ancilla = 1``.</span>
 
-<span class="sd">	Parameters</span>
-<span class="sd">	----------</span>
-<span class="sd">	image : torch.Tensor</span>
-<span class="sd">		Square ``(2^n, 2^n)`` tensor with values in ``[0, 1]``.</span>
-<span class="sd">	direction : str</span>
-<span class="sd">		``"horizontal"`` (differences along x, finds vertical edges), ``"vertical"``</span>
-<span class="sd">		(differences along y) or ``"both"`` (maximum of the two).</span>
-<span class="sd">	wrap : bool</span>
-<span class="sd">		Keep the cyclic difference between the last and first pixel of each line. By</span>
-<span class="sd">		default that boundary column/row is set to 0.</span>
+<span class="sd">	Args:</span>
+<span class="sd">		image: Square ``(2^n, 2^n)`` tensor with values in ``[0, 1]``.</span>
+<span class="sd">		direction: ``"horizontal"`` (differences along x, finds vertical edges),</span>
+<span class="sd">			``"vertical"`` (differences along y) or ``"both"`` (maximum of the two).</span>
+<span class="sd">		wrap: Keep the cyclic difference between the last and first pixel of each</span>
+<span class="sd">			line. By default that boundary column or row is set to 0.</span>
 
-<span class="sd">	Returns</span>
-<span class="sd">	-------</span>
-<span class="sd">	np.ndarray</span>
-<span class="sd">		``|s(y, x) - s(y, x+1)|`` (or the vertical analogue), same shape as ``image``, where</span>
-<span class="sd">		``s = sin(pi * I / 2)`` is the colour-qubit amplitude FRQI stores for each pixel. ``s``</span>
-<span class="sd">		is monotone in ``I`` and equals it at 0 and 1, so a step between black and white</span>
-<span class="sd">		gives an edge strength of exactly 1.</span>
+<span class="sd">	Returns:</span>
+<span class="sd">		``|s(y, x) - s(y, x+1)|`` (or the vertical analogue), same shape as ``image``,</span>
+<span class="sd">		where ``s = sin(pi * I / 2)`` is the colour-qubit amplitude FRQI stores for each</span>
+<span class="sd">		pixel. ``s`` is monotone in ``I`` and equals it at 0 and 1, so a step between</span>
+<span class="sd">		black and white gives an edge strength of exactly 1.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If ``direction`` is unknown or the image is not square with a</span>
+<span class="sd">			power-of-two side of at least 2.</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; import torch</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.operations import frqi_edge_detection</span>
+<span class="sd">		&gt;&gt;&gt; image = torch.tensor([[0.0, 1.0], [0.0, 1.0]])</span>
+<span class="sd">		&gt;&gt;&gt; frqi_edge_detection(image, direction="horizontal").round(6)</span>
+<span class="sd">		array([[1., 0.],</span>
+<span class="sd">		       [1., 0.]])</span>
 <span class="sd">	"""</span>
 	<span class="k">if</span> <span class="n">direction</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"horizontal"</span><span class="p">,</span> <span class="s2">"vertical"</span><span class="p">,</span> <span class="s2">"both"</span><span class="p">):</span>
 		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"direction must be 'horizontal', 'vertical' or 'both', got </span><span class="si">{</span><span class="n">direction</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
