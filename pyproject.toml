@@ -31,7 +31,7 @@ dependencies = [
 [project.optional-dependencies]
 lightning = ["pennylane-lightning>=0.43"]
 test = ["pytest>=8", "pytest-cov>=6.1", "pennylane-lightning>=0.43", "matplotlib"]
-docs = ["sphinx>=8", "sphinx-rtd-theme>=3", "myst-parser>=4"]
+docs = ["sphinx>=8", "pydata-sphinx-theme>=0.16", "sphinx-design>=0.6", "sphinx-copybutton>=0.5", "myst-parser>=4"]
 examples = ["torchvision", "matplotlib"]
 dev = ["hanai[test,docs,lightning]", "build", "twine"]
 
@@ -39,7 +39,7 @@ dev = ["hanai[test,docs,lightning]", "build", "twine"]
 Homepage = "https://github.com/yeray142/hanai"
 Documentation = "https://yeray142.github.io/hanai/"
 Source = "https://github.com/yeray142/hanai"
-Changelog = "https://github.com/yeray142/hanai/blob/dev/CHANGELOG.md"
+Changelog = "https://github.com/yeray142/hanai/blob/master/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 include = ["hanai*"]
