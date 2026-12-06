@@ -33,21 +33,57 @@ def test_page_snippets_run(page):
         exec(compile(block, str(ROOT / page), "exec"), namespace)
 
 
-NOTEBOOKS = ["examples/encoder_gallery.ipynb"]
+TUTORIALS = sorted((ROOT / "docs" / "tutorials").glob("*.ipynb"))
+LEVELS = {"beginner", "intermediate", "advanced"}
 
 
-@pytest.mark.parametrize("notebook", NOTEBOOKS)
-def test_notebook_code_runs(notebook, monkeypatch):
-    """Run the notebook's code cells in order (plots go to a non-interactive backend)."""
+def _cells(path):
     import json
 
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("notebook", TUTORIALS, ids=lambda p: p.stem)
+def test_tutorial_runs(notebook):
+    """Run the tutorial's code cells in order (plots go to a non-interactive backend).
+
+    Cells tagged ``remove-cell`` (the Colab install cell) are skipped.
+    """
     matplotlib = pytest.importorskip("matplotlib")
     matplotlib.use("Agg")
-    path = ROOT / notebook
-    if not path.is_file():
-        pytest.skip("examples folder not available")
-    cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+    import matplotlib.pyplot as plt
+
     namespace = {}
-    for cell in cells:
-        if cell["cell_type"] == "code":
-            exec(compile("".join(cell["source"]), str(path), "exec"), namespace)
+    try:
+        for cell in _cells(notebook)["cells"]:
+            if cell["cell_type"] != "code" or "remove-cell" in cell.get("metadata", {}).get("tags", []):
+                continue
+            exec(compile("".join(cell["source"]), str(notebook), "exec"), namespace)
+    finally:
+        plt.close("all")
+
+
+@pytest.mark.parametrize("notebook", TUTORIALS, ids=lambda p: p.stem)
+def test_tutorial_is_ready_for_the_gallery(notebook):
+    """Gallery metadata is complete, there is a title, and the outputs are saved."""
+    nb = _cells(notebook)
+    meta = nb["metadata"].get("hanai", {})
+    assert meta.get("description"), "add a 'description' to the notebook's 'hanai' metadata"
+    assert meta.get("level") in LEVELS, f"'level' must be one of {sorted(LEVELS)}"
+    assert isinstance(meta.get("tags", []), list)
+    first = "".join(nb["cells"][0]["source"])
+    assert nb["cells"][0]["cell_type"] == "markdown" and first.startswith("# "), (
+        "the first cell must be Markdown starting with a '# Title'"
+    )
+    code = [c for c in nb["cells"] if c["cell_type"] == "code" and "remove-cell" not in c.get("metadata", {}).get("tags", [])]
+    assert all(c.get("execution_count") for c in code), (
+        "run the notebook top to bottom and save it with its outputs (see docs/tutorials/contributing.md)"
+    )
+    errors = [o for c in code for o in c.get("outputs", []) if o.get("output_type") == "error"]
+    assert not errors, "the saved notebook contains an error output"
+
+
+def test_tutorials_found():
+    if not (ROOT / "docs").is_dir():
+        pytest.skip("docs folder not available")
+    assert len(TUTORIALS) >= 1

@@ -80,5 +80,6 @@ logits = model(torch.rand(16, 1, 8, 8))                  # (16, 10)
 logits.sum().backward()                                  # gradients reach the circuit
 ```
 
-Next: the user guide pages explain each subpackage in detail, and {doc}`examples`
-trains this kind of model on MNIST.
+Next: the user guide pages explain each subpackage in detail, and the {doc}`tutorials/index`
+walk through complete projects; the {doc}`quanvolution tutorial <tutorials/quanvolution>`
+trains this kind of model end to end.

@@ -92,5 +92,14 @@ class QSMCEncoder(ImageEncoder):
 
 
 def qsmc_embedding(image: Any, wires: Sequence) -> None:
-	"""Functional form of :class:`QSMCEncoder`: ``QSMCEncoder()(image, wires)``."""
+	"""Functional form of :class:`QSMCEncoder`: ``QSMCEncoder()(image, wires)``.
+
+	Use it inside a QNode when you only need the encoding gates; keep an encoder
+	instance instead when you also want to measure and decode.
+
+	Args:
+		image: The image, with values in ``[0, 1]``, in the shape :class:`QSMCEncoder` accepts.
+		wires: ``QSMCEncoder().num_wires(image.shape)`` wires, in the layout :class:`QSMCEncoder`
+			describes.
+	"""
 	QSMCEncoder()(image, wires)

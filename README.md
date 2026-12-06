@@ -230,8 +230,10 @@ Other flags: `--n-train`, `--n-test`, `--epochs`, `--batch-size`, `--lr`, `--n-l
 ## Documentation
 
 The documentation at <https://yeray142.github.io/hanai/> has installation notes, a
-quick start, a user guide for each subpackage, the full API reference, the examples, the
-roadmap, the changelog and the release process. To build it locally:
+quick start, a user guide for each subpackage, a gallery of
+[tutorials](https://yeray142.github.io/hanai/tutorials/index.html) (Jupyter notebooks
+rendered on the site, from your first quantum image to quanvolutional networks), the full
+API reference, the roadmap, the changelog and the release process. To build it locally:
 
 ```bash
 pip install -e ".[docs]"
@@ -260,9 +262,9 @@ hanai/
 ├── qnn/          BaseQNN
 ├── layers/       QuanvolutionalLayer
 └── resources/    qubit, depth and gate counts
-examples/         quanvolution_mnist.py, encoder_gallery.ipynb
-tests/            pytest suite (including API and docs-snippet checks)
-docs/             Sphinx sources
+examples/         quanvolution_mnist.py
+tests/            pytest suite (including API, docs-snippet, docstring and tutorial checks)
+docs/             Sphinx sources; docs/tutorials/ holds the tutorial notebooks
 ```
 
 ## Roadmap
