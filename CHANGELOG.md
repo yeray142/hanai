@@ -1,0 +1,119 @@
+# Changelog
+
+All notable changes to Hanai are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/). Before 1.0.0, a minor release may break
+the API; every break is listed with a migration note.
+
+Each pull request into `dev` adds its line under **Unreleased**. At release time that
+section becomes the new version, and the release is tagged `vX.Y.Z`.
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-05
+
+Beta v0.1, "representations and core API": the first beta, the first release on PyPI
+and the first merge of `dev` into `master`. Ten encoders now share one interface
+(seven of them encode batches), with resource counts and a release gate: every encoder
+round-trips on 4x4 and 8x8 images. No breaking changes from 0.0.2.
+
+### Added
+
+- Encoders `GQIREncoder` (NEQR for any image size, one position register per axis;
+  INEQR on `2^m x 2^n` images), `RealKetEncoder` (quadtree-ordered amplitude encoding)
+  and `QubitLatticeEncoder` (one qubit per pixel, optional copies), with functional
+  shortcuts `gqir_embedding`, `real_ket_embedding` and `qubit_lattice_embedding`.
+- Colour image encoders in `hanai.encoders`: `MCQIEncoder` (MCQI), `NCQIEncoder` (NCQI)
+  and `QSMCEncoder` (QSMC & QSNC), with functional shortcuts, round-trip tests on
+  4x4 and 8x8 RGB images, and a colour guide (`docs/guide/colour.md`).
+- `hanai.resources`: qubit, depth and gate counts for any encoder
+  (`encoder_resources`) or quantum function (`circuit_resources`), decomposed into
+  single-qubit gates and `CNOT` by default; `compare_encoders` and `resource_table`
+  for side-by-side Markdown tables.
+- Docs: a "Resource counts" guide with comparison tables of every encoder on 4x4,
+  8x8 and 5x3 grey-scale images and a 4x4 RGB image, kept in sync with the code by
+  `tests/resources/test_docs_tables.py`.
+- Batched encoding: `encoder(images, wires, batched=True)` encodes a stack of images
+  in one broadcast circuit, and `ImageEncoder.decode_batch` splits the result. FRQI,
+  MCQI, QSMC, amplitude, Real Ket, angle and qubit-lattice encoders support it
+  (`supports_batching`); NEQR, GQIR and NCQI raise `NotImplementedError`.
+- `hanai.encoders.state_to_image(encoder, state, shape)`: decode an image from a
+  simulator statevector with the encoder's own `measure` and `decode`.
+- Release-gate test (`tests/encoders/test_release_gate.py`): every exported encoder
+  round-trips on 4x4 and 8x8 images (3x4x4 and 3x8x8 for colour encoders), and new
+  encoders must be added to it.
+- `examples/encoder_gallery.ipynb`: every encoder's qubits, two-qubit gates and
+  decoding error (exact and from shots) on a 4x4 grey and a 4x4 RGB image. The test
+  suite runs its code cells. The `examples` and `test` extras add `matplotlib`.
+- Release workflow: a `publish-pypi` job uploads to PyPI (trusted publishing,
+  environment `pypi`) when a final `vX.Y.Z` tag is on `master` and the TestPyPI check
+  passed. Tags on `dev` and pre-release tags stop at TestPyPI.
+
+### Changed
+
+- Version 0.1.0; the package classifier is now "Development Status :: 4 - Beta".
+- Installation docs and README point at PyPI (`pip install hanai`); TestPyPI stays
+  available for release candidates.
+- The angle encoder joins the shot-based round-trip tests.
+
+## [0.0.2] - 2026-12-05
+
+Alpha v0.0.2, "tidy the alpha": no new algorithms, a cleaner public API and the
+release tooling the beta releases need.
+
+### Added
+
+- `hanai.qnn` now exports `BaseQNN`, so `from hanai.qnn import BaseQNN` works.
+- `import hanai` imports all four subpackages (`hanai.encoders`, `hanai.operations`,
+  `hanai.qnn`, `hanai.layers`).
+- Docstrings on every public class, method and function, checked by
+  `tests/api/test_public_api.py`, which also checks that each public symbol has
+  exactly one import path.
+- `CHANGELOG.md` (this file).
+- Release workflow (`.github/workflows/release.yml`): pushing a `v*` tag builds the
+  sdist and wheel, uploads them to TestPyPI through trusted publishing, then installs
+  `hanai` from TestPyPI and runs the quanvolution example.
+- Coverage in CI: `pytest-cov` report in the job summary and as an artifact, with a
+  90% minimum (`fail_under` in `pyproject.toml`).
+- Documentation: installation, quick start and user guides for encoders, operations,
+  `BaseQNN` and the quanvolutional layer; API reference pages for every subpackage;
+  examples, roadmap, changelog and release-process pages.
+- The docs workflow builds on `dev` and on pull requests with warnings as errors;
+  only `master` deploys to GitHub Pages.
+
+### Changed
+
+- Version 0.0.2.
+- `hanai.layers.quanvolution` imports `BaseQNN` from its public path `hanai.qnn`.
+- The `test` extra adds `pytest-cov`, the `docs` extra adds `myst-parser`, and the
+  `dev` extra adds `build` and `twine`.
+
+### Removed
+
+- `hanai.encoders.base.bits` is now the private helper `_bits`, and the unused
+  `hanai.operations.registers.image_side` is gone. Neither was exported from its
+  subpackage. Migration: none needed for code that imported from `hanai.encoders` or
+  `hanai.operations`.
+
+## [0.0.1] - 2026-12-05
+
+First alpha on `dev`. Covers the original 2025 work and pull requests #4 to #8.
+
+### Added
+
+- `hanai.encoders`: a shared `ImageEncoder` interface (`num_wires`, `__call__`,
+  `measure`, `decode`) with `FRQIEncoder`, `NEQREncoder`, `AngleEncoder` and
+  `AmplitudeEncoder`, plus functional shortcuts (`frqi_embedding`, ...).
+- `hanai.operations`: flips, transpose and rotations as position-qubit permutations;
+  Quantum Hadamard Edge Detection (`qhed`, `frqi_edge_detection`); register helpers.
+- `hanai.qnn.base.BaseQNN`: abstract PyTorch module that wraps an encoding,
+  variational and measurement circuit in a broadcast `TorchLayer`.
+- `hanai.layers.QuanvolutionalLayer`: batched quanvolutional layer
+  (Henderson et al., 2019), and `examples/quanvolution_mnist.py`.
+- `pyproject.toml` packaging (Python 3.11+, PennyLane 0.43+, PyTorch 2.8+), pytest CI
+  on Python 3.11 and 3.13, Sphinx docs, README and logo.
+
+[Unreleased]: https://github.com/yeray142/hanai/compare/v0.1.0...dev
+[0.1.0]: https://github.com/yeray142/hanai/compare/v0.0.2...v0.1.0
+[0.0.2]: https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2
+[0.0.1]: https://github.com/yeray142/hanai/tree/v0.0.1

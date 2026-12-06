@@ -1,0 +1,6 @@
+/* Keep the sidebar logo small. */
+.wy-side-nav-search .wy-dropdown > a img.logo,
+.wy-side-nav-search > a img.logo {
+    width: 96px;
+    padding: 4px;
+}

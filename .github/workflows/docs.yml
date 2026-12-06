@@ -1,0 +1,40 @@
+name: docs
+on:
+  push:
+    branches: [master, dev]
+  pull_request:
+
+jobs:
+  docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    steps:
+
+    - uses: actions/checkout@v4
+
+    - name: Install Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        cache: pip
+
+    - name: Install requirements
+      run: |
+        pip install torch --index-url https://download.pytorch.org/whl/cpu
+        pip install -e ".[docs]"
+
+    # -W turns Sphinx warnings (broken references, bad docstrings) into errors.
+    - name: Build docs
+      run: |
+        cd docs
+        make html SPHINXOPTS="-W --keep-going"
+
+    # Only the default branch publishes to GitHub Pages; dev and PRs just check the build.
+    # https://github.com/peaceiris/actions-gh-pages
+    - name: Deploy
+      if: success() && github.event_name == 'push' && github.ref == 'refs/heads/master'
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        publish_branch: gh-pages
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: docs/_build/html/
