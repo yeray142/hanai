@@ -10,6 +10,11 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+### Fixed
+
+- The docs workflow can now push to `gh-pages`: it asks for `contents: write`, since the
+  repository's default `GITHUB_TOKEN` is read-only and the first deploy from master failed with 403.
+
 ## [0.1.0] - 2026-12-05
 
 Beta v0.1, "representations and core API": the first beta, the first release on PyPI

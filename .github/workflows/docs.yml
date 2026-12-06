@@ -8,6 +8,8 @@ jobs:
   docs:
     name: Docs
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # the Deploy step pushes the built site to the gh-pages branch
     steps:
 
     - uses: actions/checkout@v4
