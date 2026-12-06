@@ -52,5 +52,14 @@ class FRQIEncoder(ImageEncoder):
 
 
 def frqi_embedding(image: Any, wires: Sequence) -> None:
-	"""Functional form of :class:`FRQIEncoder`: ``FRQIEncoder()(image, wires)``."""
+	"""Functional form of :class:`FRQIEncoder`: ``FRQIEncoder()(image, wires)``.
+
+	Use it inside a QNode when you only need the encoding gates; keep an encoder
+	instance instead when you also want to measure and decode.
+
+	Args:
+		image: The image, with values in ``[0, 1]``, in the shape :class:`FRQIEncoder` accepts.
+		wires: ``FRQIEncoder().num_wires(image.shape)`` wires, in the layout :class:`FRQIEncoder`
+			describes.
+	"""
 	FRQIEncoder()(image, wires)

@@ -10,7 +10,32 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added
+
+- Tutorials gallery on the docs site: Jupyter notebooks in `docs/tutorials/` are rendered
+  as pages (myst-nb) with a filterable card gallery, level badges, and "Run in Colab",
+  "Download notebook" and "View on GitHub" buttons. Nine tutorials, beginner to
+  advanced: your first quantum image, reading images back (shots, `state_to_image`,
+  batches), geometric transforms, comparing encoders, colour images, QHED edge
+  detection, training a `BaseQNN` classifier, quanvolutional networks, and resource
+  estimation. Adding one takes a notebook and a few lines of metadata
+  (`docs/tutorials/contributing.md`); the test suite runs every tutorial and checks its
+  metadata and saved outputs.
+- Runnable `Example:` sections in the docstrings of `ImageEncoder`, `BaseQNN`,
+  `QuanvolutionalLayer`, `ResourceCount`, `rotate_90`, `qhed`, `frqi_edge_detection` and
+  `frqi_position_registers`, checked by `tests/docs/test_docstring_examples.py`.
+
 ### Changed
+
+- API reference rebuilt with autosummary: one page per class and function, grouped by
+  subpackage and section (base class, grey-scale and colour encoders, functional
+  shortcuts, geometric transforms, edge detection, ...), each class page with method and
+  attribute summary tables. The colour encoders moved into the `hanai.encoders` page.
+- Docstrings use Google style throughout, with `Args`, `Returns` and `Raises` on every
+  public function (`hanai.operations` used NumPy style before).
+- `examples/encoder_gallery.ipynb` moved to `docs/tutorials/encoder_gallery.ipynb`; the
+  Examples page became the Tutorials page. The `docs` extra adds `myst-nb`, the `dev`
+  extra adds `nbconvert` and `ipykernel` (for `make tutorials`).
 
 - New documentation site design: the PyData Sphinx theme with Hanai's pink-to-violet
   palette, light and dark mode, a landing page (hero, feature cards, tabbed quick start),

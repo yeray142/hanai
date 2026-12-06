@@ -61,7 +61,7 @@ frozen(torch.rand(2, 1, 6, 6)).shape           # (2, 4, 5, 5)
 
 With `trainable=False` the outputs never change, so compute the quantum features once
 (under `torch.no_grad()`) and train only the classical head on them. That is what
-{doc}`/examples` does by default, and it is much faster than recomputing the circuit
+the MNIST example script in {doc}`/tutorials/index` does by default, and it is much faster than recomputing the circuit
 every epoch.
 
 For speed, use `device_name="lightning.qubit", diff_method="adjoint"`.

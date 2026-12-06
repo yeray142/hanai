@@ -33,11 +33,33 @@ class AmplitudeEncoder(ImageEncoder):
 		qml.AmplitudeEmbedding(flat, wires=wires, pad_with=0.0, normalize=True)
 
 	def decode(self, result: Any, image_shape: ImageShape, norm: Optional[float] = None) -> np.ndarray:
+		"""Rebuild the image from the result of :meth:`measure`.
+
+		The pixels are the square roots of the probabilities, so the decoded image has
+		unit L2 norm unless you pass the original ``norm``.
+
+		Args:
+			result: What the QNode returned for :meth:`measure`.
+			image_shape: Shape of the encoded image.
+			norm: The image's L2 norm, ``np.linalg.norm(image)``, to restore its scale.
+
+		Returns:
+			The decoded image, a NumPy array of ``image_shape``.
+		"""
 		probs = self._to_numpy(result).reshape(-1)
 		amplitudes = np.sqrt(probs[: self._num_pixels(image_shape)])
 		return (amplitudes * (1.0 if norm is None else norm)).reshape(image_shape)
 
 
 def amplitude_embedding(image: Any, wires: Sequence) -> None:
-	"""Functional form of :class:`AmplitudeEncoder`."""
+	"""Functional form of :class:`AmplitudeEncoder`: ``AmplitudeEncoder()(image, wires)``.
+
+	Use it inside a QNode when you only need the encoding gates; keep an encoder
+	instance instead when you also want to measure and decode.
+
+	Args:
+		image: The image, with values in ``[0, 1]``, in the shape :class:`AmplitudeEncoder` accepts.
+		wires: ``AmplitudeEncoder().num_wires(image.shape)`` wires, in the layout :class:`AmplitudeEncoder`
+			describes.
+	"""
 	AmplitudeEncoder()(image, wires)

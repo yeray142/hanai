@@ -26,21 +26,33 @@ class QuanvolutionalLayer(BaseQNN):
           ``nn.Conv2d`` without padding or dilation. Values lie in ``[-1, 1]``.
 
     Args:
-        in_channels: Number of input channels ``C``
-        kernel_size: Side ``k`` of the square patch
+        in_channels: Number of input channels ``C``.
+        kernel_size: Side ``k`` of the square patch.
         stride: Stride of the sliding window (defaults to ``kernel_size``, as in the
-            original paper)
-        n_layers: Number of variational layers
+            original paper).
+        n_layers: Number of variational layers.
         ansatz: ``"strongly_entangling"`` (``qml.StronglyEntanglingLayers``, 3 angles
             per qubit per layer) or ``"basic_entangler"`` (``qml.BasicEntanglerLayers``,
-            1 angle per qubit per layer, closer to the paper's random circuits)
+            1 angle per qubit per layer, closer to the paper's random circuits).
         trainable: If ``False`` the circuit parameters are frozen at their random
             initialisation, which turns the layer into a fixed quantum feature map
-            (the setting of the original paper)
+            (the setting of the original paper).
         input_scale: Pixel ``p`` is encoded as ``RY(input_scale * p)``. The default
-            ``pi`` maps ``[0, 1]`` onto ``[0, pi]``
-        device_name: PennyLane device name
-        diff_method: Differentiation method for the QNode
+            ``pi`` maps ``[0, 1]`` onto ``[0, pi]``.
+        device_name: PennyLane device name.
+        diff_method: Differentiation method for the QNode.
+
+    Example:
+        >>> import torch
+        >>> import torch.nn as nn
+        >>> from hanai.layers import QuanvolutionalLayer
+        >>> model = nn.Sequential(
+        ...     QuanvolutionalLayer(in_channels=1, kernel_size=2),   # (B, 1, 8, 8) -> (B, 4, 4, 4)
+        ...     nn.Flatten(),
+        ...     nn.Linear(4 * 4 * 4, 10),
+        ... )
+        >>> model(torch.rand(16, 1, 8, 8)).shape
+        torch.Size([16, 10])
     """
 
     def __init__(

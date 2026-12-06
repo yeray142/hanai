@@ -176,3 +176,103 @@ section#hanai > section > h2 {
 
 /* Code blocks */
 div.highlight, .highlight pre { border-radius: 0.75rem; }
+
+/* ---- Tutorial gallery ------------------------------------------------- */
+
+.hn-filters { display: flex; flex-direction: column; gap: 0.6rem; margin: 1.5rem 0 1.75rem; }
+.hn-filters__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.hn-filters__label {
+  width: 3.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--pst-color-text-muted);
+}
+.hn-filter {
+  font: inherit; font-size: 0.85rem; font-weight: 600;
+  padding: 0.35rem 0.95rem; border-radius: 999px; cursor: pointer;
+  color: var(--pst-color-text-muted);
+  background: var(--pst-color-background);
+  border: 1px solid var(--pst-color-border);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.hn-filter:hover { color: var(--pst-color-primary); border-color: var(--pst-color-primary); }
+.hn-filter.is-active { color: #fff; background: var(--hn-gradient); border-color: transparent; }
+
+.hn-tut-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.5rem;
+}
+.hn-tut-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 1rem; text-decoration: none !important;
+  color: var(--pst-color-text-base) !important;
+  background: var(--pst-color-background);
+  border: 1px solid var(--pst-color-border);
+  box-shadow: var(--hn-card-shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.hn-tut-card[hidden] { display: none; }
+.hn-tut-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--pst-color-primary);
+  box-shadow: var(--hn-card-shadow-hover);
+}
+.hn-tut-card__thumb {
+  aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center;
+  background: #fff; border-bottom: 1px solid var(--pst-color-border); padding: 0.75rem;
+}
+.hn-tut-card__thumb { overflow: hidden; }
+.hn-tut-card__thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.hn-tut-card__thumb img.is-wide { width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(1.04); }
+html[data-theme="dark"] .hn-tut-card__thumb img { background: transparent !important; }
+.hn-tut-card__placeholder { width: 40%; opacity: 0.8; }
+.hn-tut-card__body { display: flex; flex-direction: column; gap: 0.45rem; padding: 1rem 1.2rem 1.2rem; flex: 1; }
+.hn-tut-card__meta { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; }
+.hn-tut-card__runtime { color: var(--pst-color-text-muted); }
+.hn-tut-card__title { font-size: 1.1rem; font-weight: 700; margin: 0.1rem 0 0; line-height: 1.3; }
+.hn-tut-card:hover .hn-tut-card__title { color: var(--pst-color-primary); }
+.hn-tut-card__text { color: var(--pst-color-text-muted); font-size: 0.92rem; margin: 0; flex: 1; }
+.hn-tut-card__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+.hn-chip {
+  font-size: 0.75rem; padding: 0.1rem 0.55rem; border-radius: 999px;
+  color: var(--pst-color-text-muted); background: var(--pst-color-surface);
+  border: 1px solid var(--pst-color-border);
+}
+.hn-gallery__empty { color: var(--pst-color-text-muted); text-align: center; margin: 2rem 0; }
+
+/* Level badges, on cards and tutorial pages */
+.hn-level {
+  display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em;
+  text-transform: uppercase; padding: 0.15rem 0.6rem; border-radius: 999px;
+}
+.hn-level--beginner { color: #0f7b52; background: #dcf7ea; }
+.hn-level--intermediate { color: #6a35d6; background: #efe7ff; }
+.hn-level--advanced { color: #b02a6f; background: #ffe3f0; }
+html[data-theme="dark"] .hn-level--beginner { color: #7ee2b4; background: rgba(46, 204, 138, 0.15); }
+html[data-theme="dark"] .hn-level--intermediate { color: #c4aaff; background: rgba(123, 92, 255, 0.2); }
+html[data-theme="dark"] .hn-level--advanced { color: #ff9cc8; background: rgba(255, 126, 182, 0.15); }
+
+/* Button row under a tutorial's title */
+.hn-tut-header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;
+  margin: -0.25rem 0 1.75rem; padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--pst-color-border);
+}
+.hn-tut-header__item { font-size: 0.85rem; color: var(--pst-color-text-muted); }
+.hn-tut-header__spacer { flex: 1; }
+.hn-tut-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 0.6rem;
+  color: var(--pst-color-text-base) !important; text-decoration: none !important;
+  border: 1px solid var(--pst-color-border); background: var(--pst-color-background);
+}
+.hn-tut-btn:hover { color: var(--pst-color-primary) !important; border-color: var(--pst-color-primary); }
+
+/* Notebook cells (myst-nb) */
+div.cell div.cell_input { border: none; }
+div.cell div.cell_input, div.cell div.cell_input div.highlight { border-radius: 0.75rem; }
+div.cell_output { margin-top: 0.5rem; }
+div.cell_output .output.stream, div.cell_output .output.text_plain {
+  border-left: 3px solid var(--pst-color-primary-bg);
+}
+div.cell_output img { background: #fff; border-radius: 0.5rem; }
+div.cell_output img { width: auto; max-width: 100%; height: auto; }
