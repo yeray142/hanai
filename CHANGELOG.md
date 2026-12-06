@@ -5,13 +5,30 @@ All notable changes to Hanai are listed here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, a minor release may break
 the API; every break is listed with a migration note.
 
-Each pull request into `dev` adds its line under **Unreleased**. At release time that
-section becomes the new version, and the release is tagged `vX.Y.Z`.
+Each pull request into the version branch (`release/vX.Y`) adds its line under
+**Unreleased**. At release time that section becomes the new version, and the release is
+tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+Work towards Beta v0.2, "quantum image processing", on the `release/v0.2` branch. The
+package version is `0.2.0.dev0` until the release.
+
+### Added
+
+- `hanai.operations.translate`: cyclic translation of a quantum image, matching
+  `np.roll`, with one QFT-based `qml.Adder` per position register. Works on FRQI, NEQR,
+  GQIR and amplitude-encoded images, square or not.
+- `hanai.operations.invert`: the image negative (`x -> 1 - x`) with one `X` per colour
+  or intensity qubit.
+- `tests/operations/test_v02_operations.py`: the v0.2 release gate. Every v0.2 operation
+  is checked against a NumPy reference on FRQI and NEQR images; operations still to
+  build are listed there and skipped.
+
 ### Changed
 
+- CI and the docs build also run on pushes to `release/**` branches, where each version
+  is now developed.
 - New documentation site design: the PyData Sphinx theme with Hanai's pink-to-violet
   palette, light and dark mode, a landing page (hero, feature cards, tabbed quick start),
   section pages with cards, and copy buttons on code blocks. The `docs` extra now

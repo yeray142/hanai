@@ -25,6 +25,22 @@ Geometric transformations
 .. autofunction:: hanai.operations.rotate_180
 .. autofunction:: hanai.operations.rotate
 
+Translation
+-----------
+
+.. automodule:: hanai.operations.translation
+   :no-members:
+
+.. autofunction:: hanai.operations.translate
+
+Pixel operations
+----------------
+
+.. automodule:: hanai.operations.pixel
+   :no-members:
+
+.. autofunction:: hanai.operations.invert
+
 Edge detection (QHED)
 ---------------------
 
