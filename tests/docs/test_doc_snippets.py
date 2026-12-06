@@ -11,6 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 PAGES = [
     "README.md",
+    "docs/index.md",
     "docs/quickstart.md",
     "docs/guide/encoders.md",
     "docs/guide/colour.md",

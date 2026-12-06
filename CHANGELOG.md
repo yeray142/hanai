@@ -10,6 +10,14 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+### Changed
+
+- New documentation site design: the PyData Sphinx theme with Hanai's pink-to-violet
+  palette, light and dark mode, a landing page (hero, feature cards, tabbed quick start),
+  section pages with cards, and copy buttons on code blocks. The `docs` extra now
+  installs `pydata-sphinx-theme`, `sphinx-design` and `sphinx-copybutton` instead of
+  `sphinx-rtd-theme`. Repository links in the docs and README point at `master`.
+
 ### Fixed
 
 - The docs workflow can now push to `gh-pages`: it asks for `contents: write`, since the

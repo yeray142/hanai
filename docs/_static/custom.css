@@ -1,6 +1,178 @@
-/* Keep the sidebar logo small. */
-.wy-side-nav-search .wy-dropdown > a img.logo,
-.wy-side-nav-search > a img.logo {
-    width: 96px;
-    padding: 4px;
+/* Hanai docs theme: pydata-sphinx-theme with the logo's pink-to-violet palette. */
+
+html[data-theme="light"] {
+  --pst-color-primary: #7b3fe4;
+  --pst-color-primary-bg: #efe7ff;
+  --pst-color-secondary: #e83e8c;
+  --pst-color-secondary-bg: #ffe3f0;
+  --pst-color-accent: #e83e8c;
+  --pst-color-link: #6a35d6;
+  --pst-color-link-hover: #e83e8c;
+  --pst-color-inline-code: #b02a6f;
+  --pst-color-background: #ffffff;
+  --pst-color-on-background: #fbf9ff;
+  --pst-color-surface: #f6f2fd;
+  --pst-color-border: #e6def5;
+  --hn-hero-bg: radial-gradient(1200px 500px at 85% -10%, #f3e8ff 0%, transparent 60%),
+                radial-gradient(900px 400px at -10% 110%, #ffe4f1 0%, transparent 60%);
+  --hn-card-shadow: 0 1px 2px rgba(59, 29, 110, 0.06), 0 8px 24px rgba(59, 29, 110, 0.06);
+  --hn-card-shadow-hover: 0 2px 4px rgba(59, 29, 110, 0.08), 0 16px 40px rgba(123, 63, 228, 0.16);
 }
+
+html[data-theme="dark"] {
+  --pst-color-primary: #b79bff;
+  --pst-color-primary-bg: #2a1d4a;
+  --pst-color-secondary: #ff7eb6;
+  --pst-color-secondary-bg: #4a1d35;
+  --pst-color-accent: #ff7eb6;
+  --pst-color-link: #c4aaff;
+  --pst-color-link-hover: #ff9cc8;
+  --pst-color-inline-code: #ff9cc8;
+  --pst-color-background: #0f0b1a;
+  --pst-color-on-background: #161026;
+  --pst-color-surface: #1c1530;
+  --pst-color-border: #2e2547;
+  --hn-hero-bg: radial-gradient(1200px 500px at 85% -10%, rgba(123, 92, 255, 0.25) 0%, transparent 60%),
+                radial-gradient(900px 400px at -10% 110%, rgba(255, 126, 182, 0.14) 0%, transparent 60%);
+  --hn-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --hn-card-shadow-hover: 0 12px 36px rgba(123, 92, 255, 0.25);
+}
+
+:root {
+  --pst-font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --pst-font-family-heading: var(--pst-font-family-base);
+  --hn-gradient: linear-gradient(100deg, #ff5fa2 0%, #b25cff 50%, #7b5cff 100%);
+}
+
+/* Navbar */
+.bd-header .navbar-brand .title { font-weight: 700; letter-spacing: 0.02em; }
+.bd-header .navbar-brand img { height: 2rem; }
+.bd-header { border-bottom: 1px solid var(--pst-color-border); box-shadow: none; }
+.bd-header .navbar-header-items__center .nav-link { font-weight: 500; }
+
+/* Headings and buttons */
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.01em; }
+.hn-gradient {
+  background: var(--hn-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Landing page ---------------------------------------------------- */
+
+/* The page title "Hanai" stays in the document (tab title, search) but the hero replaces it. */
+section#hanai > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* No "Next" link under the landing page. */
+.bd-main:has(section#hanai) .prev-next-footer { display: none; }
+.hn-hero__art img.dark-light { background: transparent !important; }
+
+section#hanai > section > h2 {
+  margin-top: 3.5rem;
+  font-size: 1.9rem;
+  text-align: center;
+}
+
+.hn-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 3.5rem 2.5rem;
+  margin: 0.5rem 0 1rem;
+  border-radius: 1.5rem;
+  background: var(--hn-hero-bg), var(--pst-color-on-background);
+  border: 1px solid var(--pst-color-border);
+}
+.hn-hero__badge {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pst-color-primary);
+  background: var(--pst-color-primary-bg);
+}
+.hn-hero__title {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  line-height: 1.1;
+  margin: 1rem 0 1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  border: none;
+}
+.hn-hero__lead { font-size: 1.15rem; line-height: 1.6; color: var(--pst-color-text-muted); max-width: 38rem; }
+.hn-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 1.25rem; }
+.hn-btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.hn-btn:hover { transform: translateY(-1px); }
+.hn-btn--primary { background: var(--hn-gradient); color: #fff !important; box-shadow: 0 8px 24px rgba(178, 92, 255, 0.35); }
+.hn-btn--primary:hover { box-shadow: 0 12px 32px rgba(178, 92, 255, 0.45); }
+.hn-btn--ghost { color: var(--pst-color-text-base) !important; border: 1px solid var(--pst-color-border); background: var(--pst-color-background); }
+.hn-btn--ghost:hover { border-color: var(--pst-color-primary); color: var(--pst-color-primary) !important; }
+.hn-install {
+  display: inline-block;
+  font-family: var(--pst-font-family-monospace);
+  font-size: 0.95rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--pst-color-surface);
+  border: 1px solid var(--pst-color-border);
+}
+.hn-install__prompt { color: var(--pst-color-secondary); margin-right: 0.5rem; user-select: none; }
+.hn-hero__art { position: relative; display: flex; justify-content: center; }
+.hn-hero__art img { position: relative; width: min(320px, 100%); animation: hn-spin 60s linear infinite; }
+.hn-hero__glow {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: var(--hn-gradient);
+  filter: blur(60px);
+  opacity: 0.35;
+}
+@keyframes hn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hn-hero__art img { animation: none; } }
+@media (max-width: 800px) {
+  .hn-hero { grid-template-columns: 1fr; padding: 2rem 1.25rem; }
+  .hn-hero__art { order: -1; }
+  .hn-hero__art img { width: 160px; }
+}
+
+/* Cards (sphinx-design) */
+.sd-card {
+  border-radius: 1rem !important;
+  border: 1px solid var(--pst-color-border) !important;
+  background: var(--pst-color-background) !important;
+  box-shadow: var(--hn-card-shadow) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.sd-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--pst-color-primary) !important;
+  box-shadow: var(--hn-card-shadow-hover) !important;
+}
+.sd-card .sd-card-body { padding: 1.4rem 1.5rem; }
+.sd-card .sd-card-title { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 0.6rem; }
+.sd-card .sd-card-title svg { color: var(--pst-color-secondary); fill: currentColor; }
+.sd-card .sd-card-text { color: var(--pst-color-text-muted); }
+
+/* Quick start tabs */
+.hn-quickstart { max-width: 52rem; margin: 0 auto; }
+.sd-tab-set > label { font-weight: 600; }
+.sd-tab-set > input:checked + label {
+  color: var(--pst-color-primary) !important;
+  border-color: var(--pst-color-primary) !important;
+}
+
+/* Linked code (cross-references) uses the link colour, not the theme's default teal. */
+.bd-content a code, .bd-content a code span { color: var(--pst-color-link) !important; }
+
+/* Code blocks */
+div.highlight, .highlight pre { border-radius: 0.75rem; }

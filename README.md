@@ -16,7 +16,7 @@ operations, and quantum neural network layers that plug into PyTorch models.
 
 It is built on [PennyLane](https://pennylane.ai) and [PyTorch](https://pytorch.org).
 Hanai is in beta (version 0.1.0): the API may still change between minor versions until 1.0. See the
-[changelog](https://github.com/yeray142/hanai/blob/dev/CHANGELOG.md) for what changed and the
+[changelog](https://github.com/yeray142/hanai/blob/master/CHANGELOG.md) for what changed and the
 [roadmap](https://yeray142.github.io/hanai/roadmap.html) for what comes next.
 
 ## Features
@@ -290,8 +290,8 @@ v0.5.
 
 Contributions are welcome. Fork the repository, branch off `dev`, and open a pull request
 into `dev`. Please add tests, make sure `pytest --cov` passes, and add a line under
-**Unreleased** in [CHANGELOG.md](https://github.com/yeray142/hanai/blob/dev/CHANGELOG.md).
+**Unreleased** in [CHANGELOG.md](https://github.com/yeray142/hanai/blob/master/CHANGELOG.md).
 
 ## License
 
-Hanai is released under the MIT License. See [LICENSE](https://github.com/yeray142/hanai/blob/dev/LICENSE) for details.
+Hanai is released under the MIT License. See [LICENSE](https://github.com/yeray142/hanai/blob/master/LICENSE) for details.
