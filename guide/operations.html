@@ -1,0 +1,425 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image operations &mdash; Hanai 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f7f11487" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo-mark.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=01f34227"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Quantum neural networks with BaseQNN" href="qnn.html" />
+    <link rel="prev" title="Encoding colour images" href="colour.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Hanai
+              <img src="../_static/logo-mark.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#from-pypi">From PyPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#from-testpypi-pre-releases">From TestPyPI (pre-releases)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#from-source">From source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#development-setup">Development setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#check-the-install">Check the install</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#encode-and-decode-an-image">1. Encode and decode an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#transform-the-encoded-image">2. Transform the encoded image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#detect-edges">3. Detect edges</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../quickstart.html#put-a-quantum-layer-in-a-pytorch-model">4. Put a quantum layer in a PyTorch model</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="encoders.html">Encoding images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#the-encoder-contract">The encoder contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#choosing-an-encoder">Choosing an encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#frqi">FRQI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#neqr">NEQR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#angle-encoding">Angle encoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#amplitude-encoding">Amplitude encoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#gqir-any-image-size">GQIR (any image size)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#real-ket">Real Ket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#qubit-lattice">Qubit lattice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#batches">Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#reading-an-image-from-a-statevector">Reading an image from a statevector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="encoders.html#writing-a-new-encoder">Writing a new encoder</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="colour.html">Encoding colour images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="colour.html#choosing-a-colour-encoder">Choosing a colour encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="colour.html#mcqi">MCQI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="colour.html#ncqi">NCQI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="colour.html#qsmc-and-qsnc">QSMC and QSNC</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Image operations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#finding-the-row-and-column-registers">Finding the row and column registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#geometric-transformations">Geometric transformations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#edge-detection-with-qhed">Edge detection with QHED</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#on-an-amplitude-encoded-image">On an amplitude-encoded image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#on-an-frqi-image">On an FRQI image</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="qnn.html">Quantum neural networks with BaseQNN</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="qnn.html#the-three-stages">The three stages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qnn.html#a-minimal-model">A minimal model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qnn.html#rules-for-subclasses">Rules for subclasses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qnn.html#custom-weight-shapes">Custom weight shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qnn.html#hybrid-models">Hybrid models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qnn.html#simulators-and-gradients">Simulators and gradients</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="layers.html">Quanvolutional layer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="layers.html#shapes">Shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layers.html#parameters">Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layers.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layers.html#roadmap">Roadmap</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="resources.html">Resource counts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="resources.html#counting-one-encoder">Counting one encoder</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="resources.html#decomposed-or-as-written">Decomposed or as written</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resources.html#pixel-values-matter">Pixel values matter</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="resources.html#counting-any-circuit">Counting any circuit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="resources.html#comparing-encoders">Comparing encoders</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../examples.html#encoder-gallery">Encoder gallery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples.html#quanvolutional-mnist-classifier">Quanvolutional MNIST classifier</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/encoders.html">hanai.encoders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/encoders.html#shared-interface">Shared interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/encoders.html#encoders">Encoders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/encoders.html#functional-shortcuts">Functional shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/encoders.html#reading-states">Reading states</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/colour.html">Colour encoders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/colour.html#hanai.encoders.MCQIEncoder"><code class="docutils literal notranslate"><span class="pre">MCQIEncoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/colour.html#hanai.encoders.NCQIEncoder"><code class="docutils literal notranslate"><span class="pre">NCQIEncoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/colour.html#hanai.encoders.QSMCEncoder"><code class="docutils literal notranslate"><span class="pre">QSMCEncoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/colour.html#functional-shortcuts">Functional shortcuts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/operations.html">hanai.operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/operations.html#register-helpers">Register helpers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/operations.html#module-hanai.operations.geometric">Geometric transformations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/operations.html#module-hanai.operations.edge_detection">Edge detection (QHED)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/qnn.html">hanai.qnn</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/qnn.html#hanai.qnn.BaseQNN"><code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/layers.html">hanai.layers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/layers.html#hanai.layers.QuanvolutionalLayer"><code class="docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api/resources.html">hanai.resources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/resources.html#hanai.resources.ResourceCount"><code class="docutils literal notranslate"><span class="pre">ResourceCount</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/resources.html#hanai.resources.encoder_resources"><code class="docutils literal notranslate"><span class="pre">encoder_resources()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/resources.html#hanai.resources.circuit_resources"><code class="docutils literal notranslate"><span class="pre">circuit_resources()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/resources.html#hanai.resources.compare_encoders"><code class="docutils literal notranslate"><span class="pre">compare_encoders()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/resources.html#hanai.resources.resource_table"><code class="docutils literal notranslate"><span class="pre">resource_table()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api/resources.html#hanai.resources.DEFAULT_GATE_SET"><code class="docutils literal notranslate"><span class="pre">DEFAULT_GATE_SET</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#at-a-glance">At a glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#alpha-v0-0-1-first-alpha-done">Alpha v0.0.1: first alpha (done)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#alpha-v0-0-2-tidy-the-alpha-done">Alpha v0.0.2: tidy the alpha (done)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#beta-v0-1-representations-and-core-api-this-release">Beta v0.1: representations and core API (this release)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#beta-v0-2-quantum-image-processing">Beta v0.2: quantum image processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#beta-v0-3-image-analysis-and-security">Beta v0.3: image analysis and security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#beta-v0-4-quantum-neural-layers">Beta v0.4: quantum neural layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#beta-v0-5-backends-hardware-and-noise">Beta v0.5: backends, hardware and noise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#beta-v0-6-generative-models-attention-and-kernels">Beta v0.6: generative models, attention and kernels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#beta-v0-7-data-and-benchmarks">Beta v0.7: data and benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#beta-v0-8-and-v0-9-hardening-and-release-candidates">Beta v0.8 and v0.9: hardening and release candidates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#v1-0-0-stable">v1.0.0: stable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#after-1-0">After 1.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../roadmap.html#image-representations-covered">Image representations covered</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#id1">0.1.0 - 2026-12-05</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#changed">Changed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#id2">0.0.2 - 2026-12-05</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id3">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id4">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#removed">Removed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#id5">0.0.1 - 2026-12-05</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../changelog.html#id6">Added</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../releasing.html">Release process</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../releasing.html#making-a-release">Making a release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../releasing.html#one-time-setup-trusted-publishing">One-time setup: trusted publishing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../releasing.html#building-locally">Building locally</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Hanai</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Image operations</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guide/operations.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="image-operations">
+<h1>Image operations<a class="headerlink" href="#image-operations" title="Link to this heading"></a></h1>
+<p><a class="reference internal" href="../api/operations.html#module-hanai.operations" title="hanai.operations"><code class="xref py py-mod docutils literal notranslate"><span class="pre">hanai.operations</span></code></a> holds quantum image processing that involves no learning:
+circuits that act on an image already loaded by an encoder.</p>
+<section id="finding-the-row-and-column-registers">
+<h2>Finding the row and column registers<a class="headerlink" href="#finding-the-row-and-column-registers" title="Link to this heading"></a></h2>
+<p>Operations take the wires they act on, so first split the encoder’s wires into the row
+and column registers. The helpers assume a square <code class="docutils literal notranslate"><span class="pre">2^n</span> <span class="pre">x</span> <span class="pre">2^n</span></code> image and raise
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> otherwise:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Encoding</p></th>
+<th class="head"><p>Helper</p></th>
+<th class="head"><p>Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>FRQI</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frqi_position_registers(wires)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(row_wires,</span> <span class="pre">col_wires)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>NEQR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">neqr_position_registers(wires,</span> <span class="pre">intensity_qubits)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(row_wires,</span> <span class="pre">col_wires)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Amplitude</p></td>
+<td><p>none needed: <code class="docutils literal notranslate"><span class="pre">wires[:n]</span></code> are rows, <code class="docutils literal notranslate"><span class="pre">wires[n:]</span></code> columns</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="geometric-transformations">
+<h2>Geometric transformations<a class="headerlink" href="#geometric-transformations" title="Link to this heading"></a></h2>
+<p>All of these are permutations of the position basis states built from <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">SWAP</span></code>
+gates, so their depth is <code class="docutils literal notranslate"><span class="pre">O(n)</span></code> with no ancillas (Le et al., 2011). They work on any
+encoding that stores positions in basis states.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flip_horizontal(col_wires)</span></code></p></td>
+<td><p>mirror left-right</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flip_vertical(row_wires)</span></code></p></td>
+<td><p>mirror top-bottom</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transpose(row_wires,</span> <span class="pre">col_wires)</span></code></p></td>
+<td><p>reflect across the main diagonal</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rotate_90(rows,</span> <span class="pre">cols,</span> <span class="pre">clockwise=False)</span></code></p></td>
+<td><p>quarter turn (counter-clockwise by default), same as <code class="docutils literal notranslate"><span class="pre">np.rot90</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rotate_180(rows,</span> <span class="pre">cols)</span></code></p></td>
+<td><p>half turn</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rotate(rows,</span> <span class="pre">cols,</span> <span class="pre">quarter_turns)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">quarter_turns</span> <span class="pre">*</span> <span class="pre">90</span></code> degrees counter-clockwise (negative turns clockwise)</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">transpose</span></code> and the 90 degree rotations need a square image.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">NEQREncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">neqr_position_registers</span><span class="p">,</span> <span class="n">flip_horizontal</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">NEQREncoder</span><span class="p">(</span><span class="n">intensity_bits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">wires</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)))</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mirrored</span><span class="p">(</span><span class="n">img</span><span class="p">):</span>
+    <span class="n">encoder</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">neqr_position_registers</span><span class="p">(</span><span class="n">wires</span><span class="p">,</span> <span class="n">intensity_qubits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">flip_horizontal</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">encoder</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">mirrored</span><span class="p">(</span><span class="n">image</span><span class="p">),</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">fliplr</span><span class="p">(</span><span class="n">image</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="edge-detection-with-qhed">
+<h2>Edge detection with QHED<a class="headerlink" href="#edge-detection-with-qhed" title="Link to this heading"></a></h2>
+<p>Quantum Hadamard Edge Detection (Yao et al., Phys. Rev. X 7, 031041, 2017) puts an
+ancilla in <code class="docutils literal notranslate"><span class="pre">|+&gt;</span></code> as the least significant bit of a position register, decrements the
+combined register by one, and applies a Hadamard to the ancilla again. On the
+<code class="docutils literal notranslate"><span class="pre">ancilla</span> <span class="pre">=</span> <span class="pre">1</span></code> branch, the amplitude at position <code class="docutils literal notranslate"><span class="pre">k</span></code> is <code class="docutils literal notranslate"><span class="pre">(c_k</span> <span class="pre">-</span> <span class="pre">c_{k+1})</span> <span class="pre">/</span> <span class="pre">2</span></code>, the
+difference between neighbouring pixels along that register (wrapping around at the
+end of each line).</p>
+<p><code class="docutils literal notranslate"><span class="pre">qhed(position_wires,</span> <span class="pre">ancilla)</span></code> applies that circuit. Pass the column register for
+horizontal differences (vertical edges) or the row register for vertical differences.
+<code class="docutils literal notranslate"><span class="pre">decrement(wires)</span></code> is the cyclic <code class="docutils literal notranslate"><span class="pre">|k&gt;</span> <span class="pre">-&gt;</span> <span class="pre">|k-1&gt;</span></code> it uses, exposed for reuse.</p>
+<section id="on-an-amplitude-encoded-image">
+<h3>On an amplitude-encoded image<a class="headerlink" href="#on-an-amplitude-encoded-image" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmplitudeEncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">qhed</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">image</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">:]</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">AmplitudeEncoder</span><span class="p">()</span>
+<span class="n">wires</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)))</span>
+<span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">wires</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">wires</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span>
+<span class="n">ancilla</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">circuit</span><span class="p">(</span><span class="n">img</span><span class="p">):</span>
+    <span class="n">encoder</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
+    <span class="n">qhed</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="n">ancilla</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">qml</span><span class="o">.</span><span class="n">probs</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="n">ancilla</span><span class="p">,</span> <span class="o">*</span><span class="n">wires</span><span class="p">])</span>
+
+<span class="n">probs</span> <span class="o">=</span> <span class="n">circuit</span><span class="p">(</span><span class="n">image</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>            <span class="c1"># [ancilla, row, col]</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">probs</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<span class="c1"># |x[y, x] - x[y, x+1]|: 1.0 in columns 1 (0 -&gt; 1) and 3 (wrap-around 1 -&gt; 0)</span>
+</pre></div>
+</div>
+</section>
+<section id="on-an-frqi-image">
+<h3>On an FRQI image<a class="headerlink" href="#on-an-frqi-image" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="../api/operations.html#hanai.operations.frqi_edge_detection" title="hanai.operations.frqi_edge_detection"><code class="xref py py-func docutils literal notranslate"><span class="pre">frqi_edge_detection()</span></code></a> runs the whole pipeline for a square
+grayscale image: FRQI encoding, QHED along one or both axes, exact simulation, and
+reconstruction from the <code class="docutils literal notranslate"><span class="pre">colour</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">ancilla</span> <span class="pre">=</span> <span class="pre">1</span></code> probabilities.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">frqi_edge_detection</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">img</span><span class="p">[:,</span> <span class="mi">4</span><span class="p">:]</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="n">frqi_edge_detection</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">"both"</span><span class="p">,</span> <span class="n">wrap</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">direction</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;horizontal&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;vertical&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;both&quot;</span></code> (the maximum of the two).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">wrap=False</span></code> (default) zeroes the cyclic difference between the last and first pixel
+of each line.</p></li>
+<li><p>Edge strengths are differences of <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">sin(pi</span> <span class="pre">x</span> <span class="pre">/</span> <span class="pre">2)</span></code>, the amplitude FRQI stores for
+each pixel. <code class="docutils literal notranslate"><span class="pre">s</span></code> is monotone and equals <code class="docutils literal notranslate"><span class="pre">x</span></code> at 0 and 1, so a black-to-white step gives
+exactly 1.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="colour.html" class="btn btn-neutral float-left" title="Encoding colour images" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qnn.html" class="btn btn-neutral float-right" title="Quantum neural networks with BaseQNN" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, yeray142.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

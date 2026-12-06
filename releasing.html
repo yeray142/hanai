@@ -1,0 +1,366 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Release process &mdash; Hanai 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f7f11487" />
+
+  
+    <link rel="shortcut icon" href="_static/logo-mark.svg"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Changelog" href="changelog.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Hanai
+              <img src="_static/logo-mark.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#from-pypi">From PyPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#from-testpypi-pre-releases">From TestPyPI (pre-releases)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#from-source">From source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#development-setup">Development setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#check-the-install">Check the install</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#encode-and-decode-an-image">1. Encode and decode an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#transform-the-encoded-image">2. Transform the encoded image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#detect-edges">3. Detect edges</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#put-a-quantum-layer-in-a-pytorch-model">4. Put a quantum layer in a PyTorch model</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="guide/encoders.html">Encoding images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#the-encoder-contract">The encoder contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#choosing-an-encoder">Choosing an encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#frqi">FRQI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#neqr">NEQR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#angle-encoding">Angle encoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#amplitude-encoding">Amplitude encoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#gqir-any-image-size">GQIR (any image size)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#real-ket">Real Ket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#qubit-lattice">Qubit lattice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#batches">Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#reading-an-image-from-a-statevector">Reading an image from a statevector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#writing-a-new-encoder">Writing a new encoder</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide/colour.html">Encoding colour images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#choosing-a-colour-encoder">Choosing a colour encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#mcqi">MCQI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#ncqi">NCQI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#qsmc-and-qsnc">QSMC and QSNC</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide/operations.html">Image operations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#finding-the-row-and-column-registers">Finding the row and column registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#geometric-transformations">Geometric transformations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#edge-detection-with-qhed">Edge detection with QHED</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="guide/operations.html#on-an-amplitude-encoded-image">On an amplitude-encoded image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="guide/operations.html#on-an-frqi-image">On an FRQI image</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide/qnn.html">Quantum neural networks with BaseQNN</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#the-three-stages">The three stages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#a-minimal-model">A minimal model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#rules-for-subclasses">Rules for subclasses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#custom-weight-shapes">Custom weight shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#hybrid-models">Hybrid models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#simulators-and-gradients">Simulators and gradients</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide/layers.html">Quanvolutional layer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#shapes">Shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#parameters">Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#roadmap">Roadmap</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide/resources.html">Resource counts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#counting-one-encoder">Counting one encoder</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="guide/resources.html#decomposed-or-as-written">Decomposed or as written</a></li>
+<li class="toctree-l3"><a class="reference internal" href="guide/resources.html#pixel-values-matter">Pixel values matter</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#counting-any-circuit">Counting any circuit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#comparing-encoders">Comparing encoders</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#encoder-gallery">Encoder gallery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#quanvolutional-mnist-classifier">Quanvolutional MNIST classifier</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/encoders.html">hanai.encoders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#shared-interface">Shared interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#encoders">Encoders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#functional-shortcuts">Functional shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#reading-states">Reading states</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/colour.html">Colour encoders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/colour.html#hanai.encoders.MCQIEncoder"><code class="docutils literal notranslate"><span class="pre">MCQIEncoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/colour.html#hanai.encoders.NCQIEncoder"><code class="docutils literal notranslate"><span class="pre">NCQIEncoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/colour.html#hanai.encoders.QSMCEncoder"><code class="docutils literal notranslate"><span class="pre">QSMCEncoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/colour.html#functional-shortcuts">Functional shortcuts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/operations.html">hanai.operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/operations.html#register-helpers">Register helpers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/operations.html#module-hanai.operations.geometric">Geometric transformations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/operations.html#module-hanai.operations.edge_detection">Edge detection (QHED)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/qnn.html">hanai.qnn</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/qnn.html#hanai.qnn.BaseQNN"><code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/layers.html">hanai.layers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/layers.html#hanai.layers.QuanvolutionalLayer"><code class="docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/resources.html">hanai.resources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.ResourceCount"><code class="docutils literal notranslate"><span class="pre">ResourceCount</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.encoder_resources"><code class="docutils literal notranslate"><span class="pre">encoder_resources()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.circuit_resources"><code class="docutils literal notranslate"><span class="pre">circuit_resources()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.compare_encoders"><code class="docutils literal notranslate"><span class="pre">compare_encoders()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.resource_table"><code class="docutils literal notranslate"><span class="pre">resource_table()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.DEFAULT_GATE_SET"><code class="docutils literal notranslate"><span class="pre">DEFAULT_GATE_SET</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#at-a-glance">At a glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#alpha-v0-0-1-first-alpha-done">Alpha v0.0.1: first alpha (done)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#alpha-v0-0-2-tidy-the-alpha-done">Alpha v0.0.2: tidy the alpha (done)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-1-representations-and-core-api-this-release">Beta v0.1: representations and core API (this release)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-2-quantum-image-processing">Beta v0.2: quantum image processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-3-image-analysis-and-security">Beta v0.3: image analysis and security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-4-quantum-neural-layers">Beta v0.4: quantum neural layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-5-backends-hardware-and-noise">Beta v0.5: backends, hardware and noise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-6-generative-models-attention-and-kernels">Beta v0.6: generative models, attention and kernels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-7-data-and-benchmarks">Beta v0.7: data and benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#beta-v0-8-and-v0-9-hardening-and-release-candidates">Beta v0.8 and v0.9: hardening and release candidates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#v1-0-0-stable">v1.0.0: stable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#after-1-0">After 1.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#image-representations-covered">Image representations covered</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id1">0.1.0 - 2026-12-05</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#changed">Changed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id2">0.0.2 - 2026-12-05</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#id3">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#id4">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#removed">Removed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id5">0.0.1 - 2026-12-05</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#id6">Added</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Release process</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#making-a-release">Making a release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#one-time-setup-trusted-publishing">One-time setup: trusted publishing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#building-locally">Building locally</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Hanai</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Release process</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/releasing.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="release-process">
+<h1>Release process<a class="headerlink" href="#release-process" title="Link to this heading"></a></h1>
+<p>Hanai uses two long-lived branches:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">dev</span></code></strong> is where development happens. Every change reaches it through a pull
+request, with tests and a line under <strong>Unreleased</strong> in <code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">master</span></code></strong> only receives <code class="docutils literal notranslate"><span class="pre">dev</span></code> at a release, starting with Beta v0.1, the first
+version with stable basics. It is the default branch and the one that deploys these
+docs to GitHub Pages.</p></li>
+</ul>
+<section id="making-a-release">
+<h2>Making a release<a class="headerlink" href="#making-a-release" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>On <code class="docutils literal notranslate"><span class="pre">dev</span></code>, check that the version’s “done when” gate in the <a class="reference internal" href="roadmap.html"><span class="doc">Roadmap</span></a> passes.</p></li>
+<li><p>Bump <code class="docutils literal notranslate"><span class="pre">version</span></code> in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, and rename the changelog’s <strong>Unreleased</strong>
+section to the new version with its date.</p></li>
+<li><p>Tag the release commit and push the tag:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v0.0.2<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Hanai 0.0.2"</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v0.0.2
+</pre></div>
+</div>
+<p>Release candidates use tags such as <code class="docutils literal notranslate"><span class="pre">v0.2.0rc1</span></code>.</p>
+</li>
+<li><p>The tag starts <code class="docutils literal notranslate"><span class="pre">.github/workflows/release.yml</span></code>, which:</p>
+<ul class="simple">
+<li><p>checks that the tag matches the version in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>;</p></li>
+<li><p>builds the sdist and wheel and runs <code class="docutils literal notranslate"><span class="pre">twine</span> <span class="pre">check</span></code>;</p></li>
+<li><p>uploads them to <a class="reference external" href="https://test.pypi.org/project/hanai/">TestPyPI</a>;</p></li>
+<li><p>installs <code class="docutils literal notranslate"><span class="pre">hanai</span></code> from TestPyPI in a clean environment and runs the quanvolution
+example on a small subset;</p></li>
+<li><p>publishes to <a class="reference external" href="https://pypi.org/project/hanai/">PyPI</a>, but only if the tagged
+commit is on <code class="docutils literal notranslate"><span class="pre">master</span></code> and the tag is a final version (<code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code>, no <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">rc</span></code>
+or <code class="docutils literal notranslate"><span class="pre">dev</span></code> suffix), and only after the TestPyPI check passed.</p></li>
+</ul>
+</li>
+<li><p>From Beta v0.1, a release goes to PyPI: merge <code class="docutils literal notranslate"><span class="pre">dev</span></code> into <code class="docutils literal notranslate"><span class="pre">master</span></code>, then tag the
+merge commit on <code class="docutils literal notranslate"><span class="pre">master</span></code> and push the tag. A tag on <code class="docutils literal notranslate"><span class="pre">dev</span></code> stops at TestPyPI, which
+is how to try a release candidate (<code class="docutils literal notranslate"><span class="pre">v0.2.0rc1</span></code>).</p></li>
+</ol>
+<p>Patch fixes (<code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code>) go to <code class="docutils literal notranslate"><span class="pre">dev</span></code> first, then to <code class="docutils literal notranslate"><span class="pre">master</span></code> with the next tag.</p>
+</section>
+<section id="one-time-setup-trusted-publishing">
+<h2>One-time setup: trusted publishing<a class="headerlink" href="#one-time-setup-trusted-publishing" title="Link to this heading"></a></h2>
+<p>The workflow uploads with <a class="reference external" href="https://docs.pypi.org/trusted-publishers/">trusted publishing</a>,
+so no API token is stored in the repository. Before the first tag, the maintainer
+registers a pending publisher on TestPyPI
+(<a class="reference external" href="https://test.pypi.org/manage/account/publishing/">https://test.pypi.org/manage/account/publishing/</a>) with:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PyPI project name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hanai</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Owner</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">yeray142</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Repository</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hanai</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Workflow name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">release.yml</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Environment name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">testpypi</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>and creates a <code class="docutils literal notranslate"><span class="pre">testpypi</span></code> environment in the GitHub repository settings
+(Settings, Environments).</p>
+<p>For PyPI, do the same on <a class="reference external" href="https://pypi.org/manage/account/publishing/">https://pypi.org/manage/account/publishing/</a> with the
+environment name <code class="docutils literal notranslate"><span class="pre">pypi</span></code>, and create a <code class="docutils literal notranslate"><span class="pre">pypi</span></code> environment in GitHub. Adding yourself as
+a required reviewer on the <code class="docutils literal notranslate"><span class="pre">pypi</span></code> environment makes every PyPI upload wait for one
+click of approval.</p>
+</section>
+<section id="building-locally">
+<h2>Building locally<a class="headerlink" href="#building-locally" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
+python<span class="w"> </span>-m<span class="w"> </span>build<span class="w">                </span><span class="c1"># dist/hanai-&lt;version&gt;.tar.gz and .whl</span>
+twine<span class="w"> </span>check<span class="w"> </span>--strict<span class="w"> </span>dist/*
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="changelog.html" class="btn btn-neutral float-left" title="Changelog" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, yeray142.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

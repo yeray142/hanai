@@ -1,0 +1,713 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap &mdash; Hanai 0.1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f7f11487" />
+
+  
+    <link rel="shortcut icon" href="_static/logo-mark.svg"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=01f34227"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Changelog" href="changelog.html" />
+    <link rel="prev" title="hanai.resources" href="api/resources.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Hanai
+              <img src="_static/logo-mark.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#from-pypi">From PyPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#from-testpypi-pre-releases">From TestPyPI (pre-releases)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#from-source">From source</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#development-setup">Development setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#check-the-install">Check the install</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#encode-and-decode-an-image">1. Encode and decode an image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#transform-the-encoded-image">2. Transform the encoded image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#detect-edges">3. Detect edges</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart.html#put-a-quantum-layer-in-a-pytorch-model">4. Put a quantum layer in a PyTorch model</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="guide/encoders.html">Encoding images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#the-encoder-contract">The encoder contract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#choosing-an-encoder">Choosing an encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#frqi">FRQI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#neqr">NEQR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#angle-encoding">Angle encoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#amplitude-encoding">Amplitude encoding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#gqir-any-image-size">GQIR (any image size)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#real-ket">Real Ket</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#qubit-lattice">Qubit lattice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#batches">Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#reading-an-image-from-a-statevector">Reading an image from a statevector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/encoders.html#writing-a-new-encoder">Writing a new encoder</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide/colour.html">Encoding colour images</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#choosing-a-colour-encoder">Choosing a colour encoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#mcqi">MCQI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#ncqi">NCQI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/colour.html#qsmc-and-qsnc">QSMC and QSNC</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide/operations.html">Image operations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#finding-the-row-and-column-registers">Finding the row and column registers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#geometric-transformations">Geometric transformations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/operations.html#edge-detection-with-qhed">Edge detection with QHED</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="guide/operations.html#on-an-amplitude-encoded-image">On an amplitude-encoded image</a></li>
+<li class="toctree-l3"><a class="reference internal" href="guide/operations.html#on-an-frqi-image">On an FRQI image</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide/qnn.html">Quantum neural networks with BaseQNN</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#the-three-stages">The three stages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#a-minimal-model">A minimal model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#rules-for-subclasses">Rules for subclasses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#custom-weight-shapes">Custom weight shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#hybrid-models">Hybrid models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/qnn.html#simulators-and-gradients">Simulators and gradients</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide/layers.html">Quanvolutional layer</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#shapes">Shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#parameters">Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/layers.html#roadmap">Roadmap</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="guide/resources.html">Resource counts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#counting-one-encoder">Counting one encoder</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="guide/resources.html#decomposed-or-as-written">Decomposed or as written</a></li>
+<li class="toctree-l3"><a class="reference internal" href="guide/resources.html#pixel-values-matter">Pixel values matter</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#counting-any-circuit">Counting any circuit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide/resources.html#comparing-encoders">Comparing encoders</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#encoder-gallery">Encoder gallery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html#quanvolutional-mnist-classifier">Quanvolutional MNIST classifier</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api/encoders.html">hanai.encoders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#shared-interface">Shared interface</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#encoders">Encoders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#functional-shortcuts">Functional shortcuts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/encoders.html#reading-states">Reading states</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/colour.html">Colour encoders</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/colour.html#hanai.encoders.MCQIEncoder"><code class="docutils literal notranslate"><span class="pre">MCQIEncoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/colour.html#hanai.encoders.NCQIEncoder"><code class="docutils literal notranslate"><span class="pre">NCQIEncoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/colour.html#hanai.encoders.QSMCEncoder"><code class="docutils literal notranslate"><span class="pre">QSMCEncoder</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/colour.html#functional-shortcuts">Functional shortcuts</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/operations.html">hanai.operations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/operations.html#register-helpers">Register helpers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/operations.html#module-hanai.operations.geometric">Geometric transformations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/operations.html#module-hanai.operations.edge_detection">Edge detection (QHED)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/qnn.html">hanai.qnn</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/qnn.html#hanai.qnn.BaseQNN"><code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/layers.html">hanai.layers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/layers.html#hanai.layers.QuanvolutionalLayer"><code class="docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api/resources.html">hanai.resources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.ResourceCount"><code class="docutils literal notranslate"><span class="pre">ResourceCount</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.encoder_resources"><code class="docutils literal notranslate"><span class="pre">encoder_resources()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.circuit_resources"><code class="docutils literal notranslate"><span class="pre">circuit_resources()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.compare_encoders"><code class="docutils literal notranslate"><span class="pre">compare_encoders()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.resource_table"><code class="docutils literal notranslate"><span class="pre">resource_table()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/resources.html#hanai.resources.DEFAULT_GATE_SET"><code class="docutils literal notranslate"><span class="pre">DEFAULT_GATE_SET</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#at-a-glance">At a glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#alpha-v0-0-1-first-alpha-done">Alpha v0.0.1: first alpha (done)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#alpha-v0-0-2-tidy-the-alpha-done">Alpha v0.0.2: tidy the alpha (done)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#beta-v0-1-representations-and-core-api-this-release">Beta v0.1: representations and core API (this release)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#beta-v0-2-quantum-image-processing">Beta v0.2: quantum image processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#beta-v0-3-image-analysis-and-security">Beta v0.3: image analysis and security</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#beta-v0-4-quantum-neural-layers">Beta v0.4: quantum neural layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#beta-v0-5-backends-hardware-and-noise">Beta v0.5: backends, hardware and noise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#beta-v0-6-generative-models-attention-and-kernels">Beta v0.6: generative models, attention and kernels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#beta-v0-7-data-and-benchmarks">Beta v0.7: data and benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#beta-v0-8-and-v0-9-hardening-and-release-candidates">Beta v0.8 and v0.9: hardening and release candidates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#v1-0-0-stable">v1.0.0: stable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#after-1-0">After 1.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#image-representations-covered">Image representations covered</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#unreleased">Unreleased</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#fixed">Fixed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id1">0.1.0 - 2026-12-05</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#changed">Changed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id2">0.0.2 - 2026-12-05</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#id3">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#id4">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#removed">Removed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id5">0.0.1 - 2026-12-05</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#id6">Added</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="releasing.html">Release process</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="releasing.html#making-a-release">Making a release</a></li>
+<li class="toctree-l2"><a class="reference internal" href="releasing.html#one-time-setup-trusted-publishing">One-time setup: trusted publishing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="releasing.html#building-locally">Building locally</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Hanai</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Roadmap</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/roadmap.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="roadmap">
+<h1>Roadmap<a class="headerlink" href="#roadmap" title="Link to this heading"></a></h1>
+<p>Hanai goes from Alpha v0.0.1 to a stable v1.0.0 in steps with one theme each:
+representations, image processing, image analysis and security, quantum neural layers,
+backends and hardware, generative and attention models, data and benchmarks, then two
+hardening releases. Each version has a <strong>done when</strong> gate that must pass before it is
+tagged.</p>
+<p>The order follows dependencies. Encoders come first because every processing algorithm
+and most QML layers assume a specific image representation (FRQI, NEQR, amplitude).
+Qiskit support lands at v0.5, once the API it has to plug into is settled. <code class="docutils literal notranslate"><span class="pre">dev</span></code> merges
+into <code class="docutils literal notranslate"><span class="pre">master</span></code> first at Beta v0.1, then at every minor release (see <a class="reference internal" href="releasing.html"><span class="doc">Release process</span></a>).</p>
+<p>This is a plan, not a promise: scope and order may change, and the <a class="reference internal" href="changelog.html"><span class="doc">Changelog</span></a>
+records what actually shipped.</p>
+<section id="at-a-glance">
+<h2>At a glance<a class="headerlink" href="#at-a-glance" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Version</p></th>
+<th class="head"><p>Stage</p></th>
+<th class="head"><p>Theme</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0.0.1</p></td>
+<td><p>Alpha</p></td>
+<td><p>First encoders, operations, QNN layer</p></td>
+<td><p>Done</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.0.2</p></td>
+<td><p>Alpha</p></td>
+<td><p>Tidy the alpha: API, docs, release tooling</p></td>
+<td><p>Done</p></td>
+</tr>
+<tr class="row-even"><td><p>0.1</p></td>
+<td><p>Beta</p></td>
+<td><p>Representations and core API</p></td>
+<td><p><strong>This release</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>0.2</p></td>
+<td><p>Beta</p></td>
+<td><p>Quantum image processing</p></td>
+<td><p>Next</p></td>
+</tr>
+<tr class="row-even"><td><p>0.3</p></td>
+<td><p>Beta</p></td>
+<td><p>Image analysis and security</p></td>
+<td><p>Planned</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.4</p></td>
+<td><p>Beta</p></td>
+<td><p>Quantum neural layers</p></td>
+<td><p>Planned</p></td>
+</tr>
+<tr class="row-even"><td><p>0.5</p></td>
+<td><p>Beta</p></td>
+<td><p>Backends, hardware and noise (Qiskit, IBM)</p></td>
+<td><p>Planned</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.6</p></td>
+<td><p>Beta</p></td>
+<td><p>Generative models, attention and kernels</p></td>
+<td><p>Planned</p></td>
+</tr>
+<tr class="row-even"><td><p>0.7</p></td>
+<td><p>Beta</p></td>
+<td><p>Data and benchmarks</p></td>
+<td><p>Planned</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.8, 0.9</p></td>
+<td><p>Beta</p></td>
+<td><p>Hardening and release candidates</p></td>
+<td><p>Planned</p></td>
+</tr>
+<tr class="row-even"><td><p>1.0.0</p></td>
+<td><p>Stable</p></td>
+<td><p>Semantic-versioning guarantees</p></td>
+<td><p>Planned</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="alpha-v0-0-1-first-alpha-done">
+<span id="alpha-v001-first-alpha-done"></span><h2>Alpha v0.0.1: first alpha (done)<a class="headerlink" href="#alpha-v0-0-1-first-alpha-done" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.encoders</span></code>: shared <code class="docutils literal notranslate"><span class="pre">ImageEncoder</span></code> interface; FRQI, NEQR, angle and amplitude
+encoders.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.operations</span></code>: flips, transpose, 90 and 180 degree rotations as qubit
+permutations; QHED and FRQI edge detection; register helpers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.qnn.BaseQNN</span></code> and the batched <code class="docutils literal notranslate"><span class="pre">hanai.layers.QuanvolutionalLayer</span></code>, with an
+MNIST example.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> packaging, pytest CI on Python 3.11 and 3.13, Sphinx docs.</p></li>
+</ul>
+</section>
+<section id="alpha-v0-0-2-tidy-the-alpha-done">
+<span id="alpha-v002-tidy-the-alpha-done"></span><h2>Alpha v0.0.2: tidy the alpha (done)<a class="headerlink" href="#alpha-v0-0-2-tidy-the-alpha-done" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Deliverables</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>API</p></td>
+<td><p>Export <code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code> from <code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code>; one public import path per class; docstrings on every public symbol</p></td>
+</tr>
+<tr class="row-odd"><td><p>Packaging</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code>; first upload to TestPyPI; git tags per release</p></td>
+</tr>
+<tr class="row-even"><td><p>Quality</p></td>
+<td><p>Coverage report in CI; docs pages for <code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code> and <code class="docutils literal notranslate"><span class="pre">hanai.layers</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">hanai</span></code> from TestPyPI runs the quanvolution example.</p>
+</section>
+<section id="beta-v0-1-representations-and-core-api-this-release">
+<span id="beta-v01-representations-and-core-api-this-release"></span><h2>Beta v0.1: representations and core API (this release)<a class="headerlink" href="#beta-v0-1-representations-and-core-api-this-release" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Deliverables</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Encoders</p></td>
+<td><p>Qubit Lattice, Real Ket, MCQI, NCQI, GQIR/INEQR (non-power-of-two sizes), QSMC/QSNC</p></td>
+</tr>
+<tr class="row-odd"><td><p>Encoders</p></td>
+<td><p>Colour images and batches through the existing <code class="docutils literal notranslate"><span class="pre">ImageEncoder</span></code> interface</p></td>
+</tr>
+<tr class="row-even"><td><p>Readout</p></td>
+<td><p>Shot-based decode for every encoder; <code class="docutils literal notranslate"><span class="pre">state_to_image</span></code> utility for statevector checks</p></td>
+</tr>
+<tr class="row-odd"><td><p>Resources</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hanai.resources</span></code>: qubits, depth, two-qubit gate count per circuit</p></td>
+</tr>
+<tr class="row-even"><td><p>Docs</p></td>
+<td><p>Encoder gallery notebook comparing qubits and fidelity per representation</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> each encoder round-trips (encode then decode) on 4x4 and 8x8 test
+images within tolerance. First PyPI release and first <code class="docutils literal notranslate"><span class="pre">dev</span></code> to <code class="docutils literal notranslate"><span class="pre">master</span></code> merge.</p>
+<p>Shipped as planned. The gate is <code class="docutils literal notranslate"><span class="pre">tests/encoders/test_release_gate.py</span></code>. Batches use
+parameter broadcasting, so the basis encodings (NEQR, GQIR, NCQI) encode one image at a
+time. Shot-based decoding is tested for every encoder.</p>
+</section>
+<section id="beta-v0-2-quantum-image-processing">
+<span id="beta-v02-quantum-image-processing"></span><h2>Beta v0.2: quantum image processing<a class="headerlink" href="#beta-v0-2-quantum-image-processing" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Deliverables</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Geometric</p></td>
+<td><p>Translation (cyclic and full), scaling up and down, arbitrary rotation via QUALPI</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pixel and colour</p></td>
+<td><p>Inversion, colour-qubit transforms, MCQI channel operations</p></td>
+</tr>
+<tr class="row-even"><td><p>Transforms</p></td>
+<td><p>QFT, Hadamard and Haar/D4 wavelet transforms on images</p></td>
+</tr>
+<tr class="row-odd"><td><p>Filtering</p></td>
+<td><p>Frequency-domain low-pass and high-pass</p></td>
+</tr>
+<tr class="row-even"><td><p>Edge detection</p></td>
+<td><p>QSobel on NEQR; one Laplacian-style variant next to the existing QHED</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> every operation matches a NumPy reference implementation on small
+images in tests.</p>
+</section>
+<section id="beta-v0-3-image-analysis-and-security">
+<span id="beta-v03-image-analysis-and-security"></span><h2>Beta v0.3: image analysis and security<a class="headerlink" href="#beta-v0-3-image-analysis-and-security" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Deliverables</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Morphology</p></td>
+<td><p>Erosion and dilation on binary NEQR images</p></td>
+</tr>
+<tr class="row-odd"><td><p>Segmentation</p></td>
+<td><p>Histogram thresholding; Q-Seg as a QUBO (simulated annealing locally, D-Wave optional)</p></td>
+</tr>
+<tr class="row-even"><td><p>Features and matching</p></td>
+<td><p>Feature point extraction; swap-test image similarity; Grover pattern search</p></td>
+</tr>
+<tr class="row-odd"><td><p>Security</p></td>
+<td><p>Watermarking (geometric and LSB), LSB steganography, encryption and scrambling; BRQI encoder</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> watermark embed and extract recover the mark exactly on simulators.</p>
+</section>
+<section id="beta-v0-4-quantum-neural-layers">
+<span id="beta-v04-quantum-neural-layers"></span><h2>Beta v0.4: quantum neural layers<a class="headerlink" href="#beta-v0-4-quantum-neural-layers" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Deliverables</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Layers</p></td>
+<td><p>Trainable quanvolution with stride, padding, channels; QCCNN; QCNN conv and pooling layers</p></td>
+</tr>
+<tr class="row-odd"><td><p>Models</p></td>
+<td><p>Data re-uploading, tree tensor network and MPS classifiers; transfer-learning quantum head</p></td>
+</tr>
+<tr class="row-even"><td><p>API</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code> generalised so any encoder plus ansatz becomes a <code class="docutils literal notranslate"><span class="pre">torch.nn.Module</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Data</p></td>
+<td><p>Minimal <code class="docutils literal notranslate"><span class="pre">hanai.data</span></code>: MNIST and Fashion-MNIST, resized, with patch extraction</p></td>
+</tr>
+<tr class="row-even"><td><p>Docs</p></td>
+<td><p>One end-to-end notebook per layer, each with a matched classical baseline</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> each layer trains on 8x8 MNIST to a reported accuracy, with seeds fixed.</p>
+</section>
+<section id="beta-v0-5-backends-hardware-and-noise">
+<span id="beta-v05-backends-hardware-and-noise"></span><h2>Beta v0.5: backends, hardware and noise<a class="headerlink" href="#beta-v0-5-backends-hardware-and-noise" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Deliverables</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Qiskit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qiskit</span></code> extra; every encoder and operation exportable to a Qiskit circuit; Qiskit Machine Learning interop</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hardware</p></td>
+<td><p>IBM Runtime execution through PennyLane-Qiskit; transpilation and routing reports</p></td>
+</tr>
+<tr class="row-even"><td><p>Simulators</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lightning.gpu</span></code> option; device selection in one place</p></td>
+</tr>
+<tr class="row-odd"><td><p>Noise</p></td>
+<td><p>Noise models, device-calibrated Aer models, ZNE and readout mitigation via Mitiq</p></td>
+</tr>
+<tr class="row-even"><td><p>Readout</p></td>
+<td><p>Classical shadows for expectation values</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> one encoder, one operation and one QNN run on real IBM hardware and the
+results are logged next to noiseless ones.</p>
+</section>
+<section id="beta-v0-6-generative-models-attention-and-kernels">
+<span id="beta-v06-generative-models-attention-and-kernels"></span><h2>Beta v0.6: generative models, attention and kernels<a class="headerlink" href="#beta-v0-6-generative-models-attention-and-kernels" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Deliverables</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Generative</p></td>
+<td><p>Patch QGAN, PQWGAN, quantum autoencoder; quantum diffusion as experimental</p></td>
+</tr>
+<tr class="row-odd"><td><p>Attention</p></td>
+<td><p>Quantum vision transformer (orthogonal layers), QSAN, QSANN-style attention</p></td>
+</tr>
+<tr class="row-even"><td><p>Kernels</p></td>
+<td><p>Fidelity and projected quantum kernels with scikit-learn compatible SVM wrappers</p></td>
+</tr>
+<tr class="row-odd"><td><p>Encoders</p></td>
+<td><p>Quantum feature maps (ZZ, IQP) as encoders</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> patch QGAN reproduces the 8x8 digit generation of Huang et al. (2021)
+in simulation.</p>
+</section>
+<section id="beta-v0-7-data-and-benchmarks">
+<span id="beta-v07-data-and-benchmarks"></span><h2>Beta v0.7: data and benchmarks<a class="headerlink" href="#beta-v0-7-data-and-benchmarks" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Category</p></th>
+<th class="head"><p>Deliverables</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Data</p></td>
+<td><p>Full <code class="docutils literal notranslate"><span class="pre">hanai.data</span></code>: CIFAR-10, MedMNIST v2, bars-and-stripes, PCA and patch pipelines; QRMW for multispectral images</p></td>
+</tr>
+<tr class="row-odd"><td><p>Benchmarks</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hanai.benchmarks</span></code> suite following Bowles, Ahmed, Schuld (2024): classical baselines, hyperparameter search for both sides</p></td>
+</tr>
+<tr class="row-even"><td><p>Diagnostics</p></td>
+<td><p>Expressibility, entangling capability, gradient variance (barren plateaus)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Robustness</p></td>
+<td><p>Adversarial attack utilities for hybrid models</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Done when:</strong> a published benchmark table in the docs, regenerated by one command.</p>
+</section>
+<section id="beta-v0-8-and-v0-9-hardening-and-release-candidates">
+<span id="beta-v08-and-v09-hardening-and-release-candidates"></span><h2>Beta v0.8 and v0.9: hardening and release candidates<a class="headerlink" href="#beta-v0-8-and-v0-9-hardening-and-release-candidates" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Full API review; deprecations removed; type hints checked in CI.</p></li>
+<li><p>Batched execution and circuit caching profiled on the benchmark suite.</p></li>
+<li><p>Tutorials for every subpackage; user guide; contribution guide.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CITATION.cff</span></code> and a software paper.</p></li>
+<li><p>v0.9.x release candidates rerun the v0.5 hardware checks and the v0.7 benchmarks.</p></li>
+</ul>
+<p><strong>Done when:</strong> no breaking change is needed for one full release-candidate cycle.</p>
+</section>
+<section id="v1-0-0-stable">
+<span id="v100-stable"></span><h2>v1.0.0: stable<a class="headerlink" href="#v1-0-0-stable" title="Link to this heading"></a></h2>
+<p>Semantic-versioning guarantees on the public API, the <code class="docutils literal notranslate"><span class="pre">Production/Stable</span></code> classifier,
+and <code class="docutils literal notranslate"><span class="pre">master</span></code> equal to the tagged release.</p>
+</section>
+<section id="after-1-0">
+<span id="after-10"></span><h2>After 1.0<a class="headerlink" href="#after-1-0" title="Link to this heading"></a></h2>
+<p>Fault-tolerant (QRAM-based) CNN algorithms, a fuller quantum annealing toolkit for
+vision, qudit and photonic representations, and 3D or video data such as quantum point
+clouds. These are research directions rather than library basics.</p>
+</section>
+<section id="image-representations-covered">
+<h2>Image representations covered<a class="headerlink" href="#image-representations-covered" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Representation</p></th>
+<th class="head"><p>Stores</p></th>
+<th class="head"><p>Qubits (2^n x 2^n, q bits)</p></th>
+<th class="head"><p>Paper</p></th>
+<th class="head"><p>Hanai</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>FRQI</p></td>
+<td><p>grey value as an angle on one colour qubit</p></td>
+<td><p>2n + 1</p></td>
+<td><p>Le, Dong, Hirota, 2011</p></td>
+<td><p>0.0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>NEQR</p></td>
+<td><p>grey value as a q-bit basis string</p></td>
+<td><p>2n + q</p></td>
+<td><p>Zhang, Lu, Gao, Wang, 2013</p></td>
+<td><p>0.0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>QPIE / amplitude</p></td>
+<td><p>normalised pixels as amplitudes</p></td>
+<td><p>2n</p></td>
+<td><p>Yao et al., 2017</p></td>
+<td><p>0.0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Angle</p></td>
+<td><p>one pixel per qubit rotation</p></td>
+<td><p>2^(2n)</p></td>
+<td><p>standard feature map</p></td>
+<td><p>0.0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>Qubit Lattice</p></td>
+<td><p>one qubit per pixel, no entanglement</p></td>
+<td><p>2^(2n)</p></td>
+<td><p>Venegas-Andraca, Bose, 2003</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Real Ket</p></td>
+<td><p>quadtree-built ket</p></td>
+<td><p>2n</p></td>
+<td><p>Latorre, 2005</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>MCQI</p></td>
+<td><p>RGBA as three angles on 3 colour qubits</p></td>
+<td><p>2n + 3</p></td>
+<td><p>Sun et al., 2013</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>NCQI</p></td>
+<td><p>RGB as three 8-bit basis registers</p></td>
+<td><p>2n + 24</p></td>
+<td><p>Sang, Wang, Niu, 2017</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>GQIR / INEQR</p></td>
+<td><p>NEQR for arbitrary H x W</p></td>
+<td><p>ceil(log2 H) + ceil(log2 W) + q</p></td>
+<td><p>Jiang, Wang, Mu, 2015</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>QSMC / QSNC</p></td>
+<td><p>colour and coordinates as angles on two qubits</p></td>
+<td><p>2n + 2</p></td>
+<td><p>Li et al., 2013</p></td>
+<td><p>0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>QUALPI</p></td>
+<td><p>log-polar sampled image</p></td>
+<td><p>r + theta + q</p></td>
+<td><p>Zhang, Lu, Gao, Xu, 2013</p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>BRQI</p></td>
+<td><p>one bit plane per qubit slice</p></td>
+<td><p>2n + 3</p></td>
+<td><p>Li et al., 2018</p></td>
+<td><p>0.3</p></td>
+</tr>
+<tr class="row-even"><td><p>QRMW</p></td>
+<td><p>multispectral images</p></td>
+<td><p>2n + log2(lambda) + q</p></td>
+<td><p>Sahin, Yilmaz, 2018</p></td>
+<td><p>0.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>ZZ / IQP feature maps</p></td>
+<td><p>features in a kernel circuit</p></td>
+<td><p>features</p></td>
+<td><p>Havlicek et al., 2019</p></td>
+<td><p>0.6</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="api/resources.html" class="btn btn-neutral float-left" title="hanai.resources" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="changelog.html" class="btn btn-neutral float-right" title="Changelog" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025-2026, yeray142.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
