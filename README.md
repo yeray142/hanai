@@ -26,7 +26,8 @@ Hanai is in beta (version 0.1.0): the API may still change between minor version
   for colour images, all behind one `ImageEncoder` interface that can also decode a measurement
   back into an image.
 - **Quantum image operations** (`hanai.operations`): flips, transpose and rotations as
-  qubit permutations, and Quantum Hadamard Edge Detection (QHED).
+  qubit permutations, cyclic translation, intensity inversion, and Quantum Hadamard Edge
+  Detection (QHED).
 - **Quantum neural networks** (`hanai.qnn`, `hanai.layers`): a `BaseQNN` class for
   building PyTorch-compatible circuits, and a batched `QuanvolutionalLayer`.
 - **Resource counts** (`hanai.resources`): qubits, depth and gate counts of any encoder
@@ -148,7 +149,8 @@ assert np.allclose(out, np.rot90(image))
 ```
 
 Available: `flip_horizontal`, `flip_vertical`, `transpose`, `rotate_90`, `rotate_180`,
-`rotate`, plus `frqi_position_registers` and `neqr_position_registers`.
+`rotate`, `translate` (cyclic, like `np.roll`), `invert` (image negative), plus
+`frqi_position_registers` and `neqr_position_registers`.
 
 Edge detection uses QHED (Yao et al., 2017). `qhed(position_wires, ancilla)` applies the
 circuit to any register, and `frqi_edge_detection` runs the whole pipeline on a square
@@ -256,7 +258,7 @@ make html        # output in docs/_build/html
 ```
 hanai/
 ├── encoders/     grey-scale and colour encoders (ImageEncoder interface), state_to_image
-├── operations/   geometric transformations, QHED edge detection, register helpers
+├── operations/   geometric transforms, translation, inversion, QHED, register helpers
 ├── qnn/          BaseQNN
 ├── layers/       QuanvolutionalLayer
 └── resources/    qubit, depth and gate counts

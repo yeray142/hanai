@@ -52,6 +52,37 @@ def mirrored(img):
 assert np.allclose(encoder.decode(mirrored(image), image.shape), np.fliplr(image))
 ```
 
+## Translation and inversion
+
+`translate(row_wires, col_wires, rows=0, cols=0)` shifts the image cyclically, exactly
+like `np.roll(image, (rows, cols), axis=(0, 1))`: pixels that leave one edge come back
+on the other. Each register gets one QFT-based `qml.Adder`, with no work wires, so the
+image may be any `2^m x 2^n` size. `invert(wires)` takes the image negative with one `X`
+per intensity wire: pass the colour qubit for FRQI or the intensity qubits for NEQR and
+GQIR, and every pixel `x` becomes `1 - x`.
+
+```python
+import numpy as np
+import pennylane as qml
+from hanai.encoders import NEQREncoder
+from hanai.operations import neqr_position_registers, translate, invert
+
+image = np.array([[0.0, 1/3], [2/3, 1.0]])
+encoder = NEQREncoder(intensity_bits=2)
+wires = list(range(encoder.num_wires(image.shape)))
+
+@qml.qnode(qml.device("default.qubit"))
+def shifted_negative(img):
+    encoder(img, wires)
+    rows, cols = neqr_position_registers(wires, intensity_qubits=2)
+    translate(rows, cols, cols=1)
+    invert(wires[:2])
+    return encoder.measure(wires)
+
+expected = 1.0 - np.roll(image, 1, axis=1)
+assert np.allclose(encoder.decode(shifted_negative(image), image.shape), expected)
+```
+
 ## Edge detection with QHED
 
 Quantum Hadamard Edge Detection (Yao et al., Phys. Rev. X 7, 031041, 2017) puts an
