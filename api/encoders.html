@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>hanai.encoders &#8212; Hanai 0.1.0</title>
+    <title>hanai.encoders &#8212; Hanai 0.1.1</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -415,6 +415,9 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.mcqi_embedding.html">mcqi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.ncqi_embedding.html">ncqi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.qsmc_embedding.html">qsmc_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.low_rank_approximation.html">low_rank_approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.low_rank_state_preparation.html">low_rank_state_preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.LowRankApproximation.html">LowRankApproximation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.state_to_image.html">state_to_image</a></li>
 </ul>
 </details></li>
@@ -446,6 +449,9 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.compare_encoders.html">compare_encoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.ResourceCount.html">ResourceCount</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.resource_table.html">resource_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.compression_tradeoff.html">compression_tradeoff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.tradeoff_table.html">tradeoff_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.CompressionPoint.html">CompressionPoint</a></li>
 </ul>
 </details></li>
 </ul>
@@ -514,7 +520,10 @@
 <p>Every encoder implements <a class="reference internal" href="generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a>: <code class="docutils literal notranslate"><span class="pre">num_wires</span></code>,
 <code class="docutils literal notranslate"><span class="pre">__call__(image,</span> <span class="pre">wires)</span></code> to queue the gates, <code class="docutils literal notranslate"><span class="pre">measure(wires)</span></code> and <code class="docutils literal notranslate"><span class="pre">decode</span></code>.
 The lowercase <code class="docutils literal notranslate"><span class="pre">*_embedding</span></code> functions are one-line functional shortcuts, and
-<a class="reference internal" href="generated/hanai.encoders.state_to_image.html#hanai.encoders.state_to_image" title="hanai.encoders.state_to_image"><code class="xref py py-func docutils literal notranslate"><span class="pre">state_to_image()</span></code></a> decodes an image from a simulator’s statevector.</p>
+<a class="reference internal" href="generated/hanai.encoders.state_to_image.html#hanai.encoders.state_to_image" title="hanai.encoders.state_to_image"><code class="xref py py-func docutils literal notranslate"><span class="pre">state_to_image()</span></code></a> decodes an image from a simulator’s statevector.
+FRQI, NEQR and amplitude (QPIE) encoders can also prepare a low-rank Schmidt
+approximation of their state (<code class="docutils literal notranslate"><span class="pre">rank=</span></code> or <code class="docutils literal notranslate"><span class="pre">fidelity=</span></code>, see
+<a class="reference internal" href="generated/hanai.encoders.low_rank_approximation.html#hanai.encoders.low_rank_approximation" title="hanai.encoders.low_rank_approximation"><code class="xref py py-func docutils literal notranslate"><span class="pre">low_rank_approximation()</span></code></a>), with far shallower circuits.</p>
 <p>Load classical images into quantum states and read them back. Every encoder shares the
 <a class="reference internal" href="generated/hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder" title="hanai.encoders.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a> contract, so encoders are interchangeable inside a circuit. The
 <a class="reference internal" href="../guide/encoders.html"><span class="doc">Encoding images</span></a> and <a class="reference internal" href="../guide/colour.html"><span class="doc">Encoding colour images</span></a> guides explain each wire layout with
@@ -662,6 +671,32 @@ inside a QNode when you do not need <a class="reference internal" href="generate
 </table>
 </div>
 </section>
+<section id="low-rank-compression">
+<h2>Low-rank compression<a class="headerlink" href="#low-rank-compression" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder" title="hanai.encoders.FRQIEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">FRQIEncoder</span></code></a>, <a class="reference internal" href="generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder" title="hanai.encoders.NEQREncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">NEQREncoder</span></code></a> and <a class="reference internal" href="generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder" title="hanai.encoders.AmplitudeEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code></a> (QPIE) take
+<code class="docutils literal notranslate"><span class="pre">rank=</span></code> or <code class="docutils literal notranslate"><span class="pre">fidelity=</span></code> to prepare a low-rank Schmidt approximation of their state
+(arXiv:2606.10874); see <a class="reference internal" href="../guide/encoders.html#low-rank-encoders"><span class="std std-ref">Low-rank compression (FRQI, NEQR, QPIE)</span></a>. These functions do the work and also
+apply to any statevector.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.low_rank_approximation.html#hanai.encoders.low_rank_approximation" title="hanai.encoders.low_rank_approximation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">low_rank_approximation</span></code></a></p></td>
+<td><p>Truncate the Schmidt decomposition of <code class="docutils literal notranslate"><span class="pre">state</span></code> across a cut of its wires.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.encoders.low_rank_state_preparation.html#hanai.encoders.low_rank_state_preparation" title="hanai.encoders.low_rank_state_preparation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">low_rank_state_preparation</span></code></a></p></td>
+<td><p>Prepare a rank-<code class="docutils literal notranslate"><span class="pre">r</span></code> Schmidt approximation of <code class="docutils literal notranslate"><span class="pre">state</span></code> on <code class="docutils literal notranslate"><span class="pre">wires</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation" title="hanai.encoders.LowRankApproximation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LowRankApproximation</span></code></a></p></td>
+<td><p>A rank-<code class="docutils literal notranslate"><span class="pre">r</span></code> Schmidt approximation of a state, as <a class="reference internal" href="generated/hanai.encoders.low_rank_approximation.html#hanai.encoders.low_rank_approximation" title="hanai.encoders.low_rank_approximation"><code class="xref py py-func docutils literal notranslate"><span class="pre">low_rank_approximation()</span></code></a> returns it.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="reading-states">
 <h2>Reading states<a class="headerlink" href="#reading-states" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
@@ -726,6 +761,9 @@ inside a QNode when you do not need <a class="reference internal" href="generate
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grey-scale-encoders">Grey-scale encoders</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#colour-encoders">Colour encoders</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functional-shortcuts">Functional shortcuts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#low-rank-compression">Low-rank compression</a><ul class="pst-show_toc_level nav section-nav flex-column">
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-states">Reading states</a></li>
 </ul>
   </nav></div>

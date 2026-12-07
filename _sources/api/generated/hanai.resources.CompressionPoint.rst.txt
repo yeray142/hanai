@@ -1,0 +1,37 @@
+﻿CompressionPoint
+================
+
+.. currentmodule:: hanai.resources
+
+.. autoclass:: CompressionPoint
+   :show-inheritance:
+   :no-members:
+
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~CompressionPoint.psnr
+   ~CompressionPoint.rank
+   ~CompressionPoint.fidelity
+   ~CompressionPoint.mse
+   ~CompressionPoint.resources
+
+
+
+.. rubric:: Details
+
+
+.. autoattribute:: CompressionPoint.psnr
+
+.. autoattribute:: CompressionPoint.rank
+
+.. autoattribute:: CompressionPoint.fidelity
+
+.. autoattribute:: CompressionPoint.mse
+
+.. autoattribute:: CompressionPoint.resources

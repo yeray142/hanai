@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>hanai.encoders.frqi_embedding &#8212; Hanai 0.1.0</title>
+    <title>hanai.encoders.frqi_embedding &#8212; Hanai 0.1.1</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -432,17 +432,18 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageEncoder</span><span class="p">,</span> <span class="n">ImageShape</span><span class="p">,</span> <span class="n">_bits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.low_rank</span><span class="w"> </span><span class="kn">import</span> <span class="n">_LowRankSupport</span>
 
 
 <div class="viewcode-block" id="FRQIEncoder">
 <a class="viewcode-back" href="../../../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">FRQIEncoder</span><span class="p">(</span><span class="n">ImageEncoder</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FRQIEncoder</span><span class="p">(</span><span class="n">_LowRankSupport</span><span class="p">,</span> <span class="n">ImageEncoder</span><span class="p">):</span>
 <span class="w">	</span><span class="sd">"""Encode pixel intensities as rotation angles on one colour qubit.</span>
 
 <span class="sd">	The prepared state is</span>
@@ -459,9 +460,36 @@
 <span class="sd">	Wire layout: ``wires[0]`` is the colour qubit, ``wires[1:]`` is the big-endian</span>
 <span class="sd">	position register (``ceil(log2(num_pixels))`` qubits). Positions past the last</span>
 <span class="sd">	pixel are left at angle 0. Supports batches (``batched=True``).</span>
+
+<span class="sd">	Low-rank compression (arXiv:2606.10874): pass ``rank=`` or ``fidelity=`` to prepare</span>
+<span class="sd">	the closest rank-``r`` Schmidt approximation of the state instead of the exact one</span>
+<span class="sd">	(see :mod:`hanai.encoders.low_rank`). The circuit is then built from an SVD of the</span>
+<span class="sd">	pixels, so it is no longer differentiable and cannot batch; :meth:`decode` and</span>
+<span class="sd">	:meth:`measure` are unchanged.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		rank: Keep at most this many Schmidt terms of the encoded state. ``None``</span>
+<span class="sd">			(default) with no ``fidelity`` prepares the exact state.</span>
+<span class="sd">		fidelity: Instead of ``rank``, keep the fewest Schmidt terms whose state has at</span>
+<span class="sd">			least this fidelity with the exact one, in ``(0, 1]``.</span>
+<span class="sd">		split: Number of wires, counted from ``wires[0]``, in the first part of the</span>
+<span class="sd">			Schmidt cut. Defaults to ``ceil(num_wires / 2)``.</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.encoders import FRQIEncoder</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.resources import encoder_resources</span>
+<span class="sd">		&gt;&gt;&gt; image = np.outer(np.linspace(0, 1, 8), np.linspace(0, 1, 8))</span>
+<span class="sd">		&gt;&gt;&gt; exact, compressed = FRQIEncoder(), FRQIEncoder(rank=1)</span>
+<span class="sd">		&gt;&gt;&gt; round(compressed.low_rank(image).fidelity, 4)</span>
+<span class="sd">		0.9135</span>
+<span class="sd">		&gt;&gt;&gt; encoder_resources(compressed, image).depth &lt; encoder_resources(exact, image).depth</span>
+<span class="sd">		True</span>
 <span class="sd">	"""</span>
 
 	<span class="n">supports_batching</span> <span class="o">=</span> <span class="kc">True</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">rank</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">fidelity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">split</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">_init_low_rank</span><span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="n">fidelity</span><span class="p">,</span> <span class="n">split</span><span class="p">)</span>
 
 <div class="viewcode-block" id="FRQIEncoder.num_wires">
 <a class="viewcode-back" href="../../../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.num_wires">[docs]</a>
@@ -469,9 +497,29 @@
 		<span class="k">return</span> <span class="mi">1</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_position_qubits</span><span class="p">(</span><span class="n">image_shape</span><span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="FRQIEncoder.target_state">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.target_state">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">target_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""The exact FRQI statevector of ``image`` (colour wire first), as a NumPy array.</span>
+
+<span class="sd">		Args:</span>
+<span class="sd">			image: One image with values in ``[0, 1]``.</span>
+
+<span class="sd">		Returns:</span>
+<span class="sd">			The ``2**num_wires`` real amplitudes the uncompressed circuit prepares.</span>
+<span class="sd">		"""</span>
+		<span class="n">pixels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">image</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+		<span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">pixels</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+		<span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="n">n</span><span class="p">)</span>
+		<span class="n">theta</span><span class="p">[:</span> <span class="n">pixels</span><span class="o">.</span><span class="n">size</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">pixels</span>
+		<span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="n">n</span><span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="FRQIEncoder.encode">
 <a class="viewcode-back" href="../../../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.encode">[docs]</a>
 	<span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+		<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_encode_low_rank</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">wires</span><span class="p">):</span>
+			<span class="k">return</span>
 		<span class="n">colour</span><span class="p">,</span> <span class="n">position</span> <span class="o">=</span> <span class="n">wires</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">wires</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
 		<span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>
 		<span class="n">angles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pixels</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>  <span class="c1"># RY(2 * theta), theta = pi/2 * x</span>

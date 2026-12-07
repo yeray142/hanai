@@ -1,0 +1,6 @@
+﻿compression\_tradeoff
+=====================
+
+.. currentmodule:: hanai.resources
+
+.. autofunction:: compression_tradeoff

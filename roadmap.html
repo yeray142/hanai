@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Roadmap &#8212; Hanai 0.1.0</title>
+    <title>Roadmap &#8212; Hanai 0.1.1</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=01f34227"></script>
+    <script src="_static/documentation_options.js?v=a58bc63e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -491,7 +491,7 @@ records what actually shipped.</p>
 <tr class="row-even"><td><p>0.1</p></td>
 <td><p>Beta</p></td>
 <td><p>Representations and core API</p></td>
-<td><p><strong>This release</strong></p></td>
+<td><p><strong>This release</strong> (0.1.1)</p></td>
 </tr>
 <tr class="row-odd"><td><p>0.2</p></td>
 <td><p>Beta</p></td>
@@ -604,6 +604,9 @@ images within tolerance. First PyPI release and first <code class="docutils lite
 <p>Shipped as planned. The gate is <code class="docutils literal notranslate"><span class="pre">tests/encoders/test_release_gate.py</span></code>. Batches use
 parameter broadcasting, so the basis encodings (NEQR, GQIR, NCQI) encode one image at a
 time. Shot-based decoding is tested for every encoder.</p>
+<p><strong>0.1.1</strong> adds low-rank compression to FRQI, NEQR and amplitude (QPIE) encoding
+(<code class="docutils literal notranslate"><span class="pre">rank=</span></code> / <code class="docutils literal notranslate"><span class="pre">fidelity=</span></code>, after arXiv:2606.10874) and <code class="docutils literal notranslate"><span class="pre">hanai.resources.compression_tradeoff</span></code>
+to measure depth against accuracy.</p>
 </section>
 <section id="beta-v0-2-quantum-image-processing">
 <span id="beta-v02-quantum-image-processing"></span><h2>Beta v0.2: quantum image processing<a class="headerlink" href="#beta-v0-2-quantum-image-processing" title="Link to this heading">#</a></h2>

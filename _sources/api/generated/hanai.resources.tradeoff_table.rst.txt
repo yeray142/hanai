@@ -1,0 +1,6 @@
+﻿tradeoff\_table
+===============
+
+.. currentmodule:: hanai.resources
+
+.. autofunction:: tradeoff_table

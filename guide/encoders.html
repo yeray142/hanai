@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Encoding images &#8212; Hanai 0.1.0</title>
+    <title>Encoding images &#8212; Hanai 0.1.1</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -580,7 +580,9 @@ circuit of all (depth 1) when you can afford a qubit per pixel.</p>
 <p>State preparation is the expensive part of most quantum image algorithms: these
 reference circuits use one multi-controlled gate per pixel (FRQI) or per set bit
 (NEQR), so circuit depth grows with the number of pixels. <a class="reference internal" href="resources.html"><span class="doc">Resource counts</span></a> measures
-that cost and compares every encoder on 4x4 and 8x8 images.</p>
+that cost and compares every encoder on 4x4 and 8x8 images, and
+<a class="reference internal" href="#low-rank-encoders"><span class="std std-ref">Low-rank compression (FRQI, NEQR, QPIE)</span></a> trades a little accuracy for much shallower FRQI, NEQR and
+amplitude circuits.</p>
 </section>
 <section id="frqi">
 <h2>FRQI<a class="headerlink" href="#frqi" title="Link to this heading">#</a></h2>
@@ -660,6 +662,60 @@ in the state, so pass it back when decoding:</p>
 </div>
 <p>An all-black image cannot be amplitude-encoded (there is nothing to normalise) and
 raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+</section>
+<section id="low-rank-encoders">
+<span id="low-rank-compression-frqi-neqr-qpie"></span><h2>Low-rank compression (FRQI, NEQR, QPIE)<a class="headerlink" href="#low-rank-encoders" title="Link to this heading">#</a></h2>
+<p>Following <em>Schmidt Decomposition-Based Methods for Efficient Quantum Image Encoding</em>
+(<a class="reference external" href="https://arxiv.org/abs/2606.10874">arXiv:2606.10874</a>), <code class="docutils literal notranslate"><span class="pre">FRQIEncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">NEQREncoder</span></code>
+and <code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code> (QPIE) can prepare the closest <strong>rank-<code class="docutils literal notranslate"><span class="pre">r</span></code></strong> approximation of
+their state instead of the exact one. Cut the wires in two halves <code class="docutils literal notranslate"><span class="pre">A</span></code> and <code class="docutils literal notranslate"><span class="pre">B</span></code>; the
+Schmidt decomposition of the state across the cut is</p>
+<div class="math notranslate nohighlight">
+\[|I\rangle = \sum_{i=1}^{R} \lambda_i |u_i\rangle_A |v_i\rangle_B ,\]</div>
+<p>and keeping the <code class="docutils literal notranslate"><span class="pre">r</span></code> largest terms (renormalised) gives fidelity
+<code class="docutils literal notranslate"><span class="pre">sum(lambda_i**2</span> <span class="pre">for</span> <span class="pre">i</span> <span class="pre">&lt;=</span> <span class="pre">r)</span></code> with the exact state. For FRQI the default cut separates
+the colour qubit and row bits from the column bits, so the Schmidt coefficients are
+essentially the singular values of the image, which fall off quickly for natural
+images. The low-rank state is prepared with a circuit whose size depends on <code class="docutils literal notranslate"><span class="pre">r</span></code> and
+the number of qubits, not on the number of pixels: FRQI depth drops by 95 to 99% at
+ranks that keep the image recognisable.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">FRQIEncoder</span>
+
+<span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">:</span><span class="mi">8</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">:</span><span class="mi">8</span><span class="n">j</span><span class="p">]</span>
+<span class="n">image</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="mf">0.4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span>    <span class="c1"># a smooth 8x8 image</span>
+
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">FRQIEncoder</span><span class="p">(</span><span class="n">rank</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>                        <span class="c1"># or FRQIEncoder(fidelity=0.99)</span>
+<span class="n">wires</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>        <span class="c1"># same 7 wires as exact FRQI</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">circuit</span><span class="p">(</span><span class="n">img</span><span class="p">):</span>
+    <span class="n">encoder</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">encoder</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span>
+
+<span class="n">approx</span> <span class="o">=</span> <span class="n">encoder</span><span class="o">.</span><span class="n">low_rank</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>                     <span class="c1"># what will be prepared</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">approx</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">approx</span><span class="o">.</span><span class="n">fidelity</span><span class="p">)</span>                  <span class="c1"># 2 terms, fidelity &gt; 0.999</span>
+<span class="n">restored</span> <span class="o">=</span> <span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">circuit</span><span class="p">(</span><span class="n">image</span><span class="p">),</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">restored</span> <span class="o">-</span> <span class="n">image</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.05</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">rank=r</span></code> keeps at most <code class="docutils literal notranslate"><span class="pre">r</span></code> terms; <code class="docutils literal notranslate"><span class="pre">fidelity=f</span></code> keeps the fewest terms that reach
+fidelity <code class="docutils literal notranslate"><span class="pre">f</span></code>; <code class="docutils literal notranslate"><span class="pre">split=</span></code> sets how many wires (from <code class="docutils literal notranslate"><span class="pre">wires[0]</span></code>) go into part <code class="docutils literal notranslate"><span class="pre">A</span></code>
+(default: half, rounded up). <code class="docutils literal notranslate"><span class="pre">encoder.compress(rank=r)</span></code> returns a compressed copy of
+an existing encoder, and <code class="docutils literal notranslate"><span class="pre">encoder.low_rank(image)</span></code> returns the
+<a class="reference internal" href="../api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation" title="hanai.encoders.LowRankApproximation"><code class="xref py py-class docutils literal notranslate"><span class="pre">LowRankApproximation</span></code></a> (rank, fidelity, Schmidt
+coefficients, approximate state) without building a circuit.</p></li>
+<li><p>Wires, <code class="docutils literal notranslate"><span class="pre">measure</span></code> and <code class="docutils literal notranslate"><span class="pre">decode</span></code> are unchanged, so a compressed encoder is a drop-in
+replacement. NEQR still decodes the most likely grey level per pixel, so a moderate
+rank often decodes exactly.</p></li>
+<li><p>The circuit is computed from a classical SVD of the full state: compressed
+encoders are not differentiable with respect to the pixels and cannot batch.</p></li>
+<li><p><a class="reference internal" href="../api/generated/hanai.encoders.low_rank_state_preparation.html#hanai.encoders.low_rank_state_preparation" title="hanai.encoders.low_rank_state_preparation"><code class="xref py py-func docutils literal notranslate"><span class="pre">low_rank_state_preparation()</span></code></a> prepares a low-rank
+approximation of any statevector, and <a class="reference internal" href="../api/generated/hanai.resources.compression_tradeoff.html#hanai.resources.compression_tradeoff" title="hanai.resources.compression_tradeoff"><code class="xref py py-func docutils literal notranslate"><span class="pre">compression_tradeoff()</span></code></a>
+measures depth against accuracy (<a class="reference internal" href="resources.html"><span class="doc">Resource counts</span></a>).</p></li>
+</ul>
+<p>The <a class="reference internal" href="../tutorials/low_rank_compression.html"><span class="doc">Shallower encoders: low-rank compression</span></a> tutorial walks through the spectrum, the
+depth versus accuracy trade-off and why shallow circuits survive noise.</p>
 </section>
 <section id="gqir-any-image-size">
 <h2>GQIR (any image size)<a class="headerlink" href="#gqir-any-image-size" title="Link to this heading">#</a></h2>
@@ -872,6 +928,7 @@ For a batch, <code class="docutils literal notranslate"><span class="pre">self._
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#neqr">NEQR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#angle-encoding">Angle encoding</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#amplitude-encoding">Amplitude encoding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#low-rank-encoders">Low-rank compression (FRQI, NEQR, QPIE)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gqir-any-image-size">GQIR (any image size)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#real-ket">Real Ket</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#qubit-lattice">Qubit lattice</a></li>

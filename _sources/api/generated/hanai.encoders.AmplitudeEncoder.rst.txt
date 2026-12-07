@@ -19,6 +19,9 @@
    ~AmplitudeEncoder.measure
    ~AmplitudeEncoder.decode
    ~AmplitudeEncoder.decode_batch
+   ~AmplitudeEncoder.compress
+   ~AmplitudeEncoder.low_rank
+   ~AmplitudeEncoder.target_state
 
 
 
@@ -27,7 +30,11 @@
 .. autosummary::
    :nosignatures:
 
+   ~AmplitudeEncoder.compressed
    ~AmplitudeEncoder.differentiable
+   ~AmplitudeEncoder.fidelity
+   ~AmplitudeEncoder.rank
+   ~AmplitudeEncoder.split
    ~AmplitudeEncoder.supports_batching
 
 
@@ -47,6 +54,20 @@
 
 .. automethod:: AmplitudeEncoder.decode_batch
 
+.. automethod:: AmplitudeEncoder.compress
+
+.. automethod:: AmplitudeEncoder.low_rank
+
+.. automethod:: AmplitudeEncoder.target_state
+
+.. autoattribute:: AmplitudeEncoder.compressed
+
 .. autoattribute:: AmplitudeEncoder.differentiable
+
+.. autoattribute:: AmplitudeEncoder.fidelity
+
+.. autoattribute:: AmplitudeEncoder.rank
+
+.. autoattribute:: AmplitudeEncoder.split
 
 .. autoattribute:: AmplitudeEncoder.supports_batching

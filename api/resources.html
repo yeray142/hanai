@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>hanai.resources &#8212; Hanai 0.1.0</title>
+    <title>hanai.resources &#8212; Hanai 0.1.1</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -413,6 +413,9 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.mcqi_embedding.html">mcqi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.ncqi_embedding.html">ncqi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.qsmc_embedding.html">qsmc_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.low_rank_approximation.html">low_rank_approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.low_rank_state_preparation.html">low_rank_state_preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.LowRankApproximation.html">LowRankApproximation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.state_to_image.html">state_to_image</a></li>
 </ul>
 </details></li>
@@ -444,6 +447,9 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.compare_encoders.html">compare_encoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.ResourceCount.html">ResourceCount</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.resource_table.html">resource_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.compression_tradeoff.html">compression_tradeoff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.tradeoff_table.html">tradeoff_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.CompressionPoint.html">CompressionPoint</a></li>
 </ul>
 </details></li>
 </ul>
@@ -516,6 +522,9 @@
 gates plus <code class="docutils literal notranslate"><span class="pre">CNOT</span></code>, see <a class="reference internal" href="#hanai.resources.DEFAULT_GATE_SET" title="hanai.resources.DEFAULT_GATE_SET"><code class="xref py py-data docutils literal notranslate"><span class="pre">DEFAULT_GATE_SET</span></code></a>), so the numbers are comparable
 between encoders that are written with very different high-level gates. Pass
 <code class="docutils literal notranslate"><span class="pre">decompose=False</span></code> to count the gates as the encoder writes them.</p>
+<p><a class="reference internal" href="generated/hanai.resources.compression_tradeoff.html#hanai.resources.compression_tradeoff" title="hanai.resources.compression_tradeoff"><code class="xref py py-func docutils literal notranslate"><span class="pre">compression_tradeoff()</span></code></a> sweeps the rank of a low-rank (Schmidt-compressed)
+encoder and reports depth, gates, fidelity and image error side by side;
+<a class="reference internal" href="generated/hanai.resources.tradeoff_table.html#hanai.resources.tradeoff_table" title="hanai.resources.tradeoff_table"><code class="xref py py-func docutils literal notranslate"><span class="pre">tradeoff_table()</span></code></a> formats it.</p>
 <p>See <a class="reference internal" href="../guide/resources.html"><span class="doc">Resource counts</span></a> for reference tables and
 <a class="reference internal" href="../tutorials/resource_estimation.html"><span class="doc">Choosing an encoder: resource estimation</span></a> for scaling studies.</p>
 <section id="counting">
@@ -549,6 +558,29 @@ between encoders that are written with very different high-level gates. Pass
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.resources.resource_table.html#hanai.resources.resource_table" title="hanai.resources.resource_table"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resource_table</span></code></a></p></td>
 <td><p>Format <a class="reference internal" href="generated/hanai.resources.compare_encoders.html#hanai.resources.compare_encoders" title="hanai.resources.compare_encoders"><code class="xref py py-func docutils literal notranslate"><span class="pre">compare_encoders()</span></code></a> results as a Markdown table.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="low-rank-trade-off">
+<h2>Low-rank trade-off<a class="headerlink" href="#low-rank-trade-off" title="Link to this heading">#</a></h2>
+<p>Depth against accuracy for compressed encoders (<code class="docutils literal notranslate"><span class="pre">rank=</span></code>/<code class="docutils literal notranslate"><span class="pre">fidelity=</span></code>).</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.resources.compression_tradeoff.html#hanai.resources.compression_tradeoff" title="hanai.resources.compression_tradeoff"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compression_tradeoff</span></code></a></p></td>
+<td><p>Sweep the rank of a low-rank encoder: depth, gates, fidelity and image error.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.resources.tradeoff_table.html#hanai.resources.tradeoff_table" title="hanai.resources.tradeoff_table"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tradeoff_table</span></code></a></p></td>
+<td><p>Format <a class="reference internal" href="generated/hanai.resources.compression_tradeoff.html#hanai.resources.compression_tradeoff" title="hanai.resources.compression_tradeoff"><code class="xref py py-func docutils literal notranslate"><span class="pre">compression_tradeoff()</span></code></a> results as a Markdown table.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.resources.CompressionPoint.html#hanai.resources.CompressionPoint" title="hanai.resources.CompressionPoint"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CompressionPoint</span></code></a></p></td>
+<td><p>One row of <a class="reference internal" href="generated/hanai.resources.compression_tradeoff.html#hanai.resources.compression_tradeoff" title="hanai.resources.compression_tradeoff"><code class="xref py py-func docutils literal notranslate"><span class="pre">compression_tradeoff()</span></code></a>: what a rank costs and what it loses.</p></td>
 </tr>
 </tbody>
 </table>
@@ -616,6 +648,9 @@ frozenset(iterable) -&gt; frozenset object</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counting">Counting</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#results">Results</a><ul class="pst-show_toc_level nav section-nav flex-column">
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#low-rank-trade-off">Low-rank trade-off</a><ul class="pst-show_toc_level nav section-nav flex-column">
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a><ul class="pst-show_toc_level nav section-nav flex-column">

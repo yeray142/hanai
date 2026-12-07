@@ -38,6 +38,26 @@ Results
 
    resource_table
 
+Low-rank trade-off
+------------------
+
+Depth against accuracy for compressed encoders (``rank=``/``fidelity=``).
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   compression_tradeoff
+   tradeoff_table
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+   :nosignatures:
+
+   CompressionPoint
+
 Constants
 ---------
 

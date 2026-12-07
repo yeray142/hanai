@@ -19,6 +19,9 @@
    ~FRQIEncoder.measure
    ~FRQIEncoder.decode
    ~FRQIEncoder.decode_batch
+   ~FRQIEncoder.compress
+   ~FRQIEncoder.low_rank
+   ~FRQIEncoder.target_state
 
 
 
@@ -27,7 +30,11 @@
 .. autosummary::
    :nosignatures:
 
+   ~FRQIEncoder.compressed
    ~FRQIEncoder.differentiable
+   ~FRQIEncoder.fidelity
+   ~FRQIEncoder.rank
+   ~FRQIEncoder.split
    ~FRQIEncoder.supports_batching
 
 
@@ -47,6 +54,20 @@
 
 .. automethod:: FRQIEncoder.decode_batch
 
+.. automethod:: FRQIEncoder.compress
+
+.. automethod:: FRQIEncoder.low_rank
+
+.. automethod:: FRQIEncoder.target_state
+
+.. autoattribute:: FRQIEncoder.compressed
+
 .. autoattribute:: FRQIEncoder.differentiable
+
+.. autoattribute:: FRQIEncoder.fidelity
+
+.. autoattribute:: FRQIEncoder.rank
+
+.. autoattribute:: FRQIEncoder.split
 
 .. autoattribute:: FRQIEncoder.supports_batching

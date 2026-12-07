@@ -1,0 +1,52 @@
+﻿LowRankApproximation
+====================
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: LowRankApproximation
+   :show-inheritance:
+   :no-members:
+
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~LowRankApproximation.truncation_error
+   ~LowRankApproximation.rank
+   ~LowRankApproximation.schmidt_rank
+   ~LowRankApproximation.max_rank
+   ~LowRankApproximation.split
+   ~LowRankApproximation.fidelity
+   ~LowRankApproximation.schmidt_coefficients
+   ~LowRankApproximation.state
+   ~LowRankApproximation.left
+   ~LowRankApproximation.right
+
+
+
+.. rubric:: Details
+
+
+.. autoattribute:: LowRankApproximation.truncation_error
+
+.. autoattribute:: LowRankApproximation.rank
+
+.. autoattribute:: LowRankApproximation.schmidt_rank
+
+.. autoattribute:: LowRankApproximation.max_rank
+
+.. autoattribute:: LowRankApproximation.split
+
+.. autoattribute:: LowRankApproximation.fidelity
+
+.. autoattribute:: LowRankApproximation.schmidt_coefficients
+
+.. autoattribute:: LowRankApproximation.state
+
+.. autoattribute:: LowRankApproximation.left
+
+.. autoattribute:: LowRankApproximation.right

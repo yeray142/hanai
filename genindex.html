@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; Hanai 0.1.0</title>
+    <title>Index &#8212; Hanai 0.1.1</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=01f34227"></script>
+    <script src="_static/documentation_options.js?v=a58bc63e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -417,6 +417,7 @@
  | <a href="#L"><strong>L</strong></a>
  | <a href="#M"><strong>M</strong></a>
  | <a href="#N"><strong>N</strong></a>
+ | <a href="#P"><strong>P</strong></a>
  | <a href="#Q"><strong>Q</strong></a>
  | <a href="#R"><strong>R</strong></a>
  | <a href="#S"><strong>S</strong></a>
@@ -495,9 +496,29 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.resources.circuit_resources.html#hanai.resources.circuit_resources">circuit_resources() (in module hanai.resources)</a>
 </li>
+      <li><a href="api/generated/hanai.resources.compare_encoders.html#hanai.resources.compare_encoders">compare_encoders() (in module hanai.resources)</a>
+</li>
+      <li><a href="api/generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder.compress">compress() (AmplitudeEncoder method)</a>
+
+      <ul>
+        <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.compress">(FRQIEncoder method)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder.compress">(NEQREncoder method)</a>
+</li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/generated/hanai.resources.compare_encoders.html#hanai.resources.compare_encoders">compare_encoders() (in module hanai.resources)</a>
+      <li><a href="api/generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder.compressed">compressed (AmplitudeEncoder attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.compressed">(FRQIEncoder attribute)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder.compressed">(NEQREncoder attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/hanai.resources.compression_tradeoff.html#hanai.resources.compression_tradeoff">compression_tradeoff() (in module hanai.resources)</a>
+</li>
+      <li><a href="api/generated/hanai.resources.CompressionPoint.html#hanai.resources.CompressionPoint">CompressionPoint (class in hanai.resources)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.QSMCEncoder.html#hanai.encoders.QSMCEncoder.coordinate_angles">coordinate_angles() (QSMCEncoder static method)</a>
 </li>
@@ -633,8 +654,22 @@
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder.fidelity">fidelity (AmplitudeEncoder attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/hanai.resources.CompressionPoint.html#hanai.resources.CompressionPoint.fidelity">(CompressionPoint attribute)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.fidelity">(FRQIEncoder attribute)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.fidelity">(LowRankApproximation attribute)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder.fidelity">(NEQREncoder attribute)</a>
+</li>
+      </ul></li>
       <li><a href="api/generated/hanai.operations.flip_horizontal.html#hanai.operations.flip_horizontal">flip_horizontal() (in module hanai.operations)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.operations.flip_vertical.html#hanai.operations.flip_vertical">flip_vertical() (in module hanai.operations)</a>
 </li>
       <li><a href="api/generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN.forward">forward() (BaseQNN method)</a>
@@ -643,8 +678,6 @@
         <li><a href="api/generated/hanai.layers.QuanvolutionalLayer.html#hanai.layers.QuanvolutionalLayer.forward">(QuanvolutionalLayer method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.operations.frqi_edge_detection.html#hanai.operations.frqi_edge_detection">frqi_edge_detection() (in module hanai.operations)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.frqi_embedding.html#hanai.encoders.frqi_embedding">frqi_embedding() (in module hanai.encoders)</a>
@@ -726,12 +759,32 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.encoders.QubitLatticeEncoder.html#hanai.encoders.QubitLatticeEncoder.lattice">lattice() (QubitLatticeEncoder method)</a>
 </li>
+      <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.left">left (LowRankApproximation attribute)</a>
+</li>
+      <li><a href="api/generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder.low_rank">low_rank() (AmplitudeEncoder method)</a>
+
+      <ul>
+        <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.low_rank">(FRQIEncoder method)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder.low_rank">(NEQREncoder method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/hanai.encoders.low_rank_approximation.html#hanai.encoders.low_rank_approximation">low_rank_approximation() (in module hanai.encoders)</a>
+</li>
+      <li><a href="api/generated/hanai.encoders.low_rank_state_preparation.html#hanai.encoders.low_rank_state_preparation">low_rank_state_preparation() (in module hanai.encoders)</a>
+</li>
+      <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation">LowRankApproximation (class in hanai.encoders)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.max_rank">max_rank (LowRankApproximation attribute)</a>
+</li>
       <li><a href="api/generated/hanai.encoders.mcqi_embedding.html#hanai.encoders.mcqi_embedding">mcqi_embedding() (in module hanai.encoders)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.MCQIEncoder.html#hanai.encoders.MCQIEncoder">MCQIEncoder (class in hanai.encoders)</a>
@@ -777,6 +830,8 @@
         <li><a href="api/resources.html#module-hanai.resources">hanai.resources</a>
 </li>
       </ul></li>
+      <li><a href="api/generated/hanai.resources.CompressionPoint.html#hanai.resources.CompressionPoint.mse">mse (CompressionPoint attribute)</a>
+</li>
       <li><a href="api/generated/hanai.resources.ResourceCount.html#hanai.resources.ResourceCount.multi_qubit_gates">multi_qubit_gates (ResourceCount attribute)</a>
 </li>
   </ul></td>
@@ -826,6 +881,14 @@
   </ul></td>
 </tr></table>
 
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/hanai.resources.CompressionPoint.html#hanai.resources.CompressionPoint.psnr">psnr (CompressionPoint attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
 <h2 id="Q">Q</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -849,17 +912,33 @@
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder.rank">rank (AmplitudeEncoder attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/hanai.resources.CompressionPoint.html#hanai.resources.CompressionPoint.rank">(CompressionPoint attribute)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.rank">(FRQIEncoder attribute)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.rank">(LowRankApproximation attribute)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder.rank">(NEQREncoder attribute)</a>
+</li>
+      </ul></li>
       <li><a href="api/generated/hanai.encoders.real_ket_embedding.html#hanai.encoders.real_ket_embedding">real_ket_embedding() (in module hanai.encoders)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.RealKetEncoder.html#hanai.encoders.RealKetEncoder">RealKetEncoder (class in hanai.encoders)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.encoders.GQIREncoder.html#hanai.encoders.GQIREncoder.registers">registers() (GQIREncoder method)</a>
 </li>
       <li><a href="api/generated/hanai.resources.resource_table.html#hanai.resources.resource_table">resource_table() (in module hanai.resources)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.resources.ResourceCount.html#hanai.resources.ResourceCount">ResourceCount (class in hanai.resources)</a>
+</li>
+      <li><a href="api/generated/hanai.resources.CompressionPoint.html#hanai.resources.CompressionPoint.resources">resources (CompressionPoint attribute)</a>
+</li>
+      <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.right">right (LowRankApproximation attribute)</a>
 </li>
       <li><a href="api/generated/hanai.operations.rotate.html#hanai.operations.rotate">rotate() (in module hanai.operations)</a>
 </li>
@@ -873,6 +952,22 @@
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.schmidt_coefficients">schmidt_coefficients (LowRankApproximation attribute)</a>
+</li>
+      <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.schmidt_rank">schmidt_rank (LowRankApproximation attribute)</a>
+</li>
+      <li><a href="api/generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder.split">split (AmplitudeEncoder attribute)</a>
+
+      <ul>
+        <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.split">(FRQIEncoder attribute)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.split">(LowRankApproximation attribute)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder.split">(NEQREncoder attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.state">state (LowRankApproximation attribute)</a>
+</li>
       <li><a href="api/generated/hanai.encoders.state_to_image.html#hanai.encoders.state_to_image">state_to_image() (in module hanai.encoders)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder.supports_batching">supports_batching (AmplitudeEncoder attribute)</a>
@@ -905,10 +1000,22 @@
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="api/generated/hanai.operations.transpose.html#hanai.operations.transpose">transpose() (in module hanai.operations)</a>
+      <li><a href="api/generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder.target_state">target_state() (AmplitudeEncoder method)</a>
+
+      <ul>
+        <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.target_state">(FRQIEncoder method)</a>
 </li>
+        <li><a href="api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder.target_state">(NEQREncoder method)</a>
+</li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/hanai.resources.tradeoff_table.html#hanai.resources.tradeoff_table">tradeoff_table() (in module hanai.resources)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.transpose.html#hanai.operations.transpose">transpose() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.truncation_error">truncation_error (LowRankApproximation attribute)</a>
+</li>
       <li><a href="api/generated/hanai.resources.ResourceCount.html#hanai.resources.ResourceCount.two_qubit_gates">two_qubit_gates (ResourceCount attribute)</a>
 </li>
   </ul></td>

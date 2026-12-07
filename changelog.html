@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; Hanai 0.1.0</title>
+    <title>Changelog &#8212; Hanai 0.1.1</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=01f34227"></script>
+    <script src="_static/documentation_options.js?v=a58bc63e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -463,10 +463,41 @@ the API; every break is listed with a migration note.</p>
 <p>Each pull request into <code class="docutils literal notranslate"><span class="pre">dev</span></code> adds its line under <strong>Unreleased</strong>. At release time that
 section becomes the new version, and the release is tagged <code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code>.</p>
 <section id="unreleased">
-<h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.1.0...dev">Unreleased</a><a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+<h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.1.1...master">Unreleased</a><a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+</section>
+<section id="id1">
+<span id="011---2026-12-07"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.1.0...v0.1.1">0.1.1</a> - 2026-12-07<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Patch release of Beta v0.1: low-rank compression for the FRQI, NEQR and amplitude
+(QPIE) encoders, after <em>Schmidt Decomposition-Based Methods for Efficient Quantum Image
+Encoding</em> (arXiv:2606.10874, 2026), plus the documentation work merged into <code class="docutils literal notranslate"><span class="pre">master</span></code>
+since 0.1.0. No breaking changes: every encoder behaves as before unless you pass the
+new arguments.</p>
 <section id="added">
 <h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>Low-rank encoders: <code class="docutils literal notranslate"><span class="pre">FRQIEncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">NEQREncoder</span></code> and <code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code> (QPIE) take
+<code class="docutils literal notranslate"><span class="pre">rank=</span></code> (keep at most <code class="docutils literal notranslate"><span class="pre">r</span></code> Schmidt terms) or <code class="docutils literal notranslate"><span class="pre">fidelity=</span></code> (keep the fewest terms that
+reach it), and <code class="docutils literal notranslate"><span class="pre">split=</span></code> for the cut between the two halves of the wires. They then
+prepare the closest rank-<code class="docutils literal notranslate"><span class="pre">r</span></code> approximation of their state with low-rank state
+preparation (Mottonen preparation of the Schmidt coefficients, CNOT copies, and
+Householder or general-unitary isometries, whichever has fewer CNOTs). Wires,
+<code class="docutils literal notranslate"><span class="pre">measure</span></code> and <code class="docutils literal notranslate"><span class="pre">decode</span></code> are unchanged. On a 32x32 image FRQI depth falls from
+484,356 to 5,297 at rank 8 (MSE 0.004). Compressed encoders are not differentiable
+and cannot batch.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">encoder.compress(rank=...,</span> <span class="pre">fidelity=...)</span></code> returns a compressed copy of an encoder,
+<code class="docutils literal notranslate"><span class="pre">encoder.low_rank(image)</span></code> the <code class="docutils literal notranslate"><span class="pre">LowRankApproximation</span></code> it prepares (rank, fidelity,
+Schmidt coefficients, approximate state), and <code class="docutils literal notranslate"><span class="pre">encoder.target_state(image)</span></code> the
+exact statevector.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.encoders.low_rank_approximation</span></code> and <code class="docutils literal notranslate"><span class="pre">low_rank_state_preparation</span></code>: truncate the
+Schmidt decomposition of, and prepare, any statevector.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.resources.compression_tradeoff</span></code> sweeps ranks or fidelities and returns
+<code class="docutils literal notranslate"><span class="pre">CompressionPoint</span></code>s (rank, fidelity, MSE, PSNR and <code class="docutils literal notranslate"><span class="pre">ResourceCount</span></code>);
+<code class="docutils literal notranslate"><span class="pre">tradeoff_table</span></code> formats them as Markdown. The resource guide has a low-rank table
+next to the exact encoders.</p></li>
+<li><p>Tutorial “Shallower encoders: low-rank compression”: Schmidt spectra, choosing a rank
+or fidelity, the depth versus accuracy trade-off for FRQI, QPIE and NEQR, and why
+shallow circuits survive depolarising noise. The encoders guide has a new
+“Low-rank compression” section.</p></li>
 <li><p>Tutorials gallery on the docs site: Jupyter notebooks in <code class="docutils literal notranslate"><span class="pre">docs/tutorials/</span></code> are rendered
 as pages (myst-nb) with a filterable card gallery, level badges, and “Run in Colab”,
 “Download notebook” and “View on GitHub” buttons. Nine tutorials, beginner to
@@ -508,14 +539,14 @@ repository’s default <code class="docutils literal notranslate"><span class="p
 </ul>
 </section>
 </section>
-<section id="id1">
-<span id="010---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.0.2...v0.1.0">0.1.0</a> - 2026-12-05<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="id2">
+<span id="010---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.0.2...v0.1.0">0.1.0</a> - 2026-12-05<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>Beta v0.1, “representations and core API”: the first beta, the first release on PyPI
 and the first merge of <code class="docutils literal notranslate"><span class="pre">dev</span></code> into <code class="docutils literal notranslate"><span class="pre">master</span></code>. Ten encoders now share one interface
 (seven of them encode batches), with resource counts and a release gate: every encoder
 round-trips on 4x4 and 8x8 images. No breaking changes from 0.0.2.</p>
-<section id="id2">
-<span id="added-1"></span><h3>Added<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<section id="id3">
+<span id="added-1"></span><h3>Added<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Encoders <code class="docutils literal notranslate"><span class="pre">GQIREncoder</span></code> (NEQR for any image size, one position register per axis;
 INEQR on <code class="docutils literal notranslate"><span class="pre">2^m</span> <span class="pre">x</span> <span class="pre">2^n</span></code> images), <code class="docutils literal notranslate"><span class="pre">RealKetEncoder</span></code> (quadtree-ordered amplitude encoding)
@@ -548,8 +579,8 @@ environment <code class="docutils literal notranslate"><span class="pre">pypi</s
 passed. Tags on <code class="docutils literal notranslate"><span class="pre">dev</span></code> and pre-release tags stop at TestPyPI.</p></li>
 </ul>
 </section>
-<section id="id3">
-<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<section id="id4">
+<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Version 0.1.0; the package classifier is now “Development Status :: 4 - Beta”.</p></li>
 <li><p>Installation docs and README point at PyPI (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">hanai</span></code>); TestPyPI stays
@@ -558,12 +589,12 @@ available for release candidates.</p></li>
 </ul>
 </section>
 </section>
-<section id="id4">
-<span id="002---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2">0.0.2</a> - 2026-12-05<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="id5">
+<span id="002---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2">0.0.2</a> - 2026-12-05<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
 <p>Alpha v0.0.2, “tidy the alpha”: no new algorithms, a cleaner public API and the
 release tooling the beta releases need.</p>
-<section id="id5">
-<span id="added-2"></span><h3>Added<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<section id="id6">
+<span id="added-2"></span><h3>Added<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code> now exports <code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code>, so <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">hanai.qnn</span> <span class="pre">import</span> <span class="pre">BaseQNN</span></code> works.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">hanai</span></code> imports all four subpackages (<code class="docutils literal notranslate"><span class="pre">hanai.encoders</span></code>, <code class="docutils literal notranslate"><span class="pre">hanai.operations</span></code>,
@@ -584,8 +615,8 @@ examples, roadmap, changelog and release-process pages.</p></li>
 only <code class="docutils literal notranslate"><span class="pre">master</span></code> deploys to GitHub Pages.</p></li>
 </ul>
 </section>
-<section id="id6">
-<span id="changed-2"></span><h3>Changed<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<section id="id7">
+<span id="changed-2"></span><h3>Changed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Version 0.0.2.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">hanai.layers.quanvolution</span></code> imports <code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code> from its public path <code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code>.</p></li>
@@ -603,11 +634,11 @@ subpackage. Migration: none needed for code that imported from <code class="docu
 </ul>
 </section>
 </section>
-<section id="id7">
-<span id="001---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/tree/v0.0.1">0.0.1</a> - 2026-12-05<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
-<p>First alpha on <code class="docutils literal notranslate"><span class="pre">dev</span></code>. Covers the original 2025 work and pull requests #4 to #8.</p>
 <section id="id8">
-<span id="added-3"></span><h3>Added<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<span id="001---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/tree/v0.0.1">0.0.1</a> - 2026-12-05<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>First alpha on <code class="docutils literal notranslate"><span class="pre">dev</span></code>. Covers the original 2025 work and pull requests #4 to #8.</p>
+<section id="id9">
+<span id="added-3"></span><h3>Added<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">hanai.encoders</span></code>: a shared <code class="docutils literal notranslate"><span class="pre">ImageEncoder</span></code> interface (<code class="docutils literal notranslate"><span class="pre">num_wires</span></code>, <code class="docutils literal notranslate"><span class="pre">__call__</span></code>,
 <code class="docutils literal notranslate"><span class="pre">measure</span></code>, <code class="docutils literal notranslate"><span class="pre">decode</span></code>) with <code class="docutils literal notranslate"><span class="pre">FRQIEncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">NEQREncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">AngleEncoder</span></code> and
@@ -672,25 +703,26 @@ on Python 3.11 and 3.13, Sphinx docs, README and logo.</p></li>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">Unreleased</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">Unreleased</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">0.1.1 - 2026-12-07</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">0.1.0 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Changed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">0.1.0 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">0.0.2 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Changed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">0.0.2 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">0.0.1 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Added</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">0.0.1 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Added</a></li>
 </ul>
 </li>
 </ul>

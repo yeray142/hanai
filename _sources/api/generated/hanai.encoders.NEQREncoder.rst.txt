@@ -19,6 +19,9 @@
    ~NEQREncoder.measure
    ~NEQREncoder.decode
    ~NEQREncoder.decode_batch
+   ~NEQREncoder.compress
+   ~NEQREncoder.low_rank
+   ~NEQREncoder.target_state
 
 
 
@@ -27,7 +30,11 @@
 .. autosummary::
    :nosignatures:
 
+   ~NEQREncoder.compressed
    ~NEQREncoder.differentiable
+   ~NEQREncoder.fidelity
+   ~NEQREncoder.rank
+   ~NEQREncoder.split
    ~NEQREncoder.supports_batching
 
 
@@ -47,6 +54,20 @@
 
 .. automethod:: NEQREncoder.decode_batch
 
+.. automethod:: NEQREncoder.compress
+
+.. automethod:: NEQREncoder.low_rank
+
+.. automethod:: NEQREncoder.target_state
+
+.. autoattribute:: NEQREncoder.compressed
+
 .. autoattribute:: NEQREncoder.differentiable
+
+.. autoattribute:: NEQREncoder.fidelity
+
+.. autoattribute:: NEQREncoder.rank
+
+.. autoattribute:: NEQREncoder.split
 
 .. autoattribute:: NEQREncoder.supports_batching

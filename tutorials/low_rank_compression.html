@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Shallower encoders: low-rank compression &#8212; Hanai 0.1.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/gallery.js?v=ede0f0aa"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/low_rank_compression';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/logo-mark.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Adding a tutorial" href="contributing.html" />
+    <link rel="prev" title="Choosing an encoder: resource estimation" href="resource_estimation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-mark.svg" class="logo__image only-light" alt="Hanai: quantum computer vision"/>
+    <img src="../_static/logo-mark.svg" class="logo__image only-dark pst-js-only" alt="Hanai: quantum computer vision"/>
+  
+  
+    <p class="title logo__title">Hanai</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="first_quantum_image.html">Your first quantum image</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reading_images_back.html">Reading images back: shots, states and batches</a></li>
+<li class="toctree-l1"><a class="reference internal" href="image_transforms.html">Flip and rotate images with quantum gates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="encoder_gallery.html">Comparing quantum image encoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="colour_images.html">Encoding colour images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="edge_detection.html">Quantum edge detection with QHED</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qnn_classifier.html">Train a quantum image classifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quanvolution.html">Quanvolutional neural networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="resource_estimation.html">Choosing an encoder: resource estimation</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Shallower encoders: low-rank compression</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Adding a tutorial</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Tutorials</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Shallower encoders: low-rank compression</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="shallower-encoders-low-rank-compression">
+<h1>Shallower encoders: low-rank compression<a class="headerlink" href="#shallower-encoders-low-rank-compression" title="Link to this heading">#</a></h1>
+<div class="hn-tut-header"><span class="hn-level hn-level--advanced">Advanced</span><span class="hn-tut-header__item"><i class="fa-regular fa-clock"></i> about 1 min</span><span class="hn-tut-header__spacer"></span><a class="hn-tut-btn" href="https://colab.research.google.com/github/yeray142/hanai/blob/master/docs/tutorials/low_rank_compression.ipynb" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> Run in Colab</a><a class="hn-tut-btn" href="low_rank_compression.ipynb" download><i class="fa-solid fa-download"></i> Download notebook</a><a class="hn-tut-btn" href="https://github.com/yeray142/hanai/blob/master/docs/tutorials/low_rank_compression.ipynb" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View on GitHub</a></div>
+<p>Exact image encodings are deep. FRQI on a 32x32 image needs hundreds of thousands of
+gates, almost all of them spent on multi-controlled rotations, and NEQR is deeper
+still. On real hardware every one of those gates adds noise.</p>
+<p><em>Schmidt Decomposition-Based Methods for Efficient Quantum Image Encoding</em>
+(<a class="reference external" href="https://arxiv.org/abs/2606.10874">arXiv:2606.10874</a>, 2026) observes that the states
+these encoders prepare are close to <strong>low rank</strong>: cut the qubits in two halves, take
+the singular value decomposition, and a handful of terms carry almost all of the
+state. Preparing only those terms (low-rank state preparation) cuts FRQI’s circuit
+depth by about 97% for a small loss in accuracy.</p>
+<p>In Hanai this is one argument on the encoders that support it:
+<a class="reference internal" href="../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder" title="hanai.encoders.FRQIEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">FRQIEncoder</span></code></a>, <a class="reference internal" href="../api/generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder" title="hanai.encoders.AmplitudeEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code></a>
+(QPIE) and <a class="reference internal" href="../api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder" title="hanai.encoders.NEQREncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">NEQREncoder</span></code></a>. In this tutorial you will</p>
+<ol class="arabic simple">
+<li><p>see why image states are low rank (their Schmidt spectrum),</p></li>
+<li><p>compress an encoder with <code class="docutils literal notranslate"><span class="pre">rank=</span></code> or <code class="docutils literal notranslate"><span class="pre">fidelity=</span></code> and read the image back,</p></li>
+<li><p>measure the depth versus accuracy trade-off with
+<a class="reference internal" href="../api/generated/hanai.resources.compression_tradeoff.html#hanai.resources.compression_tradeoff" title="hanai.resources.compression_tradeoff"><code class="xref py py-func docutils literal notranslate"><span class="pre">compression_tradeoff()</span></code></a>, and</p></li>
+<li><p>see where compression pays off: shallower circuits survive more noise.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmplitudeEncoder</span><span class="p">,</span> <span class="n">FRQIEncoder</span><span class="p">,</span> <span class="n">NEQREncoder</span><span class="p">,</span> <span class="n">low_rank_approximation</span><span class="p">,</span> <span class="n">state_to_image</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">compression_tradeoff</span><span class="p">,</span> <span class="n">encoder_resources</span><span class="p">,</span> <span class="n">tradeoff_table</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="a-test-image">
+<h2>A test image<a class="headerlink" href="#a-test-image" title="Link to this heading">#</a></h2>
+<p>A small synthetic “phantom”: a few overlapping ellipses, like the Shepp-Logan
+phantom used to test tomography. It has flat regions and sharp edges, so it is neither
+trivially low rank (like a gradient) nor noise.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">phantom</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span> <span class="p">:</span> <span class="mi">1</span> <span class="p">:</span> <span class="n">n</span> <span class="o">*</span> <span class="mi">1</span><span class="n">j</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span> <span class="p">:</span> <span class="mi">1</span> <span class="p">:</span> <span class="n">n</span> <span class="o">*</span> <span class="mi">1</span><span class="n">j</span><span class="p">]</span>
+    <span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+    <span class="n">ellipses</span> <span class="o">=</span> <span class="p">[</span>  <span class="c1"># centre x, centre y, half-axes a and b, angle, value added</span>
+        <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">,</span> <span class="mf">0.90</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">),</span>
+        <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.70</span><span class="p">,</span> <span class="mf">0.82</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">),</span>
+        <span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.30</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span>
+        <span class="p">(</span><span class="o">-</span><span class="mf">0.30</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.20</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">,</span> <span class="mf">0.12</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span>
+        <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">),</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">ellipses</span><span class="p">:</span>
+        <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+        <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">cx</span><span class="p">)</span> <span class="o">*</span> <span class="n">c</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">cy</span><span class="p">)</span> <span class="o">*</span> <span class="n">s</span><span class="p">,</span> <span class="o">-</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">cx</span><span class="p">)</span> <span class="o">*</span> <span class="n">s</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="n">cy</span><span class="p">)</span> <span class="o">*</span> <span class="n">c</span>
+        <span class="n">image</span><span class="p">[(</span><span class="n">u</span> <span class="o">/</span> <span class="n">a</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">v</span> <span class="o">/</span> <span class="n">b</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">phantom</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"32x32 phantom"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/c743885a7e34be2bc5c0ab06404ab4138457c3c75371c0c374265544e8bc3022.png" src="../_images/c743885a7e34be2bc5c0ab06404ab4138457c3c75371c0c374265544e8bc3022.png" />
+</div>
+</div>
+</section>
+<section id="why-image-states-are-low-rank">
+<h2>Why image states are low rank<a class="headerlink" href="#why-image-states-are-low-rank" title="Link to this heading">#</a></h2>
+<p>Split the wires of an encoding into a first part <span class="math notranslate nohighlight">\(A\)</span> and a second part <span class="math notranslate nohighlight">\(B\)</span>. The
+state is then a matrix with one row per basis state of <span class="math notranslate nohighlight">\(A\)</span> and one column per basis
+state of <span class="math notranslate nohighlight">\(B\)</span>, and its singular value decomposition is the <strong>Schmidt decomposition</strong></p>
+<div class="math notranslate nohighlight">
+\[|\psi\rangle = \sum_{i=1}^{R} \lambda_i\, |u_i\rangle_A |v_i\rangle_B ,
+\qquad \sum_i \lambda_i^2 = 1 .\]</div>
+<p>For FRQI on a <span class="math notranslate nohighlight">\(2^m \times 2^m\)</span> image, wire 0 is the colour qubit and the next <span class="math notranslate nohighlight">\(m\)</span>
+wires are the row bits, so the default cut (the first half of the wires, rounded up)
+puts the colour qubit and the rows in <span class="math notranslate nohighlight">\(A\)</span>, the columns in <span class="math notranslate nohighlight">\(B\)</span>. The matrix is then
+essentially the image itself, and natural images have quickly decaying singular
+values. Keeping the <span class="math notranslate nohighlight">\(r\)</span> largest terms gives the closest rank-<span class="math notranslate nohighlight">\(r\)</span> state, with fidelity
+<span class="math notranslate nohighlight">\(\sum_{i \le r} \lambda_i^2\)</span>.</p>
+<p>Every encoder that supports compression can show its spectrum with
+<a class="reference internal" href="../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.low_rank" title="hanai.encoders.FRQIEncoder.low_rank"><code class="xref py py-meth docutils literal notranslate"><span class="pre">low_rank()</span></code></a>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">encoders</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"FRQI"</span><span class="p">:</span> <span class="n">FRQIEncoder</span><span class="p">(),</span>
+    <span class="s2">"QPIE (amplitude)"</span><span class="p">:</span> <span class="n">AmplitudeEncoder</span><span class="p">(),</span>
+    <span class="s2">"NEQR (4 bits)"</span><span class="p">:</span> <span class="n">NEQREncoder</span><span class="p">(</span><span class="n">intensity_bits</span><span class="o">=</span><span class="mi">4</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">encoder</span> <span class="ow">in</span> <span class="n">encoders</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">approx</span> <span class="o">=</span> <span class="n">encoder</span><span class="o">.</span><span class="n">low_rank</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+    <span class="n">weights</span> <span class="o">=</span> <span class="n">approx</span><span class="o">.</span><span class="n">schmidt_coefficients</span><span class="o">**</span><span class="mi">2</span>
+    <span class="n">ranks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">weights</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax1</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="n">ranks</span><span class="p">,</span> <span class="n">weights</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ranks</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">weights</span><span class="p">),</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">17</span><span class="si">}</span><span class="s2"> wires=</span><span class="si">{</span><span class="n">encoder</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">  Schmidt rank </span><span class="si">{</span><span class="n">approx</span><span class="o">.</span><span class="n">schmidt_rank</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> of at most </span><span class="si">{</span><span class="n">approx</span><span class="o">.</span><span class="n">max_rank</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"term i"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="sa">r</span><span class="s2">"$\lambda_i^2$"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Schmidt spectrum"</span><span class="p">,</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="mf">1e-6</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"rank r"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"fidelity"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Fidelity kept by the first r terms"</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">))</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.99</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FRQI              wires=11  Schmidt rank  20 of at most 32
+QPIE (amplitude)  wires=10  Schmidt rank  18 of at most 32
+NEQR (4 bits)     wires=14  Schmidt rank  21 of at most 128
+</pre></div>
+</div>
+<img alt="../_images/2a2c29dd65e9fed52ff82ba9067320ca2b65668c1e0c7dcd9481071d3370111f.png" src="../_images/2a2c29dd65e9fed52ff82ba9067320ca2b65668c1e0c7dcd9481071d3370111f.png" />
+</div>
+</div>
+<p>The first term alone carries 86% of the FRQI state, and about ten terms reach 99%. The
+NEQR state is less compressible: its intensity register holds bits, and bit planes are
+rougher than the image itself.</p>
+</section>
+<section id="compressing-an-encoder">
+<h2>Compressing an encoder<a class="headerlink" href="#compressing-an-encoder" title="Link to this heading">#</a></h2>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">rank=</span></code> to keep at most that many terms. Nothing else changes: the encoder needs
+the same wires, and <a class="reference internal" href="../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.measure" title="hanai.encoders.FRQIEncoder.measure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">measure()</span></code></a> and
+<a class="reference internal" href="../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.decode" title="hanai.encoders.FRQIEncoder.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a> read the image back as before.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">encoder</span> <span class="o">=</span> <span class="n">FRQIEncoder</span><span class="p">(</span><span class="n">rank</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">wires</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">circuit</span><span class="p">():</span>
+    <span class="n">encoder</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">encoder</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span>
+
+
+<span class="n">restored</span> <span class="o">=</span> <span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">circuit</span><span class="p">(),</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"fidelity with the exact FRQI state:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">low_rank</span><span class="p">(</span><span class="n">image</span><span class="p">)</span><span class="o">.</span><span class="n">fidelity</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean squared pixel error:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">restored</span> <span class="o">-</span> <span class="n">image</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)),</span> <span class="mi">5</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fidelity with the exact FRQI state: 0.95
+mean squared pixel error: 0.02094
+</pre></div>
+</div>
+</div>
+</div>
+<p>Under the hood the encoder computes the exact state classically
+(<a class="reference internal" href="../api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.target_state" title="hanai.encoders.FRQIEncoder.target_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">target_state()</span></code></a>), truncates its Schmidt decomposition
+(<a class="reference internal" href="../api/generated/hanai.encoders.low_rank_approximation.html#hanai.encoders.low_rank_approximation" title="hanai.encoders.low_rank_approximation"><code class="xref py py-func docutils literal notranslate"><span class="pre">low_rank_approximation()</span></code></a>) and prepares the result with
+<a class="reference internal" href="../api/generated/hanai.encoders.low_rank_state_preparation.html#hanai.encoders.low_rank_state_preparation" title="hanai.encoders.low_rank_state_preparation"><code class="xref py py-func docutils literal notranslate"><span class="pre">low_rank_state_preparation()</span></code></a>:</p>
+<ol class="arabic simple">
+<li><p>prepare <span class="math notranslate nohighlight">\(\sum_i \lambda_i |i\rangle\)</span> on <span class="math notranslate nohighlight">\(\lceil \log_2 r \rceil\)</span> qubits of <span class="math notranslate nohighlight">\(A\)</span>,</p></li>
+<li><p>copy those qubits onto <span class="math notranslate nohighlight">\(B\)</span> with one CNOT each, giving
+<span class="math notranslate nohighlight">\(\sum_i \lambda_i |i\rangle_A |i\rangle_B\)</span>,</p></li>
+<li><p>rotate each side, <span class="math notranslate nohighlight">\(|i\rangle_A \mapsto |u_i\rangle\)</span> and
+<span class="math notranslate nohighlight">\(|i\rangle_B \mapsto |v_i\rangle\)</span>, with Householder reflections (cost linear in
+<span class="math notranslate nohighlight">\(r\)</span>) or a general unitary, whichever needs fewer CNOTs.</p></li>
+</ol>
+<p>Rank 1 is a product state: two independent state preparations and no entangling gate
+between <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p>Here is the image at increasing rank. Instead of a QNode per rank, the cell decodes
+each approximate state directly with <a class="reference internal" href="../api/generated/hanai.encoders.state_to_image.html#hanai.encoders.state_to_image" title="hanai.encoders.state_to_image"><code class="xref py py-func docutils literal notranslate"><span class="pre">state_to_image()</span></code></a>:</p>
+<div class="cell tag_thumbnail docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">exact</span> <span class="o">=</span> <span class="n">FRQIEncoder</span><span class="p">()</span>
+<span class="n">ranks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ranks</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">ranks</span><span class="p">):</span>
+    <span class="n">approx</span> <span class="o">=</span> <span class="n">exact</span><span class="o">.</span><span class="n">compress</span><span class="p">(</span><span class="n">rank</span><span class="o">=</span><span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">low_rank</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">state_to_image</span><span class="p">(</span><span class="n">exact</span><span class="p">,</span> <span class="n">approx</span><span class="o">.</span><span class="n">state</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"rank </span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="se">\n</span><span class="s2">fidelity </span><span class="si">{</span><span class="n">approx</span><span class="o">.</span><span class="n">fidelity</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"exact</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/71603147b296549c7def6bb612cdd6b4eadc23bef9f263f040d045cde7d96005.png" src="../_images/71603147b296549c7def6bb612cdd6b4eadc23bef9f263f040d045cde7d96005.png" />
+</div>
+</div>
+<p>To ask for an accuracy instead of a rank, pass <code class="docutils literal notranslate"><span class="pre">fidelity=</span></code>: the encoder keeps the
+fewest terms that reach it.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">target</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">):</span>
+    <span class="n">approx</span> <span class="o">=</span> <span class="n">FRQIEncoder</span><span class="p">(</span><span class="n">fidelity</span><span class="o">=</span><span class="n">target</span><span class="p">)</span><span class="o">.</span><span class="n">low_rank</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fidelity &gt;= </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">: rank </span><span class="si">{</span><span class="n">approx</span><span class="o">.</span><span class="n">rank</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> (fidelity </span><span class="si">{</span><span class="n">approx</span><span class="o">.</span><span class="n">fidelity</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>fidelity &gt;= 0.9: rank  2 (fidelity 0.9109)
+fidelity &gt;= 0.99: rank  9 (fidelity 0.9944)
+fidelity &gt;= 0.999: rank 13 (fidelity 0.9992)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="the-depth-versus-accuracy-trade-off">
+<h2>The depth versus accuracy trade-off<a class="headerlink" href="#the-depth-versus-accuracy-trade-off" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/hanai.resources.compression_tradeoff.html#hanai.resources.compression_tradeoff" title="hanai.resources.compression_tradeoff"><code class="xref py py-func docutils literal notranslate"><span class="pre">compression_tradeoff()</span></code></a> sweeps the rank and, for each one,
+counts the decomposed circuit (single-qubit gates plus CNOT, as everywhere in
+<a class="reference internal" href="../api/resources.html#module-hanai.resources" title="hanai.resources"><code class="xref py py-mod docutils literal notranslate"><span class="pre">hanai.resources</span></code></a>) and decodes the approximate state. The first row is the exact
+encoder; <a class="reference internal" href="../api/generated/hanai.resources.tradeoff_table.html#hanai.resources.tradeoff_table" title="hanai.resources.tradeoff_table"><code class="xref py py-func docutils literal notranslate"><span class="pre">tradeoff_table()</span></code></a> formats the result.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">frqi_points</span> <span class="o">=</span> <span class="n">compression_tradeoff</span><span class="p">(</span><span class="n">FRQIEncoder</span><span class="p">(),</span> <span class="n">image</span><span class="p">,</span> <span class="n">ranks</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tradeoff_table</span><span class="p">(</span><span class="n">frqi_points</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>| Rank  | Fidelity | MSE      | PSNR (dB) | Depth  | 2-qubit gates | Depth saved |
+|-------|----------|----------|-----------|--------|---------------|-------------|
+| exact | 1.0000   | 0.00e+00 | inf       | 484356 | 294912        | -           |
+| 1     | 0.8566   | 6.39e-02 | 11.9      | 197    | 184           | 99.96%      |
+| 2     | 0.9109   | 3.89e-02 | 14.1      | 1208   | 973           | 99.75%      |
+| 4     | 0.9500   | 2.09e-02 | 16.8      | 2519   | 1939          | 99.48%      |
+| 8     | 0.9888   | 4.05e-03 | 23.9      | 5297   | 2745          | 98.91%      |
+| 16    | 0.9999   | 3.23e-05 | 44.9      | 5314   | 2754          | 98.90%      |
+</pre></div>
+</div>
+</div>
+</div>
+<p>Rank 8 keeps the image within an MSE of about 0.004 (a PSNR of about 24 dB) with
+roughly 99% less depth, and rank 16 is visually exact. The same sweep for QPIE and NEQR (NEQR on a 16x16 image with 4-bit
+intensities, as counting its exact circuit is slow):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">qpie_points</span> <span class="o">=</span> <span class="n">compression_tradeoff</span><span class="p">(</span>
+    <span class="n">AmplitudeEncoder</span><span class="p">(),</span> <span class="n">image</span><span class="p">,</span> <span class="n">ranks</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">],</span> <span class="n">decode_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s2">"norm"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">image</span><span class="p">)}</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"QPIE, 32x32</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">tradeoff_table</span><span class="p">(</span><span class="n">qpie_points</span><span class="p">))</span>
+
+<span class="n">small</span> <span class="o">=</span> <span class="n">phantom</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+<span class="n">neqr_points</span> <span class="o">=</span> <span class="n">compression_tradeoff</span><span class="p">(</span><span class="n">NEQREncoder</span><span class="p">(</span><span class="n">intensity_bits</span><span class="o">=</span><span class="mi">4</span><span class="p">),</span> <span class="n">small</span><span class="p">,</span> <span class="n">ranks</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NEQR (4 bits), 16x16</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">tradeoff_table</span><span class="p">(</span><span class="n">neqr_points</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>QPIE, 32x32
+| Rank  | Fidelity | MSE      | PSNR (dB) | Depth | 2-qubit gates | Depth saved |
+|-------|----------|----------|-----------|-------|---------------|-------------|
+| exact | 1.0000   | 0.00e+00 | inf       | 1995  | 1022          | -           |
+| 1     | 0.6927   | 4.36e-02 | 13.6      | 57    | 60            | 97.14%      |
+| 2     | 0.7671   | 3.22e-02 | 14.9      | 656   | 657           | 67.12%      |
+| 4     | 0.8788   | 1.62e-02 | 17.9      | 1282  | 1059          | 35.74%      |
+| 8     | 0.9820   | 2.35e-03 | 26.3      | 1288  | 1065          | 35.44%      |
+| 16    | 0.9999   | 6.95e-06 | 51.6      | 1304  | 1074          | 34.64%      |
+NEQR (4 bits), 16x16
+| Rank  | Fidelity | MSE      | PSNR (dB) | Depth  | 2-qubit gates | Depth saved |
+|-------|----------|----------|-----------|--------|---------------|-------------|
+| exact | 1.0000   | 0.00e+00 | inf       | 329515 | 202460        | -           |
+| 1     | 0.4800   | 7.94e-02 | 11.0      | 236    | 248           | 99.93%      |
+| 2     | 0.6881   | 6.73e-02 | 11.7      | 1340   | 1285          | 99.59%      |
+| 4     | 0.8369   | 3.73e-02 | 14.3      | 2655   | 2696          | 99.19%      |
+| 8     | 0.9624   | 1.25e-03 | 29.0      | 5311   | 4424          | 98.39%      |
+| 12    | 1.0000   | 0.00e+00 | inf       | 5328   | 4434          | 98.38%      |
+</pre></div>
+</div>
+</div>
+</div>
+<p>The three encoders behave very differently, as in the paper:</p>
+<ul class="simple">
+<li><p><strong>FRQI</strong> gains the most. Its exact circuit is one multi-controlled rotation per
+pixel, and the compressed circuit does not depend on the number of pixels at all.</p></li>
+<li><p><strong>QPIE</strong> is already prepared efficiently (a Mottonen state preparation), so low
+ranks save depth but the gain shrinks as the rank grows.</p></li>
+<li><p><strong>NEQR</strong> is deep and saves a lot of depth, but its state needs a higher rank
+(fidelity 0.48 at rank 1). Decoding takes the most likely grey level of each
+pixel, so most pixels are already right at rank 8 (fidelity 0.96), and the full
+Schmidt rank (12 here) decodes exactly.</p></li>
+</ul>
+<p>Plotted together, error against depth:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.5</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">points</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"FRQI 32x32"</span><span class="p">,</span> <span class="n">frqi_points</span><span class="p">),</span> <span class="p">(</span><span class="s2">"QPIE 32x32"</span><span class="p">,</span> <span class="n">qpie_points</span><span class="p">),</span> <span class="p">(</span><span class="s2">"NEQR 16x16"</span><span class="p">,</span> <span class="n">neqr_points</span><span class="p">)]:</span>
+    <span class="n">compressed</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">points</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">rank</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">depth</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">compressed</span><span class="p">]</span>
+    <span class="n">mse</span> <span class="o">=</span> <span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">mse</span><span class="p">,</span> <span class="mf">1e-7</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">compressed</span><span class="p">]</span>
+    <span class="n">line</span><span class="p">,</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="n">mse</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">points</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">depth</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">line</span><span class="o">.</span><span class="n">get_color</span><span class="p">(),</span> <span class="n">ls</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">compressed</span><span class="p">,</span> <span class="n">depth</span><span class="p">,</span> <span class="n">mse</span><span class="p">):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">"r=</span><span class="si">{</span><span class="n">p</span><span class="o">.</span><span class="n">rank</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">m</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"circuit depth (dashed: exact encoder)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"MSE of the decoded image"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/d17189fcc96d9aac202ff479edac7881c1cb36ebb9d491ec800fff306f6d21a3.png" src="../_images/d17189fcc96d9aac202ff479edac7881c1cb36ebb9d491ec800fff306f6d21a3.png" />
+</div>
+</div>
+</section>
+<section id="where-it-pays-off-noise">
+<h2>Where it pays off: noise<a class="headerlink" href="#where-it-pays-off-noise" title="Link to this heading">#</a></h2>
+<p>Compression trades a little accuracy that you choose for a lot of depth. On noisy
+hardware, depth costs accuracy too, and usually much more. A simple way to see it is
+a global depolarising model: each CNOT keeps the state with probability <span class="math notranslate nohighlight">\(1 - p\)</span>, so a
+circuit with <span class="math notranslate nohighlight">\(G\)</span> CNOTs prepares
+<span class="math notranslate nohighlight">\(\rho = F\,|\psi\rangle\langle\psi| + (1 - F)\, I/d\)</span> with <span class="math notranslate nohighlight">\(F = (1-p)^G\)</span>. It is a
+crude model (real noise is not uniform), but it shows the trend.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">noisy_mse</span><span class="p">(</span><span class="n">encoder</span><span class="p">,</span> <span class="n">approx_state</span><span class="p">,</span> <span class="n">cnots</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="c1"># Decode the global-depolarising mixture of the prepared state, compared with the image.</span>
+    <span class="n">fidelity</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">**</span> <span class="n">cnots</span>
+    <span class="n">probs</span> <span class="o">=</span> <span class="n">fidelity</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">approx_state</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">fidelity</span><span class="p">)</span> <span class="o">/</span> <span class="n">approx_state</span><span class="o">.</span><span class="n">size</span>
+    <span class="n">decoded</span> <span class="o">=</span> <span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">probs</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">decoded</span> <span class="o">-</span> <span class="n">image</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+
+
+<span class="n">error_rates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.5</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">frqi_points</span><span class="p">:</span>
+    <span class="n">approx_state</span> <span class="o">=</span> <span class="n">exact</span><span class="o">.</span><span class="n">target_state</span><span class="p">(</span><span class="n">image</span><span class="p">)</span> <span class="k">if</span> <span class="n">point</span><span class="o">.</span><span class="n">rank</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">exact</span><span class="o">.</span><span class="n">compress</span><span class="p">(</span><span class="n">rank</span><span class="o">=</span><span class="n">point</span><span class="o">.</span><span class="n">rank</span><span class="p">)</span><span class="o">.</span><span class="n">low_rank</span><span class="p">(</span><span class="n">image</span><span class="p">)</span><span class="o">.</span><span class="n">state</span>
+    <span class="n">errors</span> <span class="o">=</span> <span class="p">[</span><span class="n">noisy_mse</span><span class="p">(</span><span class="n">exact</span><span class="p">,</span> <span class="n">approx_state</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">two_qubit_gates</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">error_rates</span><span class="p">]</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="s2">"exact"</span> <span class="k">if</span> <span class="n">point</span><span class="o">.</span><span class="n">rank</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"rank </span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">rank</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">error_rates</span><span class="p">,</span> <span class="n">errors</span><span class="p">,</span> <span class="s2">"o-"</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">point</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">two_qubit_gates</span><span class="si">}</span><span class="s2"> CNOTs)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"error per CNOT, p"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"MSE of the decoded image"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"FRQI 32x32 under depolarising noise"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/42a751fddc184da4b721edd666e63c9b829922d6e91d8b8735ad072efbaae7f5.png" src="../_images/42a751fddc184da4b721edd666e63c9b829922d6e91d8b8735ad072efbaae7f5.png" />
+</div>
+</div>
+<p>Even at an error rate of <span class="math notranslate nohighlight">\(10^{-6}\)</span> per CNOT, far better than today’s hardware, the
+exact encoding’s 300,000 CNOTs cost more accuracy than truncating to rank 16, and by
+<span class="math notranslate nohighlight">\(10^{-5}\)</span> its image is washed out. The compressed circuits keep the image readable
+down to about <span class="math notranslate nohighlight">\(10^{-4}\)</span>. As the noise grows, the best rank falls: the fewer gates,
+the more gracefully the image degrades, and rank 1 is the last one standing.</p>
+</section>
+<section id="choosing-the-cut">
+<h2>Choosing the cut<a class="headerlink" href="#choosing-the-cut" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">split=</span></code> argument sets how many wires (from <code class="docutils literal notranslate"><span class="pre">wires[0]</span></code>) go into part <span class="math notranslate nohighlight">\(A\)</span>. The
+default, half the wires rounded up, is the row/column cut for FRQI on square images.
+Other cuts change the spectrum:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">split</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">FRQIEncoder</span><span class="p">()</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)):</span>
+    <span class="n">approx</span> <span class="o">=</span> <span class="n">FRQIEncoder</span><span class="p">(</span><span class="n">fidelity</span><span class="o">=</span><span class="mf">0.99</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="n">split</span><span class="p">)</span><span class="o">.</span><span class="n">low_rank</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"split=</span><span class="si">{</span><span class="n">split</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">: rank </span><span class="si">{</span><span class="n">approx</span><span class="o">.</span><span class="n">rank</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> of at most </span><span class="si">{</span><span class="n">approx</span><span class="o">.</span><span class="n">max_rank</span><span class="si">:</span><span class="s2">3</span><span class="si">}</span><span class="s2"> for fidelity 0.99"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>split= 1: rank   2 of at most   2 for fidelity 0.99
+split= 2: rank   3 of at most   4 for fidelity 0.99
+split= 3: rank   5 of at most   8 for fidelity 0.99
+split= 4: rank   8 of at most  16 for fidelity 0.99
+split= 5: rank  10 of at most  32 for fidelity 0.99
+split= 6: rank   9 of at most  32 for fidelity 0.99
+split= 7: rank  10 of at most  16 for fidelity 0.99
+split= 8: rank   6 of at most   8 for fidelity 0.99
+split= 9: rank   3 of at most   4 for fidelity 0.99
+split=10: rank   2 of at most   2 for fidelity 0.99
+</pre></div>
+</div>
+</div>
+</div>
+<p>A lopsided cut needs few terms only because one side is tiny; the other side then
+needs an isometry on almost every wire, which costs far more CNOTs. The balanced
+default keeps both isometries small, so leave <code class="docutils literal notranslate"><span class="pre">split</span></code> alone unless your wire layout
+puts related qubits elsewhere.</p>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">FRQIEncoder(rank=r)</span></code>, <code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder(rank=r)</span></code> and <code class="docutils literal notranslate"><span class="pre">NEQREncoder(q,</span> <span class="pre">rank=r)</span></code>
+prepare the closest rank-<span class="math notranslate nohighlight">\(r\)</span> state; <code class="docutils literal notranslate"><span class="pre">fidelity=</span></code> picks the rank for you, and
+<code class="docutils literal notranslate"><span class="pre">encoder.compress(rank=r)</span></code> makes a compressed copy of an existing encoder.</p></li>
+<li><p>The wires, <code class="docutils literal notranslate"><span class="pre">measure</span></code> and <code class="docutils literal notranslate"><span class="pre">decode</span></code> stay the same, so a compressed encoder drops into
+any circuit that used the exact one.</p></li>
+<li><p><a class="reference internal" href="../api/generated/hanai.resources.compression_tradeoff.html#hanai.resources.compression_tradeoff" title="hanai.resources.compression_tradeoff"><code class="xref py py-func docutils literal notranslate"><span class="pre">compression_tradeoff()</span></code></a> and
+<a class="reference internal" href="../api/generated/hanai.resources.tradeoff_table.html#hanai.resources.tradeoff_table" title="hanai.resources.tradeoff_table"><code class="xref py py-func docutils literal notranslate"><span class="pre">tradeoff_table()</span></code></a> show depth, gates, fidelity, MSE and PSNR per
+rank.</p></li>
+<li><p><strong>Advantages:</strong> FRQI depth falls by 95 to 99% at ranks that keep the image
+recognisable; the circuit size no longer grows with the number of pixels; and the
+shallower circuit is far more robust to gate noise.</p></li>
+<li><p><strong>Costs:</strong> the circuit is computed classically from an SVD of the full state, which
+needs memory for <span class="math notranslate nohighlight">\(2^n\)</span> amplitudes, so this is for images you can hold on a classical
+computer. A compressed encoder is not differentiable with respect to the pixels and
+cannot batch, and the image is approximate unless you keep the full Schmidt rank.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="resource_estimation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Choosing an encoder: resource estimation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="contributing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Adding a tutorial</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-test-image">A test image</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-image-states-are-low-rank">Why image states are low rank</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compressing-an-encoder">Compressing an encoder</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-depth-versus-accuracy-trade-off">The depth versus accuracy trade-off</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-it-pays-off-noise">Where it pays off: noise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-the-cut">Choosing the cut</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/yeray142/hanai/edit/master/docs/tutorials/low_rank_compression.ipynb">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/tutorials/low_rank_compression.ipynb.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, yeray142.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

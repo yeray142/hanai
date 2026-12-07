@@ -1,0 +1,6 @@
+﻿low\_rank\_approximation
+========================
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: low_rank_approximation

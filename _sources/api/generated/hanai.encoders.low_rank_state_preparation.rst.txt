@@ -1,0 +1,6 @@
+﻿low\_rank\_state\_preparation
+=============================
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: low_rank_state_preparation

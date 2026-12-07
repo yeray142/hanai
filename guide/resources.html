@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Resource counts &#8212; Hanai 0.1.0</title>
+    <title>Resource counts &#8212; Hanai 0.1.1</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -824,9 +824,107 @@ puts the coordinates in angles, so every pixel costs two controlled rotations.</
 <li><p><strong>Angle encoding</strong> has depth 1 but needs one qubit per pixel, so it only fits small
 patches, as in <a class="reference internal" href="../api/generated/hanai.layers.QuanvolutionalLayer.html#hanai.layers.QuanvolutionalLayer" title="hanai.layers.QuanvolutionalLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a>.</p></li>
 </ul>
+</section>
+<section id="low-rank-encoders">
+<h2>Low-rank encoders<a class="headerlink" href="#low-rank-encoders" title="Link to this heading">#</a></h2>
+<p>FRQI, NEQR and amplitude (QPIE) encoders can prepare a low-rank Schmidt approximation
+of their state instead of the exact one (<a class="reference internal" href="encoders.html#low-rank-encoders"><span class="std std-ref">Low-rank compression (FRQI, NEQR, QPIE)</span></a>). The cost of the
+compressed circuit depends on the rank and the number of qubits, not on the number
+of pixels. On the same typical 8x8 image as above:</p>
+<!-- resource-table:low-rank-8x8 -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Encoder</p></th>
+<th class="head"><p>Qubits</p></th>
+<th class="head"><p>Depth</p></th>
+<th class="head"><p>Gates</p></th>
+<th class="head"><p>2-qubit gates</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FRQIEncoder()</span></code></p></td>
+<td><p>7</p></td>
+<td><p>9796</p></td>
+<td><p>16518</p></td>
+<td><p>6144</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FRQIEncoder(rank=1)</span></code></p></td>
+<td><p>7</p></td>
+<td><p>40</p></td>
+<td><p>62</p></td>
+<td><p>40</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FRQIEncoder(rank=2)</span></code></p></td>
+<td><p>7</p></td>
+<td><p>301</p></td>
+<td><p>548</p></td>
+<td><p>143</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FRQIEncoder(rank=4)</span></code></p></td>
+<td><p>7</p></td>
+<td><p>291</p></td>
+<td><p>539</p></td>
+<td><p>144</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NEQREncoder(2)</span></code></p></td>
+<td><p>8</p></td>
+<td><p>34394</p></td>
+<td><p>53450</p></td>
+<td><p>20088</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NEQREncoder(2,</span> <span class="pre">rank=2)</span></code></p></td>
+<td><p>8</p></td>
+<td><p>299</p></td>
+<td><p>877</p></td>
+<td><p>236</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NEQREncoder(2,</span> <span class="pre">rank=4)</span></code></p></td>
+<td><p>8</p></td>
+<td><p>298</p></td>
+<td><p>885</p></td>
+<td><p>241</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder()</span></code></p></td>
+<td><p>6</p></td>
+<td><p>120</p></td>
+<td><p>125</p></td>
+<td><p>62</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder(rank=2)</span></code></p></td>
+<td><p>6</p></td>
+<td><p>62</p></td>
+<td><p>190</p></td>
+<td><p>45</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- /resource-table:low-rank-8x8 -->
+<p>A random image like this one is a hard case for accuracy (its Schmidt spectrum is
+flat), so the counts say what a rank costs, not what it is worth. To see both,
+<a class="reference internal" href="../api/generated/hanai.resources.compression_tradeoff.html#hanai.resources.compression_tradeoff" title="hanai.resources.compression_tradeoff"><code class="xref py py-func docutils literal notranslate"><span class="pre">compression_tradeoff()</span></code></a> sweeps the rank on your image and
+reports fidelity, decoded error and resources together;
+<a class="reference internal" href="../api/generated/hanai.resources.tradeoff_table.html#hanai.resources.tradeoff_table" title="hanai.resources.tradeoff_table"><code class="xref py py-func docutils literal notranslate"><span class="pre">tradeoff_table()</span></code></a> formats it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">FRQIEncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">compression_tradeoff</span><span class="p">,</span> <span class="n">tradeoff_table</span>
+
+<span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">:</span><span class="mi">8</span><span class="n">j</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">1</span><span class="p">:</span><span class="mi">8</span><span class="n">j</span><span class="p">]</span>
+<span class="n">image</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="mf">0.4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">y</span><span class="p">)</span>   <span class="c1"># a smooth 8x8 image</span>
+
+<span class="n">points</span> <span class="o">=</span> <span class="n">compression_tradeoff</span><span class="p">(</span><span class="n">FRQIEncoder</span><span class="p">(),</span> <span class="n">image</span><span class="p">,</span> <span class="n">ranks</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tradeoff_table</span><span class="p">(</span><span class="n">points</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">points</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">depth</span> <span class="o">&lt;</span> <span class="n">points</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">depth</span>  <span class="c1"># rank 1 vs exact</span>
+</pre></div>
+</div>
+<p>Each row is a <a class="reference internal" href="../api/generated/hanai.resources.CompressionPoint.html#hanai.resources.CompressionPoint" title="hanai.resources.CompressionPoint"><code class="xref py py-class docutils literal notranslate"><span class="pre">CompressionPoint</span></code></a> with <code class="docutils literal notranslate"><span class="pre">rank</span></code>, <code class="docutils literal notranslate"><span class="pre">fidelity</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mse</span></code>, <code class="docutils literal notranslate"><span class="pre">psnr</span></code> and the <code class="docutils literal notranslate"><span class="pre">resources</span></code> of the circuit; the first row is the exact
+encoder. The <a class="reference internal" href="../tutorials/low_rank_compression.html"><span class="doc">Shallower encoders: low-rank compression</span></a> tutorial runs this sweep on a
+32x32 image and adds a noise model.</p>
 <p>These counts use PennyLane’s default decompositions. They are a reproducible baseline
 for comparing representations, not the best compilation possible: a compiler with
-ancilla qubits or a native multi-controlled gate can do much better on FRQI and NEQR.</p>
+ancilla qubits or a native multi-controlled gate can do much better on FRQI and NEQR,
+and so can low-rank compression, if an approximate image is acceptable.</p>
 </section>
 </section>
 
@@ -884,6 +982,7 @@ ancilla qubits or a native multi-controlled gate can do much better on FRQI and 
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#counting-any-circuit">Counting any circuit</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-encoders">Comparing encoders</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#low-rank-encoders">Low-rank encoders</a></li>
 </ul>
   </nav></div>
 

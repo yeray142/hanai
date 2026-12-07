@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hanai.encoders.low_rank &#8212; Hanai 0.1.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7d4c4cad" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=a58bc63e"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/gallery.js?v=ede0f0aa"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hanai/encoders/low_rank';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../../_static/logo-mark.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-mark.svg" class="logo__image only-light" alt="Hanai: quantum computer vision"/>
+    <img src="../../../_static/logo-mark.svg" class="logo__image only-dark pst-js-only" alt="Hanai: quantum computer vision"/>
+  
+  
+    <p class="title logo__title">Hanai</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">hanai.encoders.low_rank</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for hanai.encoders.low_rank</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Low-rank (Schmidt-decomposition) compression of encoding states.</span>
+
+<span class="sd">Implements the approach of *Schmidt Decomposition-Based Methods for Efficient Quantum</span>
+<span class="sd">Image Encoding* (arXiv:2606.10874, 2026), which applies low-rank state preparation</span>
+<span class="sd">(Araujo et al., 2023) to the FRQI, QPIE and NEQR image states.</span>
+
+<span class="sd">The idea: split the encoder's wires in two parts ``A`` and ``B``. The encoded state</span>
+<span class="sd">is then a matrix ``M`` (rows indexed by ``A``, columns by ``B``), and its singular</span>
+<span class="sd">value decomposition is the Schmidt decomposition</span>
+
+<span class="sd">.. math::</span>
+
+<span class="sd">	|\\psi\\rangle = \\sum_{i=1}^{R} \\lambda_i |u_i\\rangle_A |v_i\\rangle_B .</span>
+
+<span class="sd">Keeping only the ``r`` largest Schmidt coefficients and renormalising gives the</span>
+<span class="sd">closest rank-``r`` state, with fidelity</span>
+<span class="sd">:math:`|\\langle\\psi|\\psi_r\\rangle|^2 = \\sum_{i\\le r} \\lambda_i^2`. Images are</span>
+<span class="sd">smooth, so most of the weight sits in a few coefficients, and the rank-``r`` state is</span>
+<span class="sd">prepared with a circuit whose size depends on ``r`` instead of on the number of</span>
+<span class="sd">pixels:</span>
+
+<span class="sd">1. prepare :math:`\\sum_i \\lambda_i |i\\rangle` on :math:`k = \\lceil\\log_2 r\\rceil`</span>
+<span class="sd">   qubits of ``A`` (Mottonen state preparation),</span>
+<span class="sd">2. copy those ``k`` qubits onto ``k`` qubits of ``B`` with ``k`` CNOTs, giving</span>
+<span class="sd">   :math:`\\sum_i \\lambda_i |i\\rangle_A |i\\rangle_B`,</span>
+<span class="sd">3. apply an isometry on each side that maps :math:`|i\\rangle` to :math:`|u_i\\rangle`</span>
+<span class="sd">   (on ``A``) and to :math:`|v_i\\rangle` (on ``B``).</span>
+
+<span class="sd">Step 3 uses whichever construction has fewer CNOTs: ``r`` Householder reflections,</span>
+<span class="sd">each built from two state preparations (cost grows linearly with ``r``), or a general</span>
+<span class="sd">unitary (``qml.QubitUnitary``, decomposed by the quantum Shannon decomposition, cost</span>
+<span class="sd">fixed by the number of qubits). Rank 1 is a product state and needs no entangling</span>
+<span class="sd">gates between ``A`` and ``B`` at all.</span>
+
+<span class="sd">Encoders that support compression (:class:`~hanai.encoders.FRQIEncoder`,</span>
+<span class="sd">:class:`~hanai.encoders.AmplitudeEncoder` (QPIE) and :class:`~hanai.encoders.NEQREncoder`)</span>
+<span class="sd">take ``rank=``, ``fidelity=`` and ``split=`` arguments and use</span>
+<span class="sd">:func:`low_rank_state_preparation` when one of them is set.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+
+<span class="c1">#: Schmidt coefficients below this are treated as zero.</span>
+<span class="n">_TOL</span> <span class="o">=</span> <span class="mf">1e-10</span>
+
+<span class="n">_METHODS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"householder"</span><span class="p">,</span> <span class="s2">"unitary"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="LowRankApproximation">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LowRankApproximation</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""A rank-``r`` Schmidt approximation of a state, as :func:`low_rank_approximation`</span>
+<span class="sd">	returns it.</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; import numpy as np</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.encoders import low_rank_approximation</span>
+<span class="sd">		&gt;&gt;&gt; state = np.kron([0.6, 0.8], [1.0, 0.0])  # a product state</span>
+<span class="sd">		&gt;&gt;&gt; approx = low_rank_approximation(state, split=1, rank=1)</span>
+<span class="sd">		&gt;&gt;&gt; approx.rank, approx.schmidt_rank, round(approx.fidelity, 6)</span>
+<span class="sd">		(1, 1, 1.0)</span>
+<span class="sd">	"""</span>
+
+	<span class="c1">#: Number of Schmidt terms kept.</span>
+	<span class="n">rank</span><span class="p">:</span> <span class="nb">int</span>
+	<span class="c1">#: Schmidt rank of the exact state: the number of non-zero coefficients.</span>
+	<span class="n">schmidt_rank</span><span class="p">:</span> <span class="nb">int</span>
+	<span class="c1">#: Largest rank possible for this split: ``min(2**split, 2**(n - split))``.</span>
+	<span class="n">max_rank</span><span class="p">:</span> <span class="nb">int</span>
+	<span class="c1">#: Number of wires in part ``A`` (the first ``split`` wires).</span>
+	<span class="n">split</span><span class="p">:</span> <span class="nb">int</span>
+	<span class="c1">#: Overlap :math:`|\langle\psi|\psi_r\rangle|^2`, the sum of the kept squared</span>
+	<span class="c1">#: coefficients.</span>
+	<span class="n">fidelity</span><span class="p">:</span> <span class="nb">float</span>
+	<span class="c1">#: Every Schmidt coefficient of the exact state, largest first.</span>
+	<span class="n">schmidt_coefficients</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+	<span class="c1">#: The normalised rank-``r`` state, in the same wire order as the input state.</span>
+	<span class="n">state</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+	<span class="c1">#: ``2**split x r`` matrix whose columns are the kept vectors :math:`|u_i\rangle`.</span>
+	<span class="n">left</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+	<span class="c1">#: ``2**(n - split) x r`` matrix whose columns are the kept vectors :math:`|v_i\rangle`.</span>
+	<span class="n">right</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+
+	<span class="nd">@property</span>
+	<span class="k">def</span><span class="w"> </span><span class="nf">truncation_error</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""``1 - fidelity``: the weight of the discarded coefficients."""</span>
+		<span class="k">return</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">fidelity</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_default_split</span><span class="p">(</span><span class="n">num_wires</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+	<span class="k">return</span> <span class="p">(</span><span class="n">num_wires</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_options</span><span class="p">(</span><span class="n">rank</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">fidelity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">split</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+	<span class="k">if</span> <span class="n">rank</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">fidelity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Pass either rank or fidelity, not both."</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">rank</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="n">rank</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">):</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"rank must be a positive integer."</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">fidelity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="mf">0.0</span> <span class="o">&lt;</span> <span class="nb">float</span><span class="p">(</span><span class="n">fidelity</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">):</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"fidelity must be in (0, 1]."</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">split</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">))</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">split</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="n">split</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">):</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"split must be a positive integer."</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="low_rank_approximation">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.low_rank_approximation.html#hanai.encoders.low_rank_approximation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">low_rank_approximation</span><span class="p">(</span>
+	<span class="n">state</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+	<span class="n">split</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+	<span class="o">*</span><span class="p">,</span>
+	<span class="n">rank</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+	<span class="n">fidelity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LowRankApproximation</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Truncate the Schmidt decomposition of ``state`` across a cut of its wires.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		state: A statevector of ``2**n`` amplitudes (``n &gt;= 2``), real or complex. It is</span>
+<span class="sd">			normalised first.</span>
+<span class="sd">		split: Number of wires in part ``A``: the first ``split`` wires of the state, in</span>
+<span class="sd">			PennyLane's big-endian order. Defaults to ``ceil(n / 2)``.</span>
+<span class="sd">		rank: Keep at most this many Schmidt terms. It is capped at the Schmidt rank of</span>
+<span class="sd">			the state, so a rank larger than needed gives the exact state.</span>
+<span class="sd">		fidelity: Instead of ``rank``, keep the fewest terms whose fidelity with the</span>
+<span class="sd">			exact state is at least this value (in ``(0, 1]``).</span>
+
+<span class="sd">	Returns:</span>
+<span class="sd">		The :class:`LowRankApproximation`. With neither ``rank`` nor ``fidelity`` every</span>
+<span class="sd">		non-zero term is kept.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If the state's length is not a power of two of at least 4, the</span>
+<span class="sd">			split leaves a part empty, or the options are invalid.</span>
+<span class="sd">	"""</span>
+	<span class="n">_check_options</span><span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="n">fidelity</span><span class="p">,</span> <span class="n">split</span><span class="p">)</span>
+	<span class="n">psi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">state</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+	<span class="n">dim</span> <span class="o">=</span> <span class="n">psi</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+	<span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">dim</span><span class="p">)))</span> <span class="k">if</span> <span class="n">dim</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span>
+	<span class="k">if</span> <span class="n">dim</span> <span class="o">&lt;</span> <span class="mi">4</span> <span class="ow">or</span> <span class="mi">2</span> <span class="o">**</span> <span class="n">n</span> <span class="o">!=</span> <span class="n">dim</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"A low-rank split needs a state of 2**n amplitudes with n &gt;= 2; got </span><span class="si">{</span><span class="n">dim</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+	<span class="n">split</span> <span class="o">=</span> <span class="n">_default_split</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">if</span> <span class="n">split</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">split</span><span class="p">)</span>
+	<span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">split</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"split must leave wires on both sides: 1 &lt;= split &lt; </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+	<span class="n">norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">psi</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">norm</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The state is zero."</span><span class="p">)</span>
+	<span class="n">psi</span> <span class="o">=</span> <span class="n">psi</span> <span class="o">/</span> <span class="n">norm</span>
+	<span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isrealobj</span><span class="p">(</span><span class="n">psi</span><span class="p">):</span>
+		<span class="n">psi</span> <span class="o">=</span> <span class="n">psi</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+
+	<span class="n">matrix</span> <span class="o">=</span> <span class="n">psi</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="n">split</span><span class="p">,</span> <span class="mi">2</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">split</span><span class="p">))</span>
+	<span class="n">u</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">vh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+	<span class="n">schmidt_rank</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">s</span> <span class="o">&gt;</span> <span class="n">_TOL</span><span class="p">)))</span>
+	<span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">s</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">fidelity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+		<span class="n">r</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">fidelity</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1e-12</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+	<span class="k">elif</span> <span class="n">rank</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+		<span class="n">r</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rank</span><span class="p">)</span>
+	<span class="k">else</span><span class="p">:</span>
+		<span class="n">r</span> <span class="o">=</span> <span class="n">schmidt_rank</span>
+	<span class="n">r</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">schmidt_rank</span><span class="p">))</span>
+
+	<span class="n">left</span><span class="p">,</span> <span class="n">coeffs</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="n">u</span><span class="p">[:,</span> <span class="p">:</span><span class="n">r</span><span class="p">],</span> <span class="n">s</span><span class="p">[:</span><span class="n">r</span><span class="p">],</span> <span class="n">vh</span><span class="p">[:</span><span class="n">r</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">T</span>
+	<span class="n">kept</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">weights</span><span class="p">[</span><span class="n">r</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+	<span class="n">approx</span> <span class="o">=</span> <span class="p">(</span><span class="n">left</span> <span class="o">*</span> <span class="p">(</span><span class="n">coeffs</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">kept</span><span class="p">)))</span> <span class="o">@</span> <span class="n">right</span><span class="o">.</span><span class="n">T</span>
+	<span class="k">return</span> <span class="n">LowRankApproximation</span><span class="p">(</span>
+		<span class="n">rank</span><span class="o">=</span><span class="n">r</span><span class="p">,</span>
+		<span class="n">schmidt_rank</span><span class="o">=</span><span class="n">schmidt_rank</span><span class="p">,</span>
+		<span class="n">max_rank</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="n">split</span><span class="p">,</span> <span class="mi">2</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">split</span><span class="p">)),</span>
+		<span class="n">split</span><span class="o">=</span><span class="n">split</span><span class="p">,</span>
+		<span class="n">fidelity</span><span class="o">=</span><span class="n">kept</span><span class="p">,</span>
+		<span class="n">schmidt_coefficients</span><span class="o">=</span><span class="n">s</span><span class="p">,</span>
+		<span class="n">state</span><span class="o">=</span><span class="n">approx</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span>
+		<span class="n">left</span><span class="o">=</span><span class="n">left</span><span class="p">,</span>
+		<span class="n">right</span><span class="o">=</span><span class="n">right</span><span class="p">,</span>
+	<span class="p">)</span></div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------- circuits</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_qsd_cnots</span><span class="p">(</span><span class="n">m</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""CNOTs of a general ``m``-qubit unitary after PennyLane's decomposition (fit)."""</span>
+	<span class="k">return</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">m</span> <span class="o">&lt;=</span> <span class="mi">1</span> <span class="k">else</span> <span class="mf">0.54</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">**</span> <span class="n">m</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reflection_cnots</span><span class="p">(</span><span class="n">m</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""CNOTs of one Householder reflection on ``m`` qubits (two state preps + a flip)."""</span>
+	<span class="k">if</span> <span class="n">m</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+		<span class="k">return</span> <span class="mf">0.0</span>
+	<span class="k">return</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">m</span> <span class="o">*</span> <span class="n">m</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_choose_method</span><span class="p">(</span><span class="n">method</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+	<span class="k">if</span> <span class="n">method</span> <span class="o">!=</span> <span class="s2">"auto"</span><span class="p">:</span>
+		<span class="k">return</span> <span class="n">method</span>
+	<span class="k">return</span> <span class="s2">"householder"</span> <span class="k">if</span> <span class="n">r</span> <span class="o">*</span> <span class="n">_reflection_cnots</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">_qsd_cnots</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"unitary"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_householder_vectors</span><span class="p">(</span><span class="n">columns</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">	</span><span class="sd">"""Reflection vectors ``w_j`` such that ``R_0 ... R_{r-1} e_j = columns[:, j]``,</span>
+<span class="sd">	with ``R_j = I - 2 w_j w_j^T``, for real orthonormal ``columns``. ``None`` marks a</span>
+<span class="sd">	reflection that is not needed.</span>
+<span class="sd">	"""</span>
+	<span class="n">dim</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">columns</span><span class="o">.</span><span class="n">shape</span>
+	<span class="n">vectors</span> <span class="o">=</span> <span class="p">[]</span>
+	<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">r</span><span class="p">):</span>
+		<span class="n">y</span> <span class="o">=</span> <span class="n">columns</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+		<span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">vectors</span><span class="p">:</span>  <span class="c1"># undo the earlier reflections (each is its own inverse)</span>
+			<span class="k">if</span> <span class="n">w</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+				<span class="n">y</span> <span class="o">=</span> <span class="n">y</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">w</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+		<span class="c1"># y is orthogonal to e_0 .. e_{j-1}, so w_j is too and R_j leaves them alone.</span>
+		<span class="n">diff</span> <span class="o">=</span> <span class="o">-</span><span class="n">y</span>
+		<span class="n">diff</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+=</span> <span class="mf">1.0</span>
+		<span class="n">norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span>
+		<span class="n">vectors</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span> <span class="k">if</span> <span class="n">norm</span> <span class="o">&lt;</span> <span class="mf">1e-12</span> <span class="k">else</span> <span class="n">diff</span> <span class="o">/</span> <span class="n">norm</span><span class="p">)</span>
+	<span class="k">return</span> <span class="n">vectors</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reflection</span><span class="p">(</span><span class="n">w</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Queue ``I - 2|w&gt;&lt;w|`` on ``wires``."""</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">adjoint</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">MottonenStatePreparation</span><span class="p">)(</span><span class="n">w</span><span class="p">,</span> <span class="n">wires</span><span class="o">=</span><span class="n">wires</span><span class="p">)</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">FlipSign</span><span class="p">([</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">wires</span><span class="p">),</span> <span class="n">wires</span><span class="o">=</span><span class="n">wires</span><span class="p">)</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">MottonenStatePreparation</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">wires</span><span class="o">=</span><span class="n">wires</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_isometry</span><span class="p">(</span><span class="n">columns</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Queue a unitary on ``wires`` that maps basis state ``|j&gt;`` to ``columns[:, j]``."""</span>
+	<span class="n">dim</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">columns</span><span class="o">.</span><span class="n">shape</span>
+	<span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">r</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+		<span class="n">qml</span><span class="o">.</span><span class="n">MottonenStatePreparation</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real_if_close</span><span class="p">(</span><span class="n">columns</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">tol</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span> <span class="n">wires</span><span class="o">=</span><span class="n">wires</span><span class="p">)</span>
+		<span class="k">return</span>
+	<span class="c1"># Householder reflections need real columns (all built-in image states are real).</span>
+	<span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">iscomplexobj</span><span class="p">(</span><span class="n">columns</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_choose_method</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"householder"</span><span class="p">:</span>
+		<span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">_householder_vectors</span><span class="p">(</span><span class="n">columns</span><span class="p">)):</span>
+			<span class="k">if</span> <span class="n">w</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+				<span class="n">_reflection</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
+		<span class="k">return</span>
+	<span class="c1"># Complete the columns to a full unitary (QR of [columns | random]).</span>
+	<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+	<span class="n">filler</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">dim</span><span class="p">,</span> <span class="n">dim</span> <span class="o">-</span> <span class="n">r</span><span class="p">))</span>
+	<span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">iscomplexobj</span><span class="p">(</span><span class="n">columns</span><span class="p">):</span>
+		<span class="n">filler</span> <span class="o">=</span> <span class="n">filler</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="n">dim</span><span class="p">,</span> <span class="n">dim</span> <span class="o">-</span> <span class="n">r</span><span class="p">))</span>
+	<span class="n">q</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">qr</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">columns</span><span class="p">,</span> <span class="n">filler</span><span class="p">]))</span>
+	<span class="n">q</span><span class="p">[:,</span> <span class="p">:</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">columns</span>  <span class="c1"># QR may flip signs/phases of the given columns: keep them exact</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">QubitUnitary</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">wires</span><span class="o">=</span><span class="n">wires</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="low_rank_state_preparation">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.low_rank_state_preparation.html#hanai.encoders.low_rank_state_preparation">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">low_rank_state_preparation</span><span class="p">(</span>
+	<span class="n">state</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+	<span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
+	<span class="o">*</span><span class="p">,</span>
+	<span class="n">rank</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+	<span class="n">fidelity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+	<span class="n">split</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+	<span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LowRankApproximation</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Prepare a rank-``r`` Schmidt approximation of ``state`` on ``wires``.</span>
+
+<span class="sd">	Call it inside a QNode (or any queuing context). See the module docstring for the</span>
+<span class="sd">	circuit.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		state: The exact target statevector of ``2**len(wires)`` amplitudes.</span>
+<span class="sd">		wires: The wires to prepare it on; ``wires[0]`` is the most significant bit.</span>
+<span class="sd">		rank: Keep at most this many Schmidt terms (see :func:`low_rank_approximation`).</span>
+<span class="sd">		fidelity: Instead of ``rank``, the lowest acceptable fidelity.</span>
+<span class="sd">		split: Number of wires in part ``A``. Defaults to ``ceil(len(wires) / 2)``.</span>
+<span class="sd">		method: How to build the two isometries: ``"householder"`` (cost linear in the</span>
+<span class="sd">			rank), ``"unitary"`` (a general unitary, cost fixed by the number of qubits)</span>
+<span class="sd">			or ``"auto"`` (default: the one with fewer estimated CNOTs).</span>
+
+<span class="sd">	Returns:</span>
+<span class="sd">		The :class:`LowRankApproximation` that was prepared.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If the state does not fit ``wires``, or an option is invalid.</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; import numpy as np</span>
+<span class="sd">		&gt;&gt;&gt; import pennylane as qml</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.encoders import low_rank_state_preparation</span>
+<span class="sd">		&gt;&gt;&gt; state = np.array([1, 1, 1, 1, 1, 1, 1, -1]) / np.sqrt(8)</span>
+<span class="sd">		&gt;&gt;&gt; @qml.qnode(qml.device("default.qubit"))</span>
+<span class="sd">		... def circuit():</span>
+<span class="sd">		...     low_rank_state_preparation(state, wires=[0, 1, 2], rank=2)</span>
+<span class="sd">		...     return qml.state()</span>
+<span class="sd">		&gt;&gt;&gt; bool(np.allclose(circuit(), state))</span>
+<span class="sd">		True</span>
+<span class="sd">	"""</span>
+	<span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_METHODS</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"method must be one of </span><span class="si">{</span><span class="n">_METHODS</span><span class="si">}</span><span class="s2">; got </span><span class="si">{</span><span class="n">method</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
+	<span class="n">wires</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span>
+	<span class="n">psi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">state</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">psi</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">2</span> <span class="o">**</span> <span class="nb">len</span><span class="p">(</span><span class="n">wires</span><span class="p">):</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"A state of </span><span class="si">{</span><span class="n">psi</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> amplitudes does not fit </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span><span class="si">}</span><span class="s2"> wires."</span><span class="p">)</span>
+	<span class="n">approx</span> <span class="o">=</span> <span class="n">low_rank_approximation</span><span class="p">(</span><span class="n">psi</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="n">rank</span><span class="p">,</span> <span class="n">fidelity</span><span class="o">=</span><span class="n">fidelity</span><span class="p">)</span>
+	<span class="n">a_wires</span><span class="p">,</span> <span class="n">b_wires</span> <span class="o">=</span> <span class="n">wires</span><span class="p">[:</span> <span class="n">approx</span><span class="o">.</span><span class="n">split</span><span class="p">],</span> <span class="n">wires</span><span class="p">[</span><span class="n">approx</span><span class="o">.</span><span class="n">split</span><span class="p">:]</span>
+	<span class="n">r</span> <span class="o">=</span> <span class="n">approx</span><span class="o">.</span><span class="n">rank</span>
+	<span class="n">coeffs</span> <span class="o">=</span> <span class="n">approx</span><span class="o">.</span><span class="n">schmidt_coefficients</span><span class="p">[:</span><span class="n">r</span><span class="p">]</span>
+	<span class="n">coeffs</span> <span class="o">=</span> <span class="n">coeffs</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">coeffs</span><span class="p">)</span>
+
+	<span class="k">if</span> <span class="n">r</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>  <span class="c1"># product state</span>
+		<span class="n">qml</span><span class="o">.</span><span class="n">MottonenStatePreparation</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real_if_close</span><span class="p">(</span><span class="n">approx</span><span class="o">.</span><span class="n">left</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">tol</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span> <span class="n">wires</span><span class="o">=</span><span class="n">a_wires</span><span class="p">)</span>
+		<span class="n">qml</span><span class="o">.</span><span class="n">MottonenStatePreparation</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real_if_close</span><span class="p">(</span><span class="n">approx</span><span class="o">.</span><span class="n">right</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">tol</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span> <span class="n">wires</span><span class="o">=</span><span class="n">b_wires</span><span class="p">)</span>
+		<span class="k">return</span> <span class="n">approx</span>
+
+	<span class="n">k</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">r</span><span class="p">))</span>
+	<span class="n">index_a</span><span class="p">,</span> <span class="n">index_b</span> <span class="o">=</span> <span class="n">a_wires</span><span class="p">[</span><span class="o">-</span><span class="n">k</span><span class="p">:],</span> <span class="n">b_wires</span><span class="p">[</span><span class="o">-</span><span class="n">k</span><span class="p">:]</span>
+	<span class="n">padded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="n">k</span><span class="p">)</span>
+	<span class="n">padded</span><span class="p">[:</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">coeffs</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">MottonenStatePreparation</span><span class="p">(</span><span class="n">padded</span><span class="p">,</span> <span class="n">wires</span><span class="o">=</span><span class="n">index_a</span><span class="p">)</span>
+	<span class="k">for</span> <span class="n">wa</span><span class="p">,</span> <span class="n">wb</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">index_a</span><span class="p">,</span> <span class="n">index_b</span><span class="p">):</span>
+		<span class="n">qml</span><span class="o">.</span><span class="n">CNOT</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="n">wa</span><span class="p">,</span> <span class="n">wb</span><span class="p">])</span>
+	<span class="n">_isometry</span><span class="p">(</span><span class="n">approx</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">a_wires</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span>
+	<span class="n">_isometry</span><span class="p">(</span><span class="n">approx</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">b_wires</span><span class="p">,</span> <span class="n">method</span><span class="p">)</span>
+	<span class="k">return</span> <span class="n">approx</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_LowRankSupport</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Mixin for encoders that can prepare a low-rank approximation of their state.</span>
+
+<span class="sd">	Subclasses implement :meth:`target_state` and call :meth:`_init_low_rank` in</span>
+<span class="sd">	``__init__``; their ``encode`` starts with ``if self._encode_low_rank(image, wires):</span>
+<span class="sd">	return``.</span>
+<span class="sd">	"""</span>
+
+	<span class="n">rank</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+	<span class="n">fidelity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+	<span class="n">split</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_init_low_rank</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rank</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">fidelity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="n">split</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+		<span class="n">_check_options</span><span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="n">fidelity</span><span class="p">,</span> <span class="n">split</span><span class="p">)</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">fidelity</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">split</span> <span class="o">=</span> <span class="n">rank</span><span class="p">,</span> <span class="n">fidelity</span><span class="p">,</span> <span class="n">split</span>
+		<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">compressed</span><span class="p">:</span>
+			<span class="c1"># The circuit comes from an SVD of the pixel values: no gradients, no batches.</span>
+			<span class="bp">self</span><span class="o">.</span><span class="n">differentiable</span> <span class="o">=</span> <span class="kc">False</span>
+			<span class="bp">self</span><span class="o">.</span><span class="n">supports_batching</span> <span class="o">=</span> <span class="kc">False</span>
+
+	<span class="nd">@property</span>
+	<span class="k">def</span><span class="w"> </span><span class="nf">compressed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Whether this encoder prepares a low-rank approximation (``rank`` or</span>
+<span class="sd">		``fidelity`` was given) instead of the exact state."""</span>
+		<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rank</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">fidelity</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">compress</span><span class="p">(</span>
+		<span class="bp">self</span><span class="p">,</span>
+		<span class="o">*</span><span class="p">,</span>
+		<span class="n">rank</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+		<span class="n">fidelity</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+		<span class="n">split</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+	<span class="p">):</span>
+<span class="w">		</span><span class="sd">"""A copy of this encoder that prepares a low-rank approximation.</span>
+
+<span class="sd">		Equivalent to building the encoder again with the same settings plus ``rank=``</span>
+<span class="sd">		or ``fidelity=``. With neither, the copy prepares the exact state.</span>
+
+<span class="sd">		Args:</span>
+<span class="sd">			rank: Keep at most this many Schmidt terms.</span>
+<span class="sd">			fidelity: Instead of ``rank``, the lowest acceptable fidelity.</span>
+<span class="sd">			split: Wires in the first part of the Schmidt cut. Defaults to this</span>
+<span class="sd">				encoder's ``split`` (``ceil(num_wires / 2)`` if unset).</span>
+
+<span class="sd">		Returns:</span>
+<span class="sd">			A new encoder of the same class.</span>
+<span class="sd">		"""</span>
+		<span class="n">clone</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+		<span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"differentiable"</span><span class="p">,</span> <span class="s2">"supports_batching"</span><span class="p">):</span>
+			<span class="n">clone</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">attr</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>  <span class="c1"># back to the class defaults</span>
+		<span class="n">clone</span><span class="o">.</span><span class="n">_init_low_rank</span><span class="p">(</span><span class="n">rank</span><span class="p">,</span> <span class="n">fidelity</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">split</span> <span class="k">if</span> <span class="n">split</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">split</span><span class="p">)</span>
+		<span class="k">return</span> <span class="n">clone</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">target_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>  <span class="c1"># pragma: no cover - abstract</span>
+		<span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">low_rank</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LowRankApproximation</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""The Schmidt approximation this encoder prepares for ``image``.</span>
+
+<span class="sd">		Use it to see the fidelity and rank before building a circuit, or to inspect</span>
+<span class="sd">		the Schmidt coefficients of an uncompressed encoder (then every non-zero term is</span>
+<span class="sd">		kept, and ``fidelity`` is 1).</span>
+
+<span class="sd">		Args:</span>
+<span class="sd">			image: One image with values in ``[0, 1]``.</span>
+
+<span class="sd">		Returns:</span>
+<span class="sd">			The :class:`LowRankApproximation` of :meth:`target_state`.</span>
+<span class="sd">		"""</span>
+		<span class="n">image</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_validate</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+		<span class="n">state</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_state</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+		<span class="n">split</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">split</span>
+		<span class="k">return</span> <span class="n">low_rank_approximation</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">fidelity</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fidelity</span><span class="p">)</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_encode_low_rank</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+		<span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">compressed</span><span class="p">:</span>
+			<span class="k">return</span> <span class="kc">False</span>
+		<span class="n">low_rank_state_preparation</span><span class="p">(</span>
+			<span class="bp">self</span><span class="o">.</span><span class="n">target_state</span><span class="p">(</span><span class="n">image</span><span class="p">),</span> <span class="n">wires</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="n">fidelity</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">fidelity</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">split</span>
+		<span class="p">)</span>
+		<span class="k">return</span> <span class="kc">True</span>
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, yeray142.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

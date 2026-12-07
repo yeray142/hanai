@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>AmplitudeEncoder &#8212; Hanai 0.1.0</title>
+    <title>AmplitudeEncoder &#8212; Hanai 0.1.1</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -413,6 +413,9 @@
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.mcqi_embedding.html">mcqi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.ncqi_embedding.html">ncqi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.qsmc_embedding.html">qsmc_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.encoders.low_rank_approximation.html">low_rank_approximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.encoders.low_rank_state_preparation.html">low_rank_state_preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.encoders.LowRankApproximation.html">LowRankApproximation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.state_to_image.html">state_to_image</a></li>
 </ul>
 </details></li>
@@ -444,6 +447,9 @@
 <li class="toctree-l2"><a class="reference internal" href="hanai.resources.compare_encoders.html">compare_encoders</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.resources.ResourceCount.html">ResourceCount</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.resources.resource_table.html">resource_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.resources.compression_tradeoff.html">compression_tradeoff</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.resources.tradeoff_table.html">tradeoff_table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.resources.CompressionPoint.html">CompressionPoint</a></li>
 </ul>
 </details></li>
 </ul>
@@ -513,13 +519,31 @@
 <h1>AmplitudeEncoder<a class="headerlink" href="#amplitudeencoder" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AmplitudeEncoder</span></span><a class="reference internal" href="../../_modules/hanai/encoders/amplitude_embedding.html#AmplitudeEncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a></p>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AmplitudeEncoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">rank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fidelity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/hanai/encoders/amplitude_embedding.html#AmplitudeEncoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_LowRankSupport</span></code>, <a class="reference internal" href="hanai.encoders.ImageEncoder.html#hanai.encoders.ImageEncoder" title="hanai.encoders.base.ImageEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImageEncoder</span></code></a></p>
 <p>Load the L2-normalised image into the amplitudes of <code class="docutils literal notranslate"><span class="pre">ceil(log2(N))</span></code> qubits.</p>
 <p>The state is <code class="docutils literal notranslate"><span class="pre">sum_k</span> <span class="pre">(x_k</span> <span class="pre">/</span> <span class="pre">||x||)</span> <span class="pre">|k&gt;</span></code>, zero-padded up to a power of two.
 This is the most qubit-efficient encoding, but the overall scale <code class="docutils literal notranslate"><span class="pre">||x||</span></code> is
 lost: pass <code class="docutils literal notranslate"><span class="pre">norm</span></code> to <a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.decode" title="hanai.encoders.AmplitudeEncoder.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a> to restore it, otherwise the decoded
 image has unit L2 norm. Differentiable in every interface.</p>
+<p>For images this is QPIE, the Quantum Probability Image Encoding (Yao et al., 2017).</p>
+<p>Low-rank compression (arXiv:2606.10874): pass <code class="docutils literal notranslate"><span class="pre">rank=</span></code> or <code class="docutils literal notranslate"><span class="pre">fidelity=</span></code> to prepare
+the closest rank-<code class="docutils literal notranslate"><span class="pre">r</span></code> Schmidt approximation of the state instead of the exact one
+(see <code class="xref py py-mod docutils literal notranslate"><span class="pre">hanai.encoders.low_rank</span></code>). The circuit is then built from an SVD of the
+pixels, so it is no longer differentiable and cannot batch; <a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.decode" title="hanai.encoders.AmplitudeEncoder.decode"><code class="xref py py-meth docutils literal notranslate"><span class="pre">decode()</span></code></a> and
+<a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.measure" title="hanai.encoders.AmplitudeEncoder.measure"><code class="xref py py-meth docutils literal notranslate"><span class="pre">measure()</span></code></a> are unchanged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rank</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) – Keep at most this many Schmidt terms of the encoded state. <code class="docutils literal notranslate"><span class="pre">None</span></code>
+(default) with no <code class="docutils literal notranslate"><span class="pre">fidelity</span></code> prepares the exact state.</p></li>
+<li><p><strong>fidelity</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><em>None</em>) – Instead of <code class="docutils literal notranslate"><span class="pre">rank</span></code>, keep the fewest Schmidt terms whose state has at
+least this fidelity with the exact one, in <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1]</span></code>.</p></li>
+<li><p><strong>split</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) – Number of wires, counted from <code class="docutils literal notranslate"><span class="pre">wires[0]</span></code>, in the first part of the
+Schmidt cut. Defaults to <code class="docutils literal notranslate"><span class="pre">ceil(num_wires</span> <span class="pre">/</span> <span class="pre">2)</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <p class="rubric">Methods</p>
@@ -543,14 +567,35 @@ image has unit L2 norm. Differentiable in every interface.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.decode_batch" title="hanai.encoders.AmplitudeEncoder.decode_batch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">decode_batch</span></code></a></p></td>
 <td><p>Decode the result of a batched QNode into a stack of images.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.compress" title="hanai.encoders.AmplitudeEncoder.compress"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compress</span></code></a></p></td>
+<td><p>A copy of this encoder that prepares a low-rank approximation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.low_rank" title="hanai.encoders.AmplitudeEncoder.low_rank"><code class="xref py py-obj docutils literal notranslate"><span class="pre">low_rank</span></code></a></p></td>
+<td><p>The Schmidt approximation this encoder prepares for <code class="docutils literal notranslate"><span class="pre">image</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.target_state" title="hanai.encoders.AmplitudeEncoder.target_state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">target_state</span></code></a></p></td>
+<td><p>The exact amplitude-encoded (QPIE) statevector of <code class="docutils literal notranslate"><span class="pre">image</span></code>.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
 <p class="rubric">Attributes</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.differentiable" title="hanai.encoders.AmplitudeEncoder.differentiable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">differentiable</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.compressed" title="hanai.encoders.AmplitudeEncoder.compressed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">compressed</span></code></a></p></td>
+<td><p>Whether this encoder prepares a low-rank approximation (<code class="docutils literal notranslate"><span class="pre">rank</span></code> or <code class="docutils literal notranslate"><span class="pre">fidelity</span></code> was given) instead of the exact state.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.differentiable" title="hanai.encoders.AmplitudeEncoder.differentiable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">differentiable</span></code></a></p></td>
 <td><p>Whether gradients flow from the encoded state back to the pixel values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.fidelity" title="hanai.encoders.AmplitudeEncoder.fidelity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fidelity</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.rank" title="hanai.encoders.AmplitudeEncoder.rank"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rank</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.split" title="hanai.encoders.AmplitudeEncoder.split"><code class="xref py py-obj docutils literal notranslate"><span class="pre">split</span></code></a></p></td>
+<td><p></p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.supports_batching" title="hanai.encoders.AmplitudeEncoder.supports_batching"><code class="xref py py-obj docutils literal notranslate"><span class="pre">supports_batching</span></code></a></p></td>
 <td><p>Whether <code class="docutils literal notranslate"><span class="pre">encoder(images,</span> <span class="pre">wires,</span> <span class="pre">batched=True)</span></code> works.</p></td>
@@ -685,11 +730,91 @@ each image gets its own value.</p></li>
 </dl>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.compress">
+<span class="sig-prename descclassname"><span class="pre">AmplitudeEncoder.</span></span><span class="sig-name descname"><span class="pre">compress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">rank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fidelity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">split</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.compress" title="Link to this definition">#</a></dt>
+<dd><p>A copy of this encoder that prepares a low-rank approximation.</p>
+<p>Equivalent to building the encoder again with the same settings plus <code class="docutils literal notranslate"><span class="pre">rank=</span></code>
+or <code class="docutils literal notranslate"><span class="pre">fidelity=</span></code>. With neither, the copy prepares the exact state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rank</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) – Keep at most this many Schmidt terms.</p></li>
+<li><p><strong>fidelity</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> | </em><em>None</em>) – Instead of <code class="docutils literal notranslate"><span class="pre">rank</span></code>, the lowest acceptable fidelity.</p></li>
+<li><p><strong>split</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) – Wires in the first part of the Schmidt cut. Defaults to this
+encoder’s <code class="docutils literal notranslate"><span class="pre">split</span></code> (<code class="docutils literal notranslate"><span class="pre">ceil(num_wires</span> <span class="pre">/</span> <span class="pre">2)</span></code> if unset).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new encoder of the same class.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.low_rank">
+<span class="sig-prename descclassname"><span class="pre">AmplitudeEncoder.</span></span><span class="sig-name descname"><span class="pre">low_rank</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.low_rank" title="Link to this definition">#</a></dt>
+<dd><p>The Schmidt approximation this encoder prepares for <code class="docutils literal notranslate"><span class="pre">image</span></code>.</p>
+<p>Use it to see the fidelity and rank before building a circuit, or to inspect
+the Schmidt coefficients of an uncompressed encoder (then every non-zero term is
+kept, and <code class="docutils literal notranslate"><span class="pre">fidelity</span></code> is 1).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>image</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) – One image with values in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <a class="reference internal" href="hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation" title="hanai.encoders.LowRankApproximation"><code class="xref py py-class docutils literal notranslate"><span class="pre">LowRankApproximation</span></code></a> of <a class="reference internal" href="#hanai.encoders.AmplitudeEncoder.target_state" title="hanai.encoders.AmplitudeEncoder.target_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">target_state()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation" title="hanai.encoders.low_rank.LowRankApproximation"><em>LowRankApproximation</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.target_state">
+<span class="sig-prename descclassname"><span class="pre">AmplitudeEncoder.</span></span><span class="sig-name descname"><span class="pre">target_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/hanai/encoders/amplitude_embedding.html#AmplitudeEncoder.target_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.target_state" title="Link to this definition">#</a></dt>
+<dd><p>The exact amplitude-encoded (QPIE) statevector of <code class="docutils literal notranslate"><span class="pre">image</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>image</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) – One image with values in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> and at least one non-zero pixel.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The normalised, zero-padded <code class="docutils literal notranslate"><span class="pre">2**num_wires</span></code> amplitudes.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.compressed">
+<span class="sig-prename descclassname"><span class="pre">AmplitudeEncoder.</span></span><span class="sig-name descname"><span class="pre">compressed</span></span><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.compressed" title="Link to this definition">#</a></dt>
+<dd><p>Whether this encoder prepares a low-rank approximation (<code class="docutils literal notranslate"><span class="pre">rank</span></code> or
+<code class="docutils literal notranslate"><span class="pre">fidelity</span></code> was given) instead of the exact state.</p>
+</dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.differentiable">
 <span class="sig-prename descclassname"><span class="pre">AmplitudeEncoder.</span></span><span class="sig-name descname"><span class="pre">differentiable</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.differentiable" title="Link to this definition">#</a></dt>
 <dd><p>Whether gradients flow from the encoded state back to the pixel values.</p>
 </dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.fidelity">
+<span class="sig-prename descclassname"><span class="pre">AmplitudeEncoder.</span></span><span class="sig-name descname"><span class="pre">fidelity</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.fidelity" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.rank">
+<span class="sig-prename descclassname"><span class="pre">AmplitudeEncoder.</span></span><span class="sig-name descname"><span class="pre">rank</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.rank" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.split">
+<span class="sig-prename descclassname"><span class="pre">AmplitudeEncoder.</span></span><span class="sig-name descname"><span class="pre">split</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#hanai.encoders.AmplitudeEncoder.split" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="hanai.encoders.AmplitudeEncoder.supports_batching">
@@ -755,7 +880,14 @@ pixel values; basis encodings (NEQR, GQIR, NCQI) cannot batch.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.measure"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.measure()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.decode"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.decode()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.decode_batch"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.decode_batch()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.compress"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.compress()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.low_rank"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.low_rank()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.target_state"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.target_state()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.compressed"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.compressed</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.differentiable"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.differentiable</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.fidelity"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.fidelity</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.rank"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.rank</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.split"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.split</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.encoders.AmplitudeEncoder.supports_batching"><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder.supports_batching</span></code></a></li>
 </ul>
   </nav></div>
