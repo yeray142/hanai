@@ -116,5 +116,15 @@ class GQIREncoder(ImageEncoder):
 
 
 def gqir_embedding(image: Any, wires: Sequence, intensity_bits: int = 8) -> None:
-	"""Functional form of :class:`GQIREncoder`: ``GQIREncoder(intensity_bits)(image, wires)``."""
+	"""Functional form of :class:`GQIREncoder`: ``GQIREncoder(intensity_bits)(image, wires)``.
+
+	Use it inside a QNode when you only need the encoding gates; keep an encoder
+	instance instead when you also want to measure and decode.
+
+	Args:
+		image: The image, with values in ``[0, 1]``, in the shape :class:`GQIREncoder` accepts.
+		wires: ``GQIREncoder(intensity_bits).num_wires(image.shape)`` wires, in the layout :class:`GQIREncoder`
+			describes.
+		intensity_bits: Qubits per intensity value, as in the encoder. Defaults to 8.
+	"""
 	GQIREncoder(intensity_bits)(image, wires)

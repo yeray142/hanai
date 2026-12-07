@@ -1,18 +1,65 @@
 hanai.resources
 ===============
 
+.. currentmodule:: hanai.resources
+
 .. automodule:: hanai.resources
    :no-members:
 
-See :doc:`/guide/resources` for worked examples and the encoder comparison tables.
+See :doc:`/guide/resources` for reference tables and
+:doc:`/tutorials/resource_estimation` for scaling studies.
 
-.. autoclass:: hanai.resources.ResourceCount
-   :members: as_dict
+Counting
+--------
 
-.. autofunction:: hanai.resources.encoder_resources
-.. autofunction:: hanai.resources.circuit_resources
-.. autofunction:: hanai.resources.compare_encoders
-.. autofunction:: hanai.resources.resource_table
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
 
-.. autodata:: hanai.resources.DEFAULT_GATE_SET
+   encoder_resources
+   circuit_resources
+   compare_encoders
+
+Results
+-------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+   :nosignatures:
+
+   ResourceCount
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   resource_table
+
+Low-rank trade-off
+------------------
+
+Depth against accuracy for compressed encoders (``rank=``/``fidelity=``).
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   compression_tradeoff
+   tradeoff_table
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+   :nosignatures:
+
+   CompressionPoint
+
+Constants
+---------
+
+.. autodata:: DEFAULT_GATE_SET
    :no-value:

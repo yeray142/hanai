@@ -8,6 +8,10 @@ By default circuits are first decomposed into a hardware-like basis (single-qubi
 gates plus ``CNOT``, see :data:`DEFAULT_GATE_SET`), so the numbers are comparable
 between encoders that are written with very different high-level gates. Pass
 ``decompose=False`` to count the gates as the encoder writes them.
+
+:func:`compression_tradeoff` sweeps the rank of a low-rank (Schmidt-compressed)
+encoder and reports depth, gates, fidelity and image error side by side;
+:func:`tradeoff_table` formats it.
 """
 
 from .counts import (
@@ -18,6 +22,7 @@ from .counts import (
 	encoder_resources,
 	resource_table,
 )
+from .compression import CompressionPoint, compression_tradeoff, tradeoff_table
 
 __all__ = [
 	"DEFAULT_GATE_SET",
@@ -26,4 +31,7 @@ __all__ = [
 	"encoder_resources",
 	"compare_encoders",
 	"resource_table",
+	"CompressionPoint",
+	"compression_tradeoff",
+	"tradeoff_table",
 ]

@@ -88,7 +88,19 @@ class RealKetEncoder(ImageEncoder):
 		qml.AmplitudeEmbedding(state, wires=wires, normalize=True)
 
 	def decode(self, result: Any, image_shape: ImageShape, norm: Optional[float] = None) -> np.ndarray:
-		"""Square roots of the probabilities, put back in row-major order and scaled by ``norm``."""
+		"""Rebuild the image from the result of :meth:`measure`.
+
+		The pixels are the square roots of the probabilities, so the decoded image has
+		unit L2 norm unless you pass the original ``norm``.
+
+		Args:
+			result: What the QNode returned for :meth:`measure`.
+			image_shape: Shape of the encoded image.
+			norm: The image's L2 norm, ``np.linalg.norm(image)``, to restore its scale.
+
+		Returns:
+			The decoded image, a NumPy array of ``image_shape``.
+		"""
 		probs = self._to_numpy(result).reshape(-1)
 		gather = self._gather(image_shape)
 		n_pix = self._num_pixels(image_shape)
@@ -99,5 +111,14 @@ class RealKetEncoder(ImageEncoder):
 
 
 def real_ket_embedding(image: Any, wires: Sequence) -> None:
-	"""Functional form of :class:`RealKetEncoder`: ``RealKetEncoder()(image, wires)``."""
+	"""Functional form of :class:`RealKetEncoder`: ``RealKetEncoder()(image, wires)``.
+
+	Use it inside a QNode when you only need the encoding gates; keep an encoder
+	instance instead when you also want to measure and decode.
+
+	Args:
+		image: The image, with values in ``[0, 1]``, in the shape :class:`RealKetEncoder` accepts.
+		wires: ``RealKetEncoder().num_wires(image.shape)`` wires, in the layout :class:`RealKetEncoder`
+			describes.
+	"""
 	RealKetEncoder()(image, wires)

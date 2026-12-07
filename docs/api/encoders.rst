@@ -1,56 +1,139 @@
 hanai.encoders
 ==============
 
+.. currentmodule:: hanai.encoders
+
 .. automodule:: hanai.encoders
    :no-members:
 
-See :doc:`/guide/encoders` for the wire layouts and worked examples.
+Load classical images into quantum states and read them back. Every encoder shares the
+:class:`ImageEncoder` contract, so encoders are interchangeable inside a circuit. The
+:doc:`/guide/encoders` and :doc:`/guide/colour` guides explain each wire layout with
+worked examples, and :doc:`/tutorials/encoder_gallery` compares them.
 
-Shared interface
-----------------
+Base class
+----------
 
-.. autoclass:: hanai.encoders.ImageEncoder
-   :members: num_wires, encode, measure, decode, decode_batch, __call__, differentiable, supports_batching
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+   :nosignatures:
 
-Encoders
---------
+   ImageEncoder
 
-.. autoclass:: hanai.encoders.FRQIEncoder
-   :members: num_wires, encode, decode
+Grey-scale encoders
+-------------------
 
-.. autoclass:: hanai.encoders.NEQREncoder
-   :members: num_wires, encode, decode
+Encoders for single-channel images of any shape (``(H, W)``, ``(N,)``, ...).
 
-.. autoclass:: hanai.encoders.AngleEncoder
-   :members: num_wires, encode, measure, decode
+.. list-table::
+   :header-rows: 1
+   :widths: 22 20 58
+   :class: hn-api-table
 
-.. autoclass:: hanai.encoders.AmplitudeEncoder
-   :members: num_wires, encode, decode
+   * - Encoder
+     - Qubits for :math:`N` pixels
+     - Stores a pixel as
+   * - :class:`FRQIEncoder`
+     - :math:`1 + \lceil\log_2 N\rceil`
+     - an angle on one colour qubit
+   * - :class:`NEQREncoder`
+     - :math:`q + \lceil\log_2 N\rceil`
+     - :math:`q` bits, in a basis state
+   * - :class:`GQIREncoder`
+     - :math:`q + \lceil\log_2 H\rceil + \lceil\log_2 W\rceil`
+     - :math:`q` bits, with one register per axis
+   * - :class:`RealKetEncoder`
+     - :math:`\lceil\log_2 H\rceil + \lceil\log_2 W\rceil`
+     - an amplitude, positions in quadtree order
+   * - :class:`AmplitudeEncoder`
+     - :math:`\lceil\log_2 N\rceil`
+     - an amplitude
+   * - :class:`AngleEncoder`
+     - :math:`N`
+     - a rotation on its own qubit
+   * - :class:`QubitLatticeEncoder`
+     - :math:`N \times` copies
+     - a rotation on its own qubit(s)
 
-.. autoclass:: hanai.encoders.GQIREncoder
-   :members: num_wires, registers, encode, decode
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+   :nosignatures:
 
-.. autoclass:: hanai.encoders.RealKetEncoder
-   :members: num_wires, wire_bits, encode, decode
+   FRQIEncoder
+   NEQREncoder
+   GQIREncoder
+   RealKetEncoder
+   AmplitudeEncoder
+   AngleEncoder
+   QubitLatticeEncoder
 
-.. autoclass:: hanai.encoders.QubitLatticeEncoder
-   :members: num_wires, lattice, encode, measure, decode
+Colour encoders
+---------------
+
+Encoders for channel-first images, ``(C, H, W)`` as in PyTorch.
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+   :nosignatures:
+
+   MCQIEncoder
+   NCQIEncoder
+   QSMCEncoder
 
 Functional shortcuts
 --------------------
 
-Each shortcut builds the encoder and calls it once, for use inside a QNode when you do
-not need :meth:`~hanai.encoders.ImageEncoder.decode`.
+Each function builds the encoder with its default arguments and calls it once, for use
+inside a QNode when you do not need :meth:`~ImageEncoder.decode`.
 
-.. autofunction:: hanai.encoders.frqi_embedding
-.. autofunction:: hanai.encoders.neqr_embedding
-.. autofunction:: hanai.encoders.angle_embedding
-.. autofunction:: hanai.encoders.amplitude_embedding
-.. autofunction:: hanai.encoders.gqir_embedding
-.. autofunction:: hanai.encoders.real_ket_embedding
-.. autofunction:: hanai.encoders.qubit_lattice_embedding
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   frqi_embedding
+   neqr_embedding
+   gqir_embedding
+   real_ket_embedding
+   amplitude_embedding
+   angle_embedding
+   qubit_lattice_embedding
+   mcqi_embedding
+   ncqi_embedding
+   qsmc_embedding
+
+Low-rank compression
+--------------------
+
+:class:`FRQIEncoder`, :class:`NEQREncoder` and :class:`AmplitudeEncoder` (QPIE) take
+``rank=`` or ``fidelity=`` to prepare a low-rank Schmidt approximation of their state
+(arXiv:2606.10874); see :ref:`low-rank-encoders`. These functions do the work and also
+apply to any statevector.
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   low_rank_approximation
+   low_rank_state_preparation
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+   :nosignatures:
+
+   LowRankApproximation
 
 Reading states
 --------------
 
-.. autofunction:: hanai.encoders.state_to_image
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   state_to_image

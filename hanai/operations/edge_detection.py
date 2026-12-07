@@ -24,10 +24,15 @@ from .registers import frqi_position_registers
 
 
 def decrement(wires: Sequence):
-	"""Cyclic decrement ``|k> -> |k - 1 mod 2^m>`` of the register ``wires`` (MSB first).
+	"""Cyclic decrement ``|k> -> |k - 1 mod 2^m>`` of the register ``wires``.
 
 	Bit ``i`` flips exactly when every less significant bit is 0, so the circuit is one
-	(multi-)controlled X per qubit, conditioned on zeros, applied from MSB down to LSB.
+	(multi-)controlled X per qubit, conditioned on zeros, applied from the most
+	significant bit down to the least significant one. :func:`qhed` uses it to pair
+	every position with its neighbour.
+
+	Args:
+		wires: The ``m`` wires of the register, most significant bit first.
 	"""
 	wires = list(wires)
 	for i in range(len(wires) - 1):
@@ -39,14 +44,31 @@ def decrement(wires: Sequence):
 def qhed(position_wires: Sequence, ancilla):
 	"""Apply single-ancilla QHED along the axis indexed by ``position_wires``.
 
-	Parameters
-	----------
-	position_wires : Sequence
-		The register whose neighbouring values are differenced: the column register for
-		horizontal gradients (vertical edges), the row register for vertical gradients.
-	ancilla
-		A fresh wire in ``|0>``. On the ``ancilla = 1`` branch the amplitude at position
-		``k`` is ``(c_k - c_{k+1 mod N}) / 2``; the last position wraps around.
+	A Hadamard on the ancilla, a cyclic :func:`decrement` of the register extended by
+	the ancilla as its least significant bit, and a second Hadamard. Afterwards, on the
+	``ancilla = 1`` branch, the amplitude at position ``k`` is
+	``(c_k - c_{k+1 mod N}) / 2``, where ``c_k`` are the amplitudes before the call;
+	the last position wraps around.
+
+	Args:
+		position_wires: The register whose neighbouring values are differenced: the
+			column register for horizontal gradients (vertical edges), the row register
+			for vertical gradients. Get it from
+			:func:`~hanai.operations.frqi_position_registers` or
+			:func:`~hanai.operations.neqr_position_registers`.
+		ancilla: A fresh wire in ``|0>``, not part of the image.
+
+	Example:
+		>>> import numpy as np
+		>>> import pennylane as qml
+		>>> from hanai.operations import qhed
+		>>> @qml.qnode(qml.device("default.qubit", wires=3))
+		... def circuit():
+		...     qml.AmplitudeEmbedding([0, 0, 1, 1], wires=[0, 1], normalize=True)
+		...     qhed([0, 1], ancilla=2)
+		...     return qml.probs(wires=[2, 0, 1])
+		>>> np.round(circuit()[4:], 3)   # ancilla = 1: |c_k - c_{k+1}|^2 / 4
+		array([0.   , 0.125, 0.   , 0.125])
 	"""
 	qml.Hadamard(wires=ancilla)
 	decrement([*position_wires, ancilla])
@@ -54,29 +76,37 @@ def qhed(position_wires: Sequence, ancilla):
 
 
 def frqi_edge_detection(image: torch.Tensor, direction: str = "both", wrap: bool = False) -> np.ndarray:
-	"""Detect edges in a square grayscale image with FRQI encoding and QHED.
+	"""Detect edges in a square grey-scale image with FRQI encoding and QHED.
 
-	Simulates the circuit exactly on ``default.qubit`` and reconstructs the gradient
-	magnitude from the outcome probabilities of ``colour = 1, ancilla = 1``.
+	Encodes the image with :class:`~hanai.encoders.FRQIEncoder`, applies :func:`qhed`
+	to the column or row register, simulates the circuit exactly on
+	``default.qubit`` and reconstructs the gradient magnitude from the outcome
+	probabilities of ``colour = 1, ancilla = 1``.
 
-	Parameters
-	----------
-	image : torch.Tensor
-		Square ``(2^n, 2^n)`` tensor with values in ``[0, 1]``.
-	direction : str
-		``"horizontal"`` (differences along x, finds vertical edges), ``"vertical"``
-		(differences along y) or ``"both"`` (maximum of the two).
-	wrap : bool
-		Keep the cyclic difference between the last and first pixel of each line. By
-		default that boundary column/row is set to 0.
+	Args:
+		image: Square ``(2^n, 2^n)`` tensor with values in ``[0, 1]``.
+		direction: ``"horizontal"`` (differences along x, finds vertical edges),
+			``"vertical"`` (differences along y) or ``"both"`` (maximum of the two).
+		wrap: Keep the cyclic difference between the last and first pixel of each
+			line. By default that boundary column or row is set to 0.
 
-	Returns
-	-------
-	np.ndarray
-		``|s(y, x) - s(y, x+1)|`` (or the vertical analogue), same shape as ``image``, where
-		``s = sin(pi * I / 2)`` is the colour-qubit amplitude FRQI stores for each pixel. ``s``
-		is monotone in ``I`` and equals it at 0 and 1, so a step between black and white
-		gives an edge strength of exactly 1.
+	Returns:
+		``|s(y, x) - s(y, x+1)|`` (or the vertical analogue), same shape as ``image``,
+		where ``s = sin(pi * I / 2)`` is the colour-qubit amplitude FRQI stores for each
+		pixel. ``s`` is monotone in ``I`` and equals it at 0 and 1, so a step between
+		black and white gives an edge strength of exactly 1.
+
+	Raises:
+		ValueError: If ``direction`` is unknown or the image is not square with a
+			power-of-two side of at least 2.
+
+	Example:
+		>>> import torch
+		>>> from hanai.operations import frqi_edge_detection
+		>>> image = torch.tensor([[0.0, 1.0], [0.0, 1.0]])
+		>>> frqi_edge_detection(image, direction="horizontal").round(6)
+		array([[1., 0.],
+		       [1., 0.]])
 	"""
 	if direction not in ("horizontal", "vertical", "both"):
 		raise ValueError(f"direction must be 'horizontal', 'vertical' or 'both', got {direction!r}")

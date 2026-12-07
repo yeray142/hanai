@@ -55,12 +55,25 @@ COLOUR_ENCODERS = {
 	"NCQIEncoder(2)": NCQIEncoder(2),
 	"QSMCEncoder()": QSMCEncoder(),
 }
+# Low-rank (Schmidt-compressed) encoders next to their exact versions.
+LOW_RANK_ENCODERS = {
+	"FRQIEncoder()": FRQIEncoder(),
+	"FRQIEncoder(rank=1)": FRQIEncoder(rank=1),
+	"FRQIEncoder(rank=2)": FRQIEncoder(rank=2),
+	"FRQIEncoder(rank=4)": FRQIEncoder(rank=4),
+	"NEQREncoder(2)": NEQREncoder(2),
+	"NEQREncoder(2, rank=2)": NEQREncoder(2, rank=2),
+	"NEQREncoder(2, rank=4)": NEQREncoder(2, rank=4),
+	"AmplitudeEncoder()": AmplitudeEncoder(),
+	"AmplitudeEncoder(rank=2)": AmplitudeEncoder(rank=2),
+}
 # Table label -> (encoders, image shape). 8x8 RGB is left out: it takes about a minute.
 TABLES = {
 	"4x4": (GREY_ENCODERS, (4, 4)),
 	"8x8": (GREY_ENCODERS, (8, 8)),
 	"5x3": (ODD_SIZE_ENCODERS, (5, 3)),
 	"rgb-4x4": (COLOUR_ENCODERS, (3, 4, 4)),
+	"low-rank-8x8": (LOW_RANK_ENCODERS, (8, 8)),
 }
 
 

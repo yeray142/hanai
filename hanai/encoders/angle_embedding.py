@@ -49,5 +49,15 @@ class AngleEncoder(ImageEncoder):
 
 
 def angle_embedding(image: Any, wires: Sequence, rotation: str = "Y") -> None:
-	"""Functional form of :class:`AngleEncoder`."""
+	"""Functional form of :class:`AngleEncoder`: ``AngleEncoder(rotation)(image, wires)``.
+
+	Use it inside a QNode when you only need the encoding gates; keep an encoder
+	instance instead when you also want to measure and decode.
+
+	Args:
+		image: The image, with values in ``[0, 1]``, in the shape :class:`AngleEncoder` accepts.
+		wires: ``AngleEncoder(rotation).num_wires(image.shape)`` wires, in the layout :class:`AngleEncoder`
+			describes.
+		rotation: ``"Y"`` (default) or ``"X"``, as in the encoder.
+	"""
 	AngleEncoder(rotation)(image, wires)

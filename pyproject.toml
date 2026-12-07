@@ -31,9 +31,9 @@ dependencies = [
 [project.optional-dependencies]
 lightning = ["pennylane-lightning>=0.43"]
 test = ["pytest>=8", "pytest-cov>=6.1", "pennylane-lightning>=0.43", "matplotlib"]
-docs = ["sphinx>=8", "pydata-sphinx-theme>=0.16", "sphinx-design>=0.6", "sphinx-copybutton>=0.5", "myst-parser>=4"]
+docs = ["sphinx>=8", "pydata-sphinx-theme>=0.16", "sphinx-design>=0.6", "sphinx-copybutton>=0.5", "myst-parser>=4", "myst-nb>=1.1"]
 examples = ["torchvision", "matplotlib"]
-dev = ["hanai[test,docs,lightning]", "build", "twine"]
+dev = ["hanai[test,docs,lightning]", "build", "twine", "nbconvert", "ipykernel"]
 
 [project.urls]
 Homepage = "https://github.com/yeray142/hanai"

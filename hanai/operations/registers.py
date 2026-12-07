@@ -20,6 +20,20 @@ def frqi_position_registers(wires: Sequence) -> Tuple[list, list]:
 	``wires[0]`` is the colour qubit. The remaining wires index the row-major flattened
 	pixel, most significant bit first, so the first half holds the row and the second
 	half the column.
+
+	Args:
+		wires: All the wires of an FRQI-encoded ``2^n x 2^n`` image, in encoder order.
+
+	Returns:
+		``(row_wires, col_wires)``, ``n`` wires each, most significant bit first.
+
+	Raises:
+		ValueError: If the position register cannot be split into two equal halves.
+
+	Example:
+		>>> from hanai.operations import frqi_position_registers
+		>>> frqi_position_registers(range(5))
+		([1, 2], [3, 4])
 	"""
 	return _split(list(wires)[1:], "FRQI")
 
@@ -29,6 +43,17 @@ def neqr_position_registers(wires: Sequence, intensity_qubits: int = 8) -> Tuple
 
 	``wires[:intensity_qubits]`` hold the intensity. The rest is the big-endian, row-major
 	position register, so its first half is the row and its second half the column.
+
+	Args:
+		wires: All the wires of an NEQR-encoded ``2^n x 2^n`` image, in encoder order.
+		intensity_qubits: Size of the intensity register (the encoder's
+			``intensity_bits``). Defaults to 8.
+
+	Returns:
+		``(row_wires, col_wires)``, ``n`` wires each, most significant bit first.
+
+	Raises:
+		ValueError: If the position register cannot be split into two equal halves.
 	"""
 	return _split(list(wires)[intensity_qubits:], "NEQR")
 

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yeray142/hanai/dev/docs/_static/logo-dark.svg">
-    <img alt="Hanai: quantum computer vision" src="https://raw.githubusercontent.com/yeray142/hanai/dev/docs/_static/logo.svg" width="480">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yeray142/hanai/master/docs/_static/logo-dark.svg">
+    <img alt="Hanai: quantum computer vision" src="https://raw.githubusercontent.com/yeray142/hanai/master/docs/_static/logo.svg" width="480">
   </picture>
 </p>
 
@@ -15,7 +15,7 @@ classical machine learning together for images: quantum image encoders, quantum 
 operations, and quantum neural network layers that plug into PyTorch models.
 
 It is built on [PennyLane](https://pennylane.ai) and [PyTorch](https://pytorch.org).
-Hanai is in beta (version 0.1.0): the API may still change between minor versions until 1.0. See the
+Hanai is in beta (version 0.1.1): the API may still change between minor versions until 1.0. See the
 [changelog](https://github.com/yeray142/hanai/blob/master/CHANGELOG.md) for what changed and the
 [roadmap](https://yeray142.github.io/hanai/roadmap.html) for what comes next.
 
@@ -24,14 +24,17 @@ Hanai is in beta (version 0.1.0): the API may still change between minor version
 - **Quantum image encoders** (`hanai.encoders`): FRQI, NEQR, GQIR (any image size),
   Real Ket, qubit lattice, angle and amplitude encoding, plus MCQI, NCQI and QSMC/QSNC
   for colour images, all behind one `ImageEncoder` interface that can also decode a measurement
-  back into an image.
+  back into an image. FRQI, NEQR and amplitude (QPIE) encoders can also prepare a
+  low-rank Schmidt approximation of the image (`rank=` or `fidelity=`), with circuits
+  up to 99% shallower.
 - **Quantum image operations** (`hanai.operations`): flips, transpose and rotations as
   qubit permutations, cyclic translation, intensity inversion, and Quantum Hadamard Edge
   Detection (QHED).
 - **Quantum neural networks** (`hanai.qnn`, `hanai.layers`): a `BaseQNN` class for
   building PyTorch-compatible circuits, and a batched `QuanvolutionalLayer`.
 - **Resource counts** (`hanai.resources`): qubits, depth and gate counts of any encoder
-  or circuit, before and after decomposition into one- and two-qubit gates.
+  or circuit, before and after decomposition into one- and two-qubit gates, and the
+  depth versus accuracy trade-off of low-rank encoders.
 
 ## Installation
 
@@ -232,8 +235,10 @@ Other flags: `--n-train`, `--n-test`, `--epochs`, `--batch-size`, `--lr`, `--n-l
 ## Documentation
 
 The documentation at <https://yeray142.github.io/hanai/> has installation notes, a
-quick start, a user guide for each subpackage, the full API reference, the examples, the
-roadmap, the changelog and the release process. To build it locally:
+quick start, a user guide for each subpackage, a gallery of
+[tutorials](https://yeray142.github.io/hanai/tutorials/index.html) (Jupyter notebooks
+rendered on the site, from your first quantum image to quanvolutional networks), the full
+API reference, the roadmap, the changelog and the release process. To build it locally:
 
 ```bash
 pip install -e ".[docs]"
@@ -262,9 +267,9 @@ hanai/
 ├── qnn/          BaseQNN
 ├── layers/       QuanvolutionalLayer
 └── resources/    qubit, depth and gate counts
-examples/         quanvolution_mnist.py, encoder_gallery.ipynb
-tests/            pytest suite (including API and docs-snippet checks)
-docs/             Sphinx sources
+examples/         quanvolution_mnist.py
+tests/            pytest suite (including API, docs-snippet, docstring and tutorial checks)
+docs/             Sphinx sources; docs/tutorials/ holds the tutorial notebooks
 ```
 
 ## Roadmap
