@@ -20,6 +20,40 @@ class BaseQNN(nn.Module, ABC):
     Because inputs arrive batched, ``_encoding_layer`` must index features along the
     last axis (``x[..., i]``) rather than the first (``x[i]``), and use operations
     that support broadcasting (``qml.RX``, ``qml.AngleEmbedding``, ...).
+
+    Subclasses implement :meth:`_encoding_layer`, :meth:`_variational_layer` and
+    :meth:`_measurement_layer`, and override :meth:`weight_shapes` when the
+    variational block needs another parameter layout. Set any attribute those methods
+    use *before* calling ``super().__init__``, which builds the QNode.
+
+    Args:
+        n_qubits: Number of qubits (wires) in the circuit.
+        n_layers: Number of layers in the variational block; used by the default
+            :meth:`weight_shapes`.
+        device_name: Name of the PennyLane device, such as ``"default.qubit"`` or
+            ``"lightning.qubit"`` (from the ``lightning`` extra).
+        diff_method: Differentiation method for the QNode. ``"best"`` picks
+            backpropagation on ``default.qubit``; use ``"adjoint"`` with
+            ``lightning.qubit``.
+        interface: Machine-learning interface of the QNode. Keep ``"torch"``.
+
+    Raises:
+        ValueError: If ``n_qubits`` or ``n_layers`` is not a positive integer.
+
+    Example:
+        >>> import pennylane as qml
+        >>> import torch
+        >>> from hanai.qnn import BaseQNN
+        >>> class TinyClassifier(BaseQNN):
+        ...     def _encoding_layer(self, x):
+        ...         qml.AngleEmbedding(x, wires=range(self.n_qubits), rotation="Y")
+        ...     def _variational_layer(self, params):
+        ...         qml.StronglyEntanglingLayers(params, wires=range(self.n_qubits))
+        ...     def _measurement_layer(self):
+        ...         return qml.expval(qml.PauliZ(0))
+        >>> model = TinyClassifier(n_qubits=4, n_layers=2)
+        >>> model(torch.rand(8, 4)).shape
+        torch.Size([8])
     """
 
     def __init__(
@@ -31,14 +65,7 @@ class BaseQNN(nn.Module, ABC):
                 "best", "device", "backprop", "adjoint", "parameter-shift", "hadamard", "finite-diff", "spsa"] = "best",
             interface: str | Interface = "torch",
     ):
-        """
-        Args:
-            n_qubits: Number of qubits in the circuit
-            n_layers: Number of layers in the variational circuit
-            device_name: Name of the PennyLane device
-            diff_method: Differentiation method for the quantum circuit
-            interface: Interface for the quantum device
-        """
+        """Build the QNode and wrap it as a ``TorchLayer`` (see the class docstring)."""
         super().__init__()
 
         # Validate input parameters

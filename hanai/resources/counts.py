@@ -27,25 +27,34 @@ _IGNORED = {"GlobalPhase", "Identity", "Barrier", "Snapshot"}
 
 @dataclass(frozen=True)
 class ResourceCount:
-	"""Resources of one circuit.
+	"""Resources of one circuit, as returned by :func:`encoder_resources` and
+	:func:`circuit_resources`.
 
-	Attributes:
-		num_wires: Number of wires the circuit acts on.
-		depth: Circuit depth: the longest chain of gates that share a wire.
-		num_gates: Total number of gates.
-		two_qubit_gates: Gates acting on exactly two wires (``CNOT`` after decomposition).
-		multi_qubit_gates: Gates acting on three or more wires. Zero after a
-			decomposition into :data:`DEFAULT_GATE_SET`.
-		gate_counts: Number of gates of each type, by PennyLane operation name.
-		decomposed: Whether the circuit was decomposed before counting.
+	A frozen dataclass: compare two counts with ``==``, or turn one into a plain
+	dictionary with :meth:`as_dict`.
+
+	Example:
+		>>> from hanai.encoders import FRQIEncoder
+		>>> from hanai.resources import encoder_resources
+		>>> counts = encoder_resources(FRQIEncoder(), (2, 2))
+		>>> counts.num_wires, counts.multi_qubit_gates
+		(3, 0)
 	"""
 
+	#: Number of wires the circuit acts on.
 	num_wires: int
+	#: Circuit depth: the longest chain of gates that share a wire.
 	depth: int
+	#: Total number of gates.
 	num_gates: int
+	#: Gates acting on exactly two wires (``CNOT`` after decomposition).
 	two_qubit_gates: int
+	#: Gates acting on three or more wires. Zero after a decomposition into
+	#: :data:`DEFAULT_GATE_SET`.
 	multi_qubit_gates: int
+	#: Number of gates of each type, by PennyLane operation name.
 	gate_counts: Mapping[str, int] = field(default_factory=dict)
+	#: Whether the circuit was decomposed before counting.
 	decomposed: bool = True
 
 	def as_dict(self) -> dict:

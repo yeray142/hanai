@@ -37,7 +37,29 @@ ImageShape = Tuple[int, ...]
 
 
 class ImageEncoder(ABC):
-	"""Base class for encoders that load a classical image into a quantum state."""
+	"""Base class for encoders that load a classical image into a quantum state.
+
+	Every encoder follows the same contract: :meth:`num_wires` sizes the circuit,
+	calling the encoder queues its gates, and :meth:`measure` plus :meth:`decode` read
+	the image back. To write a new encoder, subclass this and implement
+	:meth:`num_wires`, :meth:`encode` and :meth:`decode` (and :meth:`measure` if
+	``qml.probs`` on all wires is not what :meth:`decode` needs).
+
+	Example:
+		>>> import numpy as np
+		>>> import pennylane as qml
+		>>> from hanai.encoders import FRQIEncoder
+		>>> image = np.array([[0.0, 0.25], [0.5, 1.0]])
+		>>> encoder = FRQIEncoder()
+		>>> wires = range(encoder.num_wires(image.shape))
+		>>> @qml.qnode(qml.device("default.qubit"))
+		... def circuit():
+		...     encoder(image, wires)
+		...     return encoder.measure(wires)
+		>>> np.round(encoder.decode(circuit(), image.shape), 6)
+		array([[0.  , 0.25],
+		       [0.5 , 1.  ]])
+	"""
 
 	#: Whether gradients flow from the encoded state back to the pixel values.
 	differentiable: bool = True
@@ -54,19 +76,54 @@ class ImageEncoder(ABC):
 
 	@abstractmethod
 	def num_wires(self, image_shape: ImageShape) -> int:
-		"""Number of wires needed to encode an image of ``image_shape``."""
+		"""Number of wires needed to encode an image of ``image_shape``.
+
+		Args:
+			image_shape: Shape of one image, such as ``(H, W)`` or ``(C, H, W)``.
+
+		Returns:
+			The number of wires to pass to :meth:`__call__`.
+		"""
 
 	@abstractmethod
 	def encode(self, image: Any, wires: Sequence) -> None:
-		"""Queue the encoding operations on ``wires``. Called by ``__call__``."""
+		"""Queue the encoding operations on ``wires``.
+
+		Subclasses implement this; users call the encoder itself (:meth:`__call__`),
+		which validates the image and the wires first.
+
+		Args:
+			image: The validated image (a batch while :meth:`__call__` runs with
+				``batched=True``; read pixels with ``self._pixels(image)``).
+			wires: Exactly :meth:`num_wires` wires.
+		"""
 
 	def measure(self, wires: Sequence):
-		"""Measurement whose result :meth:`decode` expects. Defaults to ``qml.probs``."""
+		"""Measurement whose result :meth:`decode` expects.
+
+		Return it from the QNode after encoding. Defaults to ``qml.probs`` on all
+		``wires``; works with exact simulation and with finite shots.
+
+		Args:
+			wires: The wires the image was encoded on.
+
+		Returns:
+			A PennyLane measurement process.
+		"""
 		return qml.probs(wires=list(wires))
 
 	@abstractmethod
 	def decode(self, result: Any, image_shape: ImageShape) -> np.ndarray:
-		"""Rebuild an image of ``image_shape`` from the result of :meth:`measure`."""
+		"""Rebuild an image of ``image_shape`` from the result of :meth:`measure`.
+
+		Args:
+			result: What the QNode returned for :meth:`measure` (exact or estimated
+				from shots).
+			image_shape: Shape of the encoded image.
+
+		Returns:
+			The decoded image, a NumPy array of ``image_shape`` with values in ``[0, 1]``.
+		"""
 
 	def __call__(self, image: Any, wires: Sequence, *, batched: bool = False) -> None:
 		"""Validate ``image`` and ``wires``, then queue the encoding gates.

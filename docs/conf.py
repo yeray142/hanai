@@ -1,7 +1,12 @@
 # Configuration file for the Sphinx documentation builder.
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
+import os
+import sys
 from importlib.metadata import PackageNotFoundError, version as _version
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 
 # -- Project information -----------------------------------------------------
 
@@ -18,29 +23,58 @@ version = ".".join(release.split(".")[:2])
 
 extensions = [
     "sphinx.ext.autodoc",
+    "sphinx.ext.autosummary",
     "sphinx.ext.napoleon",
     "sphinx.ext.viewcode",
     "sphinx.ext.mathjax",
-    "myst_parser",
+    "sphinx.ext.intersphinx",
+    "myst_nb",  # MyST Markdown pages and Jupyter notebooks (includes myst_parser)
     "sphinx_design",
     "sphinx_copybutton",
+    "hanai_gallery",  # docs/_ext: the tutorial gallery
 ]
 
-source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 templates_path = ["_templates"]
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "**/.ipynb_checkpoints"]
 
 # Document classes under their public import path (hanai.encoders.FRQIEncoder),
 # keep source order, and show signatures without type-hint noise.
 autodoc_member_order = "bysource"
 autodoc_typehints = "description"
-autodoc_class_signature = "separated"
-autodoc_default_options = {"members": True, "show-inheritance": True}
+autodoc_typehints_description_target = "documented"
+autodoc_class_signature = "mixed"
+autodoc_default_options = {"show-inheritance": True}
+autodoc_preserve_defaults = True
 napoleon_google_docstring = True
-napoleon_numpy_docstring = True
+napoleon_numpy_docstring = False
+napoleon_use_rtype = False
+napoleon_custom_sections = [("Shape", "notes_style")]
+
+# One page per class and function under api/generated/ (not committed), from the
+# templates in _templates/autosummary/.
+autosummary_generate = True
+autosummary_generate_overwrite = True
+add_module_names = False
 
 myst_enable_extensions = ["dollarmath", "colon_fence"]
 myst_heading_anchors = 3
+
+# -- Tutorials (myst-nb) -----------------------------------------------------
+# Tutorials are notebooks in docs/tutorials/ committed with their outputs, so the docs
+# build renders them without running them (fast, no GPU or network needed). The test
+# suite executes every tutorial, so a notebook that stops running fails CI.
+nb_execution_mode = "off"
+nb_merge_streams = True
+nb_render_markdown_format = "myst"
+
+# -- Cross-references to other projects --------------------------------------
+# Set HANAI_DOCS_OFFLINE=1 to build without network access (no links to these sites).
+intersphinx_mapping = {} if os.environ.get("HANAI_DOCS_OFFLINE") else {
+    "python": ("https://docs.python.org/3", None),
+    "numpy": ("https://numpy.org/doc/stable", None),
+    "torch": ("https://docs.pytorch.org/docs/stable", None),
+    "pennylane": ("https://docs.pennylane.ai/en/stable", None),
+}
 
 # -- Options for HTML output -------------------------------------------------
 # https://pydata-sphinx-theme.readthedocs.io/en/stable/user_guide/index.html
@@ -90,7 +124,7 @@ html_context = {
     "default_mode": "auto",
 }
 # The landing page has no left sidebar.
-html_sidebars = {"index": []}
+html_sidebars = {"index": [], "tutorials/index": []}
 
 # Copy buttons skip prompts such as ">>> " and "$ ".
 copybutton_prompt_text = r">>> |\.\.\. |\$ "

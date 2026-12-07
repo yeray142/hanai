@@ -85,5 +85,15 @@ class QubitLatticeEncoder(ImageEncoder):
 
 
 def qubit_lattice_embedding(image: Any, wires: Sequence, copies: int = 1) -> None:
-	"""Functional form of :class:`QubitLatticeEncoder`: ``QubitLatticeEncoder(copies)(image, wires)``."""
+	"""Functional form of :class:`QubitLatticeEncoder`: ``QubitLatticeEncoder(copies)(image, wires)``.
+
+	Use it inside a QNode when you only need the encoding gates; keep an encoder
+	instance instead when you also want to measure and decode.
+
+	Args:
+		image: The image, with values in ``[0, 1]``, in the shape :class:`QubitLatticeEncoder` accepts.
+		wires: ``QubitLatticeEncoder(copies).num_wires(image.shape)`` wires, in the layout :class:`QubitLatticeEncoder`
+			describes.
+		copies: Number of copies of the qubit lattice. Defaults to 1.
+	"""
 	QubitLatticeEncoder(copies)(image, wires)
