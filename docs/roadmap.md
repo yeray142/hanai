@@ -20,7 +20,7 @@ records what actually shipped.
 |---------|--------|------------------------------------------|-----------------|
 | 0.0.1   | Alpha  | First encoders, operations, QNN layer    | Done            |
 | 0.0.2   | Alpha  | Tidy the alpha: API, docs, release tooling | Done          |
-| 0.1     | Beta   | Representations and core API             | **This release** |
+| 0.1     | Beta   | Representations and core API             | **This release** (0.1.1) |
 | 0.2     | Beta   | Quantum image processing                 | Next            |
 | 0.3     | Beta   | Image analysis and security              | Planned         |
 | 0.4     | Beta   | Quantum neural layers                    | Planned         |
@@ -66,6 +66,10 @@ images within tolerance. First PyPI release and first `dev` to `master` merge.
 Shipped as planned. The gate is `tests/encoders/test_release_gate.py`. Batches use
 parameter broadcasting, so the basis encodings (NEQR, GQIR, NCQI) encode one image at a
 time. Shot-based decoding is tested for every encoder.
+
+**0.1.1** adds low-rank compression to FRQI, NEQR and amplitude (QPIE) encoding
+(`rank=` / `fidelity=`, after arXiv:2606.10874) and `hanai.resources.compression_tradeoff`
+to measure depth against accuracy.
 
 ## Beta v0.2: quantum image processing
 

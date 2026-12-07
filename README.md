@@ -15,7 +15,7 @@ classical machine learning together for images: quantum image encoders, quantum 
 operations, and quantum neural network layers that plug into PyTorch models.
 
 It is built on [PennyLane](https://pennylane.ai) and [PyTorch](https://pytorch.org).
-Hanai is in beta (version 0.1.0): the API may still change between minor versions until 1.0. See the
+Hanai is in beta (version 0.1.1): the API may still change between minor versions until 1.0. See the
 [changelog](https://github.com/yeray142/hanai/blob/master/CHANGELOG.md) for what changed and the
 [roadmap](https://yeray142.github.io/hanai/roadmap.html) for what comes next.
 
@@ -24,13 +24,16 @@ Hanai is in beta (version 0.1.0): the API may still change between minor version
 - **Quantum image encoders** (`hanai.encoders`): FRQI, NEQR, GQIR (any image size),
   Real Ket, qubit lattice, angle and amplitude encoding, plus MCQI, NCQI and QSMC/QSNC
   for colour images, all behind one `ImageEncoder` interface that can also decode a measurement
-  back into an image.
+  back into an image. FRQI, NEQR and amplitude (QPIE) encoders can also prepare a
+  low-rank Schmidt approximation of the image (`rank=` or `fidelity=`), with circuits
+  up to 99% shallower.
 - **Quantum image operations** (`hanai.operations`): flips, transpose and rotations as
   qubit permutations, and Quantum Hadamard Edge Detection (QHED).
 - **Quantum neural networks** (`hanai.qnn`, `hanai.layers`): a `BaseQNN` class for
   building PyTorch-compatible circuits, and a batched `QuanvolutionalLayer`.
 - **Resource counts** (`hanai.resources`): qubits, depth and gate counts of any encoder
-  or circuit, before and after decomposition into one- and two-qubit gates.
+  or circuit, before and after decomposition into one- and two-qubit gates, and the
+  depth versus accuracy trade-off of low-rank encoders.
 
 ## Installation
 
