@@ -105,6 +105,29 @@ inside a QNode when you do not need :meth:`~ImageEncoder.decode`.
    ncqi_embedding
    qsmc_embedding
 
+Low-rank compression
+--------------------
+
+:class:`FRQIEncoder`, :class:`NEQREncoder` and :class:`AmplitudeEncoder` (QPIE) take
+``rank=`` or ``fidelity=`` to prepare a low-rank Schmidt approximation of their state
+(arXiv:2606.10874); see :ref:`low-rank-encoders`. These functions do the work and also
+apply to any statevector.
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   low_rank_approximation
+   low_rank_state_preparation
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+   :nosignatures:
+
+   LowRankApproximation
+
 Reading states
 --------------
 

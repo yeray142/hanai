@@ -10,8 +10,39 @@ section becomes the new version, and the release is tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-07
+
+Patch release of Beta v0.1: low-rank compression for the FRQI, NEQR and amplitude
+(QPIE) encoders, after *Schmidt Decomposition-Based Methods for Efficient Quantum Image
+Encoding* (arXiv:2606.10874, 2026), plus the documentation work merged into `master`
+since 0.1.0. No breaking changes: every encoder behaves as before unless you pass the
+new arguments.
+
 ### Added
 
+- Low-rank encoders: `FRQIEncoder`, `NEQREncoder` and `AmplitudeEncoder` (QPIE) take
+  `rank=` (keep at most `r` Schmidt terms) or `fidelity=` (keep the fewest terms that
+  reach it), and `split=` for the cut between the two halves of the wires. They then
+  prepare the closest rank-`r` approximation of their state with low-rank state
+  preparation (Mottonen preparation of the Schmidt coefficients, CNOT copies, and
+  Householder or general-unitary isometries, whichever has fewer CNOTs). Wires,
+  `measure` and `decode` are unchanged. On a 32x32 image FRQI depth falls from
+  484,356 to 5,297 at rank 8 (MSE 0.004). Compressed encoders are not differentiable
+  and cannot batch.
+- `encoder.compress(rank=..., fidelity=...)` returns a compressed copy of an encoder,
+  `encoder.low_rank(image)` the `LowRankApproximation` it prepares (rank, fidelity,
+  Schmidt coefficients, approximate state), and `encoder.target_state(image)` the
+  exact statevector.
+- `hanai.encoders.low_rank_approximation` and `low_rank_state_preparation`: truncate the
+  Schmidt decomposition of, and prepare, any statevector.
+- `hanai.resources.compression_tradeoff` sweeps ranks or fidelities and returns
+  `CompressionPoint`s (rank, fidelity, MSE, PSNR and `ResourceCount`);
+  `tradeoff_table` formats them as Markdown. The resource guide has a low-rank table
+  next to the exact encoders.
+- Tutorial "Shallower encoders: low-rank compression": Schmidt spectra, choosing a rank
+  or fidelity, the depth versus accuracy trade-off for FRQI, QPIE and NEQR, and why
+  shallow circuits survive depolarising noise. The encoders guide has a new
+  "Low-rank compression" section.
 - Tutorials gallery on the docs site: Jupyter notebooks in `docs/tutorials/` are rendered
   as pages (myst-nb) with a filterable card gallery, level badges, and "Run in Colab",
   "Download notebook" and "View on GitHub" buttons. Nine tutorials, beginner to
@@ -151,7 +182,8 @@ First alpha on `dev`. Covers the original 2025 work and pull requests #4 to #8.
 - `pyproject.toml` packaging (Python 3.11+, PennyLane 0.43+, PyTorch 2.8+), pytest CI
   on Python 3.11 and 3.13, Sphinx docs, README and logo.
 
-[Unreleased]: https://github.com/yeray142/hanai/compare/v0.1.0...dev
+[Unreleased]: https://github.com/yeray142/hanai/compare/v0.1.1...master
+[0.1.1]: https://github.com/yeray142/hanai/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/yeray142/hanai/compare/v0.0.2...v0.1.0
 [0.0.2]: https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/yeray142/hanai/tree/v0.0.1

@@ -4,6 +4,9 @@ Every encoder implements :class:`~hanai.encoders.base.ImageEncoder`: ``num_wires
 ``__call__(image, wires)`` to queue the gates, ``measure(wires)`` and ``decode``.
 The lowercase ``*_embedding`` functions are one-line functional shortcuts, and
 :func:`state_to_image` decodes an image from a simulator's statevector.
+FRQI, NEQR and amplitude (QPIE) encoders can also prepare a low-rank Schmidt
+approximation of their state (``rank=`` or ``fidelity=``, see
+:func:`low_rank_approximation`), with far shallower circuits.
 """
 
 from .base import ImageEncoder
@@ -18,6 +21,7 @@ from .mcqi_embedding import MCQIEncoder, mcqi_embedding
 from .ncqi_embedding import NCQIEncoder, ncqi_embedding
 from .qsmc_embedding import QSMCEncoder, qsmc_embedding
 from .readout import state_to_image
+from .low_rank import LowRankApproximation, low_rank_approximation, low_rank_state_preparation
 
 __all__ = [
 	"ImageEncoder",
@@ -32,4 +36,5 @@ __all__ = [
 	"NCQIEncoder", "ncqi_embedding",
 	"QSMCEncoder", "qsmc_embedding",
 	"state_to_image",
+	"LowRankApproximation", "low_rank_approximation", "low_rank_state_preparation",
 ]

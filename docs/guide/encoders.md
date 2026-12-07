@@ -57,7 +57,9 @@ circuit of all (depth 1) when you can afford a qubit per pixel.
 State preparation is the expensive part of most quantum image algorithms: these
 reference circuits use one multi-controlled gate per pixel (FRQI) or per set bit
 (NEQR), so circuit depth grows with the number of pixels. {doc}`resources` measures
-that cost and compares every encoder on 4x4 and 8x8 images.
+that cost and compares every encoder on 4x4 and 8x8 images, and
+{ref}`low-rank-encoders` trades a little accuracy for much shallower FRQI, NEQR and
+amplitude circuits.
 
 ## FRQI
 
@@ -145,6 +147,65 @@ assert np.allclose(restored, image)
 
 An all-black image cannot be amplitude-encoded (there is nothing to normalise) and
 raises `ValueError`.
+
+(low-rank-encoders)=
+## Low-rank compression (FRQI, NEQR, QPIE)
+
+Following *Schmidt Decomposition-Based Methods for Efficient Quantum Image Encoding*
+([arXiv:2606.10874](https://arxiv.org/abs/2606.10874)), `FRQIEncoder`, `NEQREncoder`
+and `AmplitudeEncoder` (QPIE) can prepare the closest **rank-`r`** approximation of
+their state instead of the exact one. Cut the wires in two halves `A` and `B`; the
+Schmidt decomposition of the state across the cut is
+
+```{math}
+|I\rangle = \sum_{i=1}^{R} \lambda_i |u_i\rangle_A |v_i\rangle_B ,
+```
+
+and keeping the `r` largest terms (renormalised) gives fidelity
+`sum(lambda_i**2 for i <= r)` with the exact state. For FRQI the default cut separates
+the colour qubit and row bits from the column bits, so the Schmidt coefficients are
+essentially the singular values of the image, which fall off quickly for natural
+images. The low-rank state is prepared with a circuit whose size depends on `r` and
+the number of qubits, not on the number of pixels: FRQI depth drops by 95 to 99% at
+ranks that keep the image recognisable.
+
+```python
+from hanai.encoders import FRQIEncoder
+
+y, x = np.mgrid[0:1:8j, 0:1:8j]
+image = 0.5 + 0.4 * np.sin(3 * x) * np.cos(2 * y)    # a smooth 8x8 image
+
+encoder = FRQIEncoder(rank=2)                        # or FRQIEncoder(fidelity=0.99)
+wires = range(encoder.num_wires(image.shape))        # same 7 wires as exact FRQI
+
+@qml.qnode(qml.device("default.qubit"))
+def circuit(img):
+    encoder(img, wires)
+    return encoder.measure(wires)
+
+approx = encoder.low_rank(image)                     # what will be prepared
+print(approx.rank, approx.fidelity)                  # 2 terms, fidelity > 0.999
+restored = encoder.decode(circuit(image), image.shape)
+assert np.abs(restored - image).max() < 0.05
+```
+
+- `rank=r` keeps at most `r` terms; `fidelity=f` keeps the fewest terms that reach
+  fidelity `f`; `split=` sets how many wires (from `wires[0]`) go into part `A`
+  (default: half, rounded up). `encoder.compress(rank=r)` returns a compressed copy of
+  an existing encoder, and `encoder.low_rank(image)` returns the
+  {class}`~hanai.encoders.LowRankApproximation` (rank, fidelity, Schmidt
+  coefficients, approximate state) without building a circuit.
+- Wires, `measure` and `decode` are unchanged, so a compressed encoder is a drop-in
+  replacement. NEQR still decodes the most likely grey level per pixel, so a moderate
+  rank often decodes exactly.
+- The circuit is computed from a classical SVD of the full state: compressed
+  encoders are not differentiable with respect to the pixels and cannot batch.
+- {func}`~hanai.encoders.low_rank_state_preparation` prepares a low-rank
+  approximation of any statevector, and {func}`~hanai.resources.compression_tradeoff`
+  measures depth against accuracy ({doc}`resources`).
+
+The {doc}`/tutorials/low_rank_compression` tutorial walks through the spectrum, the
+depth versus accuracy trade-off and why shallow circuits survive noise.
 
 ## GQIR (any image size)
 

@@ -189,6 +189,52 @@ How to read them:
 - **Angle encoding** has depth 1 but needs one qubit per pixel, so it only fits small
   patches, as in {class}`~hanai.layers.QuanvolutionalLayer`.
 
+## Low-rank encoders
+
+FRQI, NEQR and amplitude (QPIE) encoders can prepare a low-rank Schmidt approximation
+of their state instead of the exact one ({ref}`low-rank-encoders`). The cost of the
+compressed circuit depends on the rank and the number of qubits, not on the number
+of pixels. On the same typical 8x8 image as above:
+
+<!-- resource-table:low-rank-8x8 -->
+| Encoder                    | Qubits | Depth | Gates | 2-qubit gates |
+|----------------------------|--------|-------|-------|---------------|
+| `FRQIEncoder()`            | 7      | 9796  | 16518 | 6144          |
+| `FRQIEncoder(rank=1)`      | 7      | 40    | 62    | 40            |
+| `FRQIEncoder(rank=2)`      | 7      | 301   | 548   | 143           |
+| `FRQIEncoder(rank=4)`      | 7      | 291   | 539   | 144           |
+| `NEQREncoder(2)`           | 8      | 34394 | 53450 | 20088         |
+| `NEQREncoder(2, rank=2)`   | 8      | 299   | 877   | 236           |
+| `NEQREncoder(2, rank=4)`   | 8      | 298   | 885   | 241           |
+| `AmplitudeEncoder()`       | 6      | 120   | 125   | 62            |
+| `AmplitudeEncoder(rank=2)` | 6      | 62    | 190   | 45            |
+<!-- /resource-table:low-rank-8x8 -->
+
+A random image like this one is a hard case for accuracy (its Schmidt spectrum is
+flat), so the counts say what a rank costs, not what it is worth. To see both,
+{func}`~hanai.resources.compression_tradeoff` sweeps the rank on your image and
+reports fidelity, decoded error and resources together;
+{func}`~hanai.resources.tradeoff_table` formats it:
+
+```python
+import numpy as np
+from hanai.encoders import FRQIEncoder
+from hanai.resources import compression_tradeoff, tradeoff_table
+
+y, x = np.mgrid[0:1:8j, 0:1:8j]
+image = 0.5 + 0.4 * np.sin(3 * x) * np.cos(2 * y)   # a smooth 8x8 image
+
+points = compression_tradeoff(FRQIEncoder(), image, ranks=[1, 2, 4])
+print(tradeoff_table(points))
+assert points[1].resources.depth < points[0].resources.depth  # rank 1 vs exact
+```
+
+Each row is a {class}`~hanai.resources.CompressionPoint` with `rank`, `fidelity`,
+`mse`, `psnr` and the `resources` of the circuit; the first row is the exact
+encoder. The {doc}`/tutorials/low_rank_compression` tutorial runs this sweep on a
+32x32 image and adds a noise model.
+
 These counts use PennyLane's default decompositions. They are a reproducible baseline
 for comparing representations, not the best compilation possible: a compiler with
-ancilla qubits or a native multi-controlled gate can do much better on FRQI and NEQR.
+ancilla qubits or a native multi-controlled gate can do much better on FRQI and NEQR,
+and so can low-rank compression, if an approximate image is acceptable.
