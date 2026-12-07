@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yeray142/hanai/dev/docs/_static/logo-dark.svg">
-    <img alt="Hanai: quantum computer vision" src="https://raw.githubusercontent.com/yeray142/hanai/dev/docs/_static/logo.svg" width="480">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yeray142/hanai/master/docs/_static/logo-dark.svg">
+    <img alt="Hanai: quantum computer vision" src="https://raw.githubusercontent.com/yeray142/hanai/master/docs/_static/logo.svg" width="480">
   </picture>
 </p>
 
