@@ -83,6 +83,96 @@ expected = 1.0 - np.roll(image, 1, axis=1)
 assert np.allclose(encoder.decode(shifted_negative(image), image.shape), expected)
 ```
 
+## Full translation
+
+`translate` wraps pixels round the edges. `translate_full(row_wires, col_wires,
+pixel_wires, work_wires, rows=0, cols=0)` drops them instead and fills the uncovered
+band with black, the non-cyclic translation of Wang et al. (2015). After the cyclic
+shift, one flag wire per axis marks the positions that wrapped (at most `log2 N`
+multi-controlled `X` gates, from a binary comparison with the shift), and the pixel
+wires are swapped into fresh garbage wires there. Pass the colour qubit (FRQI) or the
+intensity register (NEQR, GQIR, QUALPI) as `pixel_wires`, and `len(pixel_wires) + 2`
+fresh `work_wires`. Measure only the encoder's wires: the work wires are traced out.
+
+```python
+import numpy as np
+import pennylane as qml
+from hanai.encoders import FRQIEncoder
+from hanai.operations import frqi_position_registers, translate_full
+
+image = np.arange(16).reshape(4, 4) / 15
+encoder = FRQIEncoder()
+wires = list(range(5))
+work = [5, 6, 7]  # row flag, column flag, garbage for the colour qubit
+
+@qml.qnode(qml.device("default.qubit"))
+def shifted():
+    encoder(image, wires)
+    translate_full(*frqi_position_registers(wires), wires[:1], work, rows=1, cols=-2)
+    return encoder.measure(wires)
+
+expected = np.zeros_like(image)
+expected[1:, :2] = image[:3, 2:]
+assert np.allclose(encoder.decode(shifted(), image.shape), expected)
+```
+
+Amplitude encodings have no pixel wires to blank, so they only support `translate`.
+
+## Scaling by powers of two
+
+Position registers are big-endian, so the low-order qubits of an axis pick a pixel
+inside a block of neighbours.
+
+- `scale_up(new_row_wires, new_col_wires)` puts fresh wires in `|+>` with one Hadamard
+  each. Read the image back with the new wires appended to their axis (after the old
+  register): each pixel becomes a `2^a x 2^b` block, the same as
+  `np.kron(image, np.ones((2**a, 2**b)))`. No post-selection is needed.
+- `scale_down(row_wires, col_wires, rows=2, cols=2, offset=(0, 0))` measures the
+  low-order qubits with post-selection on `offset`, keeping
+  `image[oy::rows, ox::cols]`, and returns the kept registers. It succeeds on a fraction
+  `1 / (rows * cols)` of the shots; PennyLane renormalises on a simulator, and
+  `qml.state()` is not available after post-selection, so return probabilities.
+
+Both work on FRQI, NEQR, GQIR, QUALPI and amplitude encodings.
+
+```python
+import numpy as np
+import pennylane as qml
+from hanai.encoders import NEQREncoder
+from hanai.operations import neqr_position_registers, scale_down, scale_up
+
+image = np.array([[0.0, 1/3], [2/3, 1.0]])
+encoder = NEQREncoder(intensity_bits=2)
+wires = list(range(encoder.num_wires(image.shape)))  # intensity 0-1, row 2, column 3
+
+@qml.qnode(qml.device("default.qubit"))
+def enlarged():
+    encoder(image, wires)
+    scale_up([4], [5])
+    return encoder.measure([0, 1, 2, 4, 3, 5])  # old row bit, new row bit, then columns
+
+big = encoder.decode(enlarged(), (4, 4))
+assert np.allclose(big, np.kron(image, np.ones((2, 2))))
+
+@qml.qnode(qml.device("default.qubit"))
+def shrunk():
+    encoder(big, list(range(6)))
+    rows, cols = scale_down(*neqr_position_registers(range(6), 2), offset=(1, 1))
+    return encoder.measure([0, 1, *rows, *cols])
+
+assert np.allclose(encoder.decode(shrunk(), (2, 2)), image)
+```
+
+## Arbitrary rotation and zoom of QUALPI images
+
+On a {class}`~hanai.encoders.QUALPIEncoder` image (see {ref}`the QUALPI section of the
+encoder guide <qualpi-log-polar-images>`), `qualpi_rotate(theta_wires, steps)` turns the
+image counter-clockwise by `steps * 360 / 2^n` degrees with one adder on the angle
+register, so any multiple of the angular step costs the same. `qualpi_scale(rho_wires,
+steps, pixel_wires, work_wires)` zooms by the grid's radial ratio to the power `steps`
+by shifting the radius register, filling the uncovered rings with black like
+`translate_full` (it needs `len(pixel_wires) + 1` work wires).
+
 ## Edge detection with QHED
 
 Quantum Hadamard Edge Detection (Yao et al., Phys. Rev. X 7, 031041, 2017) puts an

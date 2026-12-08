@@ -43,6 +43,9 @@ Encoders for single-channel images of any shape (``(H, W)``, ``(N,)``, ...).
    * - :class:`GQIREncoder`
      - :math:`q + \lceil\log_2 H\rceil + \lceil\log_2 W\rceil`
      - :math:`q` bits, with one register per axis
+   * - :class:`QUALPIEncoder`
+     - :math:`q + m + n` for :math:`2^m` radii, :math:`2^n` angles
+     - :math:`q` bits, on a log-polar grid
    * - :class:`RealKetEncoder`
      - :math:`\lceil\log_2 H\rceil + \lceil\log_2 W\rceil`
      - an amplitude, positions in quadtree order
@@ -64,6 +67,7 @@ Encoders for single-channel images of any shape (``(H, W)``, ``(N,)``, ...).
    FRQIEncoder
    NEQREncoder
    GQIREncoder
+   QUALPIEncoder
    RealKetEncoder
    AmplitudeEncoder
    AngleEncoder
@@ -97,6 +101,7 @@ inside a QNode when you do not need :meth:`~ImageEncoder.decode`.
    frqi_embedding
    neqr_embedding
    gqir_embedding
+   qualpi_embedding
    real_ket_embedding
    amplitude_embedding
    angle_embedding
@@ -127,6 +132,21 @@ apply to any statevector.
    :nosignatures:
 
    LowRankApproximation
+
+Log-polar sampling
+------------------
+
+Classical resampling for :class:`QUALPIEncoder`: from a Cartesian image to the
+``(radii, angles)`` grid and back.
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   log_polar_grid
+   log_polar_sample
+   log_polar_to_cartesian
 
 Reading states
 --------------

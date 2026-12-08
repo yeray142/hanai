@@ -117,6 +117,7 @@ they always match the code.
 | `NEQREncoder(2)`        | 6      | 2010  | 2974  | 1064          |
 | `GQIREncoder(8)`        | 12     | 8503  | 12948 | 4636          |
 | `GQIREncoder(2)`        | 6      | 2010  | 2974  | 1064          |
+| `QUALPIEncoder(8)`      | 12     | 8503  | 12948 | 4636          |
 | `AmplitudeEncoder()`    | 4      | 26    | 29    | 14            |
 | `RealKetEncoder()`      | 4      | 26    | 29    | 14            |
 | `AngleEncoder()`        | 16     | 1     | 16    | 0             |
@@ -133,6 +134,7 @@ they always match the code.
 | `NEQREncoder(2)`        | 8      | 34394  | 53450  | 20088         |
 | `GQIREncoder(8)`        | 14     | 133919 | 209484 | 78732         |
 | `GQIREncoder(2)`        | 8      | 34394  | 53450  | 20088         |
+| `QUALPIEncoder(8)`      | 14     | 133919 | 209484 | 78732         |
 | `AmplitudeEncoder()`    | 6      | 120    | 125    | 62            |
 | `RealKetEncoder()`      | 6      | 120    | 125    | 62            |
 | `AngleEncoder()`        | 64     | 1      | 64     | 0             |

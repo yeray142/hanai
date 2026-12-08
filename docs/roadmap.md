@@ -84,6 +84,10 @@ to measure depth against accuracy.
 **Done when:** every operation matches a NumPy reference implementation on small
 images in tests.
 
+**Status:** the geometric tools are built on `release/v0.2`: cyclic and full translation,
+scaling up and down by powers of two, and the QUALPI encoder with arbitrary rotation and
+zoom. Inversion is done; the colour, transform, filtering and edge-detection items remain.
+
 ## Beta v0.3: image analysis and security
 
 | Category      | Deliverables |
