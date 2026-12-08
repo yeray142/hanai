@@ -44,7 +44,8 @@ Permutations of the position basis states, built from ``X`` and ``SWAP`` gates o
 Translation
 -----------
 
-Cyclic shifts of the position registers (``np.roll``), one QFT-based adder per axis.
+Cyclic shifts of the position registers (``np.roll``), one QFT-based adder per axis,
+and the full (non-cyclic) translation that fills the uncovered band with black.
 
 .. autosummary::
    :toctree: generated/
@@ -52,6 +53,35 @@ Cyclic shifts of the position registers (``np.roll``), one QFT-based adder per a
    :nosignatures:
 
    translate
+   translate_full
+
+Scaling
+-------
+
+Nearest-neighbour scaling by powers of two: new low-order position qubits in ``|+>`` to
+enlarge, post-selected low-order qubits to shrink.
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   scale_up
+   scale_down
+
+Log-polar (QUALPI) rotation and zoom
+------------------------------------
+
+On a :class:`~hanai.encoders.QUALPIEncoder` image, rotation by any multiple of the
+angular step and zoom by any power of the radial ratio are single shifts.
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   qualpi_rotate
+   qualpi_scale
 
 Pixel operations
 ----------------

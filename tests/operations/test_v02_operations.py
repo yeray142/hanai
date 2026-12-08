@@ -1,8 +1,11 @@
 """Beta v0.2 ("quantum image processing") operations against NumPy reference implementations.
 
 The v0.2 release gate from the roadmap: every operation matches a NumPy reference on small
-images. ``CASES`` holds the operations built so far; ``PLANNED`` lists the rest of the
-roadmap. A planned name that appears in :mod:`hanai.operations` fails
+images. ``CASES`` holds the permutations and pixel operations, compared state by state.
+The geometric tools that need extra wires or post-selection (``translate_full``,
+``scale_up``, ``scale_down``, ``qualpi_rotate``, ``qualpi_scale``) are compared on the
+decoded image in :mod:`tests.operations.test_v02_geometric`. ``PLANNED`` lists the rest
+of the roadmap. A planned name that appears in :mod:`hanai.operations` fails
 ``test_planned_operation_not_exported_yet`` until it moves into ``CASES`` with its reference.
 """
 
@@ -31,7 +34,6 @@ CASES = [
 ]
 
 PLANNED = [
-	"scale_up", "scale_down", "qualpi_rotate",
 	"colour_transform", "swap_channels",
 	"image_qft", "hadamard_transform", "haar_wavelet", "d4_wavelet",
 	"low_pass", "high_pass",

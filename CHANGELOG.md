@@ -21,6 +21,26 @@ package version is `0.2.0.dev0` until the release.
   GQIR and amplitude-encoded images, square or not.
 - `hanai.operations.invert`: the image negative (`x -> 1 - x`) with one `X` per colour
   or intensity qubit.
+- `hanai.operations.translate_full`: non-cyclic translation (Wang et al., 2015). Pixels
+  that leave the image are dropped and the uncovered band becomes black; one flag qubit
+  per moving axis marks the wrapped positions with at most `log2 N` multi-controlled `X`
+  gates, and the colour or intensity qubits are swapped into fresh work wires there.
+  Works on FRQI, NEQR, GQIR, QUALPI and the colour encoders.
+- `hanai.operations.scale_up` and `scale_down`: nearest-neighbour scaling by powers of
+  two. `scale_up` puts new low-order position qubits in `|+>` (`np.kron` with a block of
+  ones); `scale_down` post-selects low-order position qubits on an offset
+  (`image[oy::rows, ox::cols]`). Both work on every basis-position encoding, amplitude
+  included.
+- `hanai.encoders.QUALPIEncoder` and `qualpi_embedding`: QUALPI, quantum images in
+  log-polar coordinates (Zhang, Lu, Gao and Xu, 2013), with `registers()` returning
+  `(intensity, rho, theta)`. `log_polar_grid`, `log_polar_sample` and
+  `log_polar_to_cartesian` resample Cartesian images onto the grid and back.
+- `hanai.operations.qualpi_rotate` (rotation by any multiple of `2 pi / 2^n` with one
+  adder) and `qualpi_scale` (zoom by powers of the radial ratio, black-filled).
+- Tutorial *Rotate and zoom with log-polar images (QUALPI)*, guide sections on full
+  translation, scaling and QUALPI, and `tests/operations/test_v02_geometric.py`, which
+  checks every new operation against NumPy on FRQI, NEQR, GQIR, amplitude and QUALPI
+  images.
 - `tests/operations/test_v02_operations.py`: the v0.2 release gate. Every v0.2 operation
   is checked against a NumPy reference on FRQI and NEQR images; operations still to
   build are listed there and skipped.

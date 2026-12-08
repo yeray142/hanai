@@ -22,6 +22,7 @@ from hanai.encoders import (
 	NCQIEncoder,
 	NEQREncoder,
 	QSMCEncoder,
+	QUALPIEncoder,
 	QubitLatticeEncoder,
 	RealKetEncoder,
 )
@@ -37,6 +38,7 @@ GREY_ENCODERS = {
 	"NEQREncoder(2)": NEQREncoder(2),
 	"GQIREncoder(8)": GQIREncoder(8),
 	"GQIREncoder(2)": GQIREncoder(2),
+	"QUALPIEncoder(8)": QUALPIEncoder(8),
 	"AmplitudeEncoder()": AmplitudeEncoder(),
 	"RealKetEncoder()": RealKetEncoder(),
 	"AngleEncoder()": AngleEncoder(),

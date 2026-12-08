@@ -42,6 +42,7 @@ For an image of `N` pixels:
 | `AngleEncoder`       | `N`                | rotation `pi x` on its own qubit           | yes | standard QML feature map |
 | `AmplitudeEncoder`   | `ceil(log2 N)`     | amplitude `x / ||x||`                      | yes | QPIE, Yao et al., 2017 |
 | `GQIREncoder(q)`     | `q + ceil(log2 H) + ceil(log2 W)` | `q`-bit basis string at its true `(y, x)` | no | Jiang, Abd-El-Atty, Wang, 2015 |
+| `QUALPIEncoder(q)`   | `q + m + n` for `2^m` radii and `2^n` angles | `q`-bit basis string on a log-polar grid | no | Zhang, Lu, Gao, Xu, 2013 |
 | `RealKetEncoder`     | `ceil(log2 H) + ceil(log2 W)` | amplitude `x / ||x||`, quadtree order | yes | Latorre, 2005 |
 | `QubitLatticeEncoder(c)` | `c N`          | angle `(pi/2) x` on its own qubit, `c` copies | yes | Venegas-Andraca, Bose, 2003 |
 
@@ -50,7 +51,8 @@ brightness (pass `norm` to `decode`); FRQI adds one qubit and keeps each pixel's
 independent; NEQR is exact and suits algorithms that compare or copy pixel values;
 angle encoding needs a qubit per pixel, so use it for patches or pooled features, as
 {class}`~hanai.layers.QuanvolutionalLayer` does. GQIR is NEQR for images whose sides
-are not powers of two; Real Ket is amplitude encoding in an order that makes image
+are not powers of two, and QUALPI is GQIR on a log-polar resampling of the image, where
+rotations and zooms become single shifts; Real Ket is amplitude encoding in an order that makes image
 detail show up as entanglement between scales; the qubit lattice is the shallowest
 circuit of all (depth 1) when you can afford a qubit per pixel.
 
@@ -238,6 +240,47 @@ def circuit(img):
 
 restored = encoder.decode(circuit(image), image.shape)
 assert np.allclose(restored, np.round(image * 15) / 15)
+```
+
+(qualpi-log-polar-images)=
+## QUALPI (log-polar images)
+
+QUALPI (Zhang, Lu, Gao and Xu, 2013) stores an image sampled on a log-polar grid around
+its centre: a `q`-bit intensity register, then an `m`-qubit log-radius register `|rho>`
+and an `n`-qubit angle register `|theta>`. Radius `i` is
+`min_radius * (max_radius / min_radius) ** (i / (radii - 1))` and angle `j` is
+`2 pi j / angles`, counter-clockwise from the right. Because a rotation about the centre
+only changes `theta` and a zoom only changes `log r`, both become one shift of a register:
+{func}`~hanai.operations.qualpi_rotate` and {func}`~hanai.operations.qualpi_scale`.
+
+The resampling is classical. {func}`~hanai.encoders.log_polar_sample` maps a Cartesian
+`(H, W)` image to the `(radii, angles)` grid that `QUALPIEncoder` encodes (both powers of
+two), and {func}`~hanai.encoders.log_polar_to_cartesian` maps a decoded log-polar image
+back. The encoder round trip on the log-polar image is exact; the resampling is lossy
+far from the centre.
+
+```python
+import numpy as np
+import pennylane as qml
+from hanai.encoders import QUALPIEncoder, log_polar_sample
+from hanai.operations import qualpi_rotate
+
+image = np.zeros((15, 15))
+image[:7, 8:] = 1.0  # top-right quadrant
+log_polar = log_polar_sample(image, radii=4, angles=8, max_radius=7)
+
+encoder = QUALPIEncoder(intensity_bits=1)
+wires = list(range(encoder.num_wires(log_polar.shape)))  # 1 + 2 + 3
+
+@qml.qnode(qml.device("default.qubit"))
+def rotated():
+    encoder(log_polar, wires)
+    _, rho, theta = encoder.registers(wires, log_polar.shape)
+    qualpi_rotate(theta, steps=2)  # 2 of 8 angular steps = 90 degrees
+    return encoder.measure(wires)
+
+turned = encoder.decode(rotated(), log_polar.shape)
+assert np.allclose(turned, log_polar_sample(np.rot90(image), 4, 8, max_radius=7))
 ```
 
 ## Real Ket
