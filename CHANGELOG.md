@@ -44,6 +44,29 @@ package version is `0.2.0.dev0` until the release.
 - `tests/operations/test_v02_operations.py`: the v0.2 release gate. Every v0.2 operation
   is checked against a NumPy reference on FRQI and NEQR images; operations still to
   build are listed there and skipped.
+- `hanai.operations.colour_transform`: add a value to every pixel of an FRQI or MCQI
+  image with one `RY` on the colour qubit; for MCQI, one shift per channel through
+  rotations controlled on the channel register (Le et al., 2011; Sun et al., 2013).
+- `hanai.operations.swap_channels`: reorder colour channels (`image[perm]`), with one
+  permutation unitary on the MCQI channel register or `SWAP`s between NCQI channel
+  registers.
+- `hanai.operations.image_qft` (2D QFT, matching `np.fft.fft2(norm="ortho")`, and its
+  inverse), `hadamard_transform` (2D Walsh-Hadamard), `haar_wavelet` and `d4_wavelet`
+  (multi-level 2D Haar and Daubechies D4 transforms in Mallat order, after Fijany and
+  Williams, 1998). One-axis transforms and non-square images are supported.
+- `hanai.operations.low_pass` and `high_pass`: box filters in the Fourier basis of an
+  amplitude-encoded image, with three work wires and one post-selected flag, matching
+  `ifft2(fft2(image) * mask)`.
+- `hanai.operations.convolve`, `qsobel` and `laplacian_edge_detection`: cyclic
+  small-kernel correlation of an amplitude-encoded image as a linear combination of
+  controlled translations, post-selected on the index register. `qsobel` returns both
+  Sobel gradients at once on a direction qubit, so summing over it gives the squared
+  gradient magnitude; `laplacian_edge_detection` uses the 4- or 8-neighbour Laplacian.
+- `tests/operations/test_v02_processing.py`: the colour, transform, filtering and
+  edge-detection part of the v0.2 gate, against NumPy references on 4x4, 8x8 and 4x8
+  images. Every operation on the v0.2 roadmap is now built.
+- Tutorial *Filter and find edges in the frequency domain* and guide sections on colour
+  operations, transforms, filtering and Sobel/Laplacian edge detection.
 
 ### Changed
 

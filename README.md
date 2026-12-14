@@ -29,8 +29,9 @@ Hanai is in beta (version 0.1.1): the API may still change between minor version
   up to 99% shallower.
 - **Quantum image operations** (`hanai.operations`): flips, transpose and rotations as
   qubit permutations, cyclic and full translation, scaling by powers of two, rotation
-  by any angle and zoom of log-polar (QUALPI) images, intensity inversion, and Quantum
-  Hadamard Edge Detection (QHED).
+  by any angle and zoom of log-polar (QUALPI) images, intensity inversion, colour-qubit
+  shifts and channel swaps, Fourier, Hadamard and Haar/D4 wavelet transforms,
+  low-pass and high-pass filtering, and edge detection (QHED, Sobel, Laplacian).
 - **Quantum neural networks** (`hanai.qnn`, `hanai.layers`): a `BaseQNN` class for
   building PyTorch-compatible circuits, and a batched `QuanvolutionalLayer`.
 - **Resource counts** (`hanai.resources`): qubits, depth and gate counts of any encoder
@@ -156,8 +157,12 @@ assert np.allclose(out, np.rot90(image))
 Available: `flip_horizontal`, `flip_vertical`, `transpose`, `rotate_90`, `rotate_180`,
 `rotate`, `translate` (cyclic, like `np.roll`), `translate_full` (black fill),
 `scale_up` and `scale_down` (powers of two, nearest neighbour), `qualpi_rotate` and
-`qualpi_scale` (on QUALPI images), `invert` (image negative), plus
-`frqi_position_registers` and `neqr_position_registers`.
+`qualpi_scale` (on QUALPI images), `invert` (image negative), `colour_transform` and
+`swap_channels` (FRQI, MCQI and NCQI colour), `image_qft`, `hadamard_transform`,
+`haar_wavelet` and `d4_wavelet` (transforms), `low_pass` and `high_pass` (frequency
+filters), `convolve`, `qsobel` and `laplacian_edge_detection` (small-kernel
+convolutions on amplitude-encoded images), plus `frqi_position_registers` and
+`neqr_position_registers`.
 
 Edge detection uses QHED (Yao et al., 2017). `qhed(position_wires, ancilla)` applies the
 circuit to any register, and `frqi_edge_detection` runs the whole pipeline on a square
@@ -267,7 +272,7 @@ make html        # output in docs/_build/html
 ```
 hanai/
 ├── encoders/     grey-scale and colour encoders (ImageEncoder interface), state_to_image
-├── operations/   geometric transforms, translation, scaling, log-polar ops, inversion, QHED
+├── operations/   geometric, colour, Fourier/wavelet transforms, filters, edge detection
 ├── qnn/          BaseQNN
 ├── layers/       QuanvolutionalLayer
 └── resources/    qubit, depth and gate counts
