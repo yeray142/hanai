@@ -73,6 +73,12 @@ package version is `0.2.0.dev0` until the release.
 - CI and the docs build also run on pushes to `release/**` branches, where each version
   is now developed.
 
+### Fixed
+
+- `tests/resources/test_docs_tables.py` failed on CI for the low-rank rows: their gate
+  counts come from a numerical unitary decomposition and shift by a few percent between
+  NumPy/SciPy builds. Those rows now match within 5%; every other row stays exact.
+
 ## [0.1.1] - 2026-12-07
 
 Patch release of Beta v0.1: low-rank compression for the FRQI, NEQR and amplitude
