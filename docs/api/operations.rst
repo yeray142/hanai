@@ -93,16 +93,64 @@ Pixel operations
 
    invert
 
-Edge detection
---------------
+Colour and channel operations
+-----------------------------
 
-Quantum Hadamard Edge Detection (QHED, Yao et al., 2017) and its building blocks.
+Rotations of the FRQI or MCQI colour qubit (per channel for MCQI) and permutations of the
+MCQI channel register or the NCQI channel registers.
 
 .. autosummary::
    :toctree: generated/
    :template: autosummary/function.rst
    :nosignatures:
 
+   colour_transform
+   swap_channels
+
+Transforms
+----------
+
+Unitaries on the position registers: on an amplitude-encoded image these are the 2D
+Fourier, Walsh-Hadamard, Haar and Daubechies D4 transforms.
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   image_qft
+   hadamard_transform
+   haar_wavelet
+   d4_wavelet
+
+Filtering and convolution
+-------------------------
+
+Post-selected circuits on amplitude-encoded images: a box filter in the Fourier basis,
+and small-kernel correlations as linear combinations of cyclic shifts.
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   low_pass
+   high_pass
+   convolve
+
+Edge detection
+--------------
+
+Quantum Hadamard Edge Detection (QHED, Yao et al., 2017) and its building blocks, and the
+Sobel and Laplacian operators on amplitude-encoded images.
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   qsobel
+   laplacian_edge_detection
    frqi_edge_detection
    qhed
    decrement

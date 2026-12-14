@@ -4,9 +4,11 @@ The v0.2 release gate from the roadmap: every operation matches a NumPy referenc
 images. ``CASES`` holds the permutations and pixel operations, compared state by state.
 The geometric tools that need extra wires or post-selection (``translate_full``,
 ``scale_up``, ``scale_down``, ``qualpi_rotate``, ``qualpi_scale``) are compared on the
-decoded image in :mod:`tests.operations.test_v02_geometric`. ``PLANNED`` lists the rest
-of the roadmap. A planned name that appears in :mod:`hanai.operations` fails
-``test_planned_operation_not_exported_yet`` until it moves into ``CASES`` with its reference.
+decoded image in :mod:`tests.operations.test_v02_geometric`, and the colour, transform,
+filtering and edge-detection operations in :mod:`tests.operations.test_v02_processing`.
+``PLANNED`` lists roadmap operations that are not built yet (none left for v0.2). A planned
+name that appears in :mod:`hanai.operations` fails ``test_planned_operation_not_exported_yet``
+until it moves into a gate file with its NumPy reference.
 """
 
 import numpy as np
@@ -33,12 +35,7 @@ CASES = [
 	 lambda a: np.roll(1.0 - a, 2, axis=0)),
 ]
 
-PLANNED = [
-	"colour_transform", "swap_channels",
-	"image_qft", "hadamard_transform", "haar_wavelet", "d4_wavelet",
-	"low_pass", "high_pass",
-	"qsobel", "laplacian_edge_detection",
-]
+PLANNED: list = []
 
 
 def _registers(wires, layout):
@@ -112,3 +109,15 @@ def test_planned_operation_not_exported_yet(name):
 	if not hasattr(ops, name):
 		pytest.skip(f"{name} is planned for v0.2 and not built yet")
 	pytest.fail(f"{name} is now exported: move it into CASES with a NumPy reference")
+
+
+def test_every_v02_operation_is_built():
+	"""The v0.2 gate: every roadmap operation is exported, so nothing is left in PLANNED."""
+	assert PLANNED == []
+	for name in [
+		"translate", "translate_full", "scale_up", "scale_down", "qualpi_rotate", "qualpi_scale",
+		"invert", "colour_transform", "swap_channels",
+		"image_qft", "hadamard_transform", "haar_wavelet", "d4_wavelet",
+		"low_pass", "high_pass", "qsobel", "laplacian_edge_detection",
+	]:
+		assert hasattr(ops, name), name

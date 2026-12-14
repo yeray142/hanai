@@ -12,16 +12,18 @@ Qiskit support lands at v0.5, once the API it has to plug into is settled. `dev`
 into `master` first at Beta v0.1, then at every minor release (see {doc}`releasing`).
 
 This is a plan, not a promise: scope and order may change, and the {doc}`changelog`
-records what actually shipped.
+records what actually shipped. Every deliverable of a started version has a status:
+**Done** with the version that shipped it, or **Pending**. Status checked against the
+code on `master` and `release/v0.2`, the git tags and the package indexes on 2026-12-14.
 
 ## At a glance
 
 | Version | Stage  | Theme                                    | Status          |
 |---------|--------|------------------------------------------|-----------------|
 | 0.0.1   | Alpha  | First encoders, operations, QNN layer    | Done            |
-| 0.0.2   | Alpha  | Tidy the alpha: API, docs, release tooling | Done          |
-| 0.1     | Beta   | Representations and core API             | **This release** (0.1.1) |
-| 0.2     | Beta   | Quantum image processing                 | Next            |
+| 0.0.2   | Alpha  | Tidy the alpha: API, docs, release tooling | Done (tags pending) |
+| 0.1     | Beta   | Representations and core API             | Done: 0.1.0 on PyPI; 0.1.1 merged, not yet tagged |
+| 0.2     | Beta   | Quantum image processing                 | **Built** on `release/v0.2` (0.2.0.dev0), release pending |
 | 0.3     | Beta   | Image analysis and security              | Planned         |
 | 0.4     | Beta   | Quantum neural layers                    | Planned         |
 | 0.5     | Beta   | Backends, hardware and noise (Qiskit, IBM) | Planned       |
@@ -42,26 +44,37 @@ records what actually shipped.
 
 ## Alpha v0.0.2: tidy the alpha (done)
 
-| Category  | Deliverables |
-|-----------|--------------|
-| API       | Export `BaseQNN` from `hanai.qnn`; one public import path per class; docstrings on every public symbol |
-| Packaging | `CHANGELOG.md`; first upload to TestPyPI; git tags per release |
-| Quality   | Coverage report in CI; docs pages for `hanai.qnn` and `hanai.layers` |
+| Category  | Deliverable | Status |
+|-----------|-------------|--------|
+| API       | Export `BaseQNN` from `hanai.qnn` | Done (0.0.2) |
+| API       | One public import path per class, enforced by `tests/api` | Done (0.0.2) |
+| API       | Docstrings on every public symbol | Done (0.0.2) |
+| Packaging | `CHANGELOG.md` | Done (0.0.2) |
+| Packaging | Release workflow and first upload to TestPyPI | Done: workflow in 0.0.2, first upload was 0.1.0 |
+| Packaging | Git tags per release | Pending: only `v0.1.0` is tagged; `v0.0.1`, `v0.0.2` and `v0.1.1` are not |
+| Quality   | Coverage report in CI (`fail_under = 90`) | Done (0.0.2) |
+| Quality   | Docs pages for `hanai.qnn` and `hanai.layers` | Done (0.0.2) |
 
-**Done when:** `pip install hanai` from TestPyPI runs the quanvolution example.
+**Done when:** `pip install hanai` from TestPyPI runs the quanvolution example. Met with
+0.1.0, the first version uploaded: the release workflow installs it from TestPyPI and
+runs the example.
 
-## Beta v0.1: representations and core API (this release)
+## Beta v0.1: representations and core API (done)
 
-| Category  | Deliverables |
-|-----------|--------------|
-| Encoders  | Qubit Lattice, Real Ket, MCQI, NCQI, GQIR/INEQR (non-power-of-two sizes), QSMC/QSNC |
-| Encoders  | Colour images and batches through the existing `ImageEncoder` interface |
-| Readout   | Shot-based decode for every encoder; `state_to_image` utility for statevector checks |
-| Resources | `hanai.resources`: qubits, depth, two-qubit gate count per circuit |
-| Docs      | Encoder gallery notebook comparing qubits and fidelity per representation |
+| Category  | Deliverable | Status |
+|-----------|-------------|--------|
+| Encoders  | Qubit Lattice, Real Ket, GQIR/INEQR (non-power-of-two sizes) | Done (0.1.0) |
+| Encoders  | MCQI, NCQI, QSMC/QSNC colour encoders | Done (0.1.0) |
+| Encoders  | Colour images and batches through the `ImageEncoder` interface | Done (0.1.0) |
+| Readout   | Shot-based decode for every encoder | Done (0.1.0) |
+| Readout   | `state_to_image` for statevector checks | Done (0.1.0) |
+| Resources | `hanai.resources`: qubits, depth, two-qubit gate count per circuit | Done (0.1.0) |
+| Docs      | Encoder gallery notebook comparing qubits and fidelity | Done (0.1.0) |
+| Release   | First PyPI release and first `dev` to `master` merge | Done (0.1.0 on PyPI) |
+| Encoders  | Low-rank (Schmidt) FRQI, NEQR and QPIE encoders, `compression_tradeoff` | Done (0.1.1, merged into `master`; tag and PyPI upload pending) |
 
 **Done when:** each encoder round-trips (encode then decode) on 4x4 and 8x8 test
-images within tolerance. First PyPI release and first `dev` to `master` merge.
+images within tolerance. First PyPI release and first `dev` to `master` merge. Met.
 
 Shipped as planned. The gate is `tests/encoders/test_release_gate.py`. Batches use
 parameter broadcasting, so the basis encodings (NEQR, GQIR, NCQI) encode one image at a
@@ -73,22 +86,38 @@ to measure depth against accuracy.
 
 ## Beta v0.2: quantum image processing
 
-| Category          | Deliverables |
-|-------------------|--------------|
-| Geometric         | Translation (cyclic and full), scaling up and down, arbitrary rotation via QUALPI |
-| Pixel and colour  | Inversion, colour-qubit transforms, MCQI channel operations |
-| Transforms        | QFT, Hadamard and Haar/D4 wavelet transforms on images |
-| Filtering         | Frequency-domain low-pass and high-pass |
-| Edge detection    | QSobel on NEQR; one Laplacian-style variant next to the existing QHED |
+| Category          | Deliverable | Status |
+|-------------------|-------------|--------|
+| Geometric         | Cyclic translation (`translate`) | Done (0.2.0) |
+| Geometric         | Full translation with black fill (`translate_full`) | Done (0.2.0) |
+| Geometric         | Scaling up and down by powers of two (`scale_up`, `scale_down`) | Done (0.2.0) |
+| Geometric         | Arbitrary rotation and zoom via QUALPI (`QUALPIEncoder`, `qualpi_rotate`, `qualpi_scale`) | Done (0.2.0) |
+| Pixel and colour  | Inversion (`invert`) | Done (0.2.0) |
+| Pixel and colour  | Colour-qubit transforms (`colour_transform`) | Done (0.2.0) |
+| Pixel and colour  | MCQI channel operations (per-channel `colour_transform`, `swap_channels`, also NCQI) | Done (0.2.0) |
+| Transforms        | QFT (`image_qft`) and Hadamard (`hadamard_transform`) | Done (0.2.0) |
+| Transforms        | Haar and D4 wavelets (`haar_wavelet`, `d4_wavelet`) | Done (0.2.0) |
+| Filtering         | Frequency-domain low-pass and high-pass (`low_pass`, `high_pass`) | Done (0.2.0) |
+| Edge detection    | QSobel (`qsobel`) | Done (0.2.0) on amplitude-encoded images; the NEQR arithmetic variant is pending |
+| Edge detection    | Laplacian variant next to QHED (`laplacian_edge_detection`, `convolve`) | Done (0.2.0) |
+| Release           | Tag `v0.2.0`, merge `release/v0.2` into `master`, PyPI upload | Pending |
+
+"0.2.0" means built on the `release/v0.2` branch (version `0.2.0.dev0`) and not yet
+released.
 
 **Done when:** every operation matches a NumPy reference implementation on small
-images in tests.
+images in tests. Met: `tests/operations/test_v02_operations.py`,
+`test_v02_geometric.py` and `test_v02_processing.py` cover every operation above, and
+the gate's list of planned operations is empty.
 
-**Status:** the geometric tools are built on `release/v0.2`: cyclic and full translation,
-scaling up and down by powers of two, and the QUALPI encoder with arbitrary rotation and
-zoom. Inversion is done; the colour, transform, filtering and edge-detection items remain.
+The NEQR form of QSobel (Zhang et al., 2015) needs eight shifted copies of the image
+register plus quantum adders, more than 30 qubits even for a 4x4 image with 2-bit
+intensities, so v0.2 ships the same operator on amplitude encoding (12 qubits for 8x8).
+The NEQR circuit can follow once hardware-sized tests make sense (v0.5).
 
 ## Beta v0.3: image analysis and security
+
+**Status:** pending; nothing built yet.
 
 | Category      | Deliverables |
 |---------------|--------------|
@@ -101,6 +130,8 @@ zoom. Inversion is done; the colour, transform, filtering and edge-detection ite
 
 ## Beta v0.4: quantum neural layers
 
+**Status:** pending; nothing built yet.
+
 | Category  | Deliverables |
 |-----------|--------------|
 | Layers    | Trainable quanvolution with stride, padding, channels; QCCNN; QCNN conv and pooling layers |
@@ -112,6 +143,8 @@ zoom. Inversion is done; the colour, transform, filtering and edge-detection ite
 **Done when:** each layer trains on 8x8 MNIST to a reported accuracy, with seeds fixed.
 
 ## Beta v0.5: backends, hardware and noise
+
+**Status:** pending; nothing built yet.
 
 | Category  | Deliverables |
 |-----------|--------------|
@@ -126,6 +159,8 @@ results are logged next to noiseless ones.
 
 ## Beta v0.6: generative models, attention and kernels
 
+**Status:** pending; nothing built yet.
+
 | Category    | Deliverables |
 |-------------|--------------|
 | Generative  | Patch QGAN, PQWGAN, quantum autoencoder; quantum diffusion as experimental |
@@ -138,6 +173,8 @@ in simulation.
 
 ## Beta v0.7: data and benchmarks
 
+**Status:** pending; nothing built yet.
+
 | Category    | Deliverables |
 |-------------|--------------|
 | Data        | Full `hanai.data`: CIFAR-10, MedMNIST v2, bars-and-stripes, PCA and patch pipelines; QRMW for multispectral images |
@@ -149,6 +186,8 @@ in simulation.
 
 ## Beta v0.8 and v0.9: hardening and release candidates
 
+**Status:** pending.
+
 - Full API review; deprecations removed; type hints checked in CI.
 - Batched execution and circuit caching profiled on the benchmark suite.
 - Tutorials for every subpackage; user guide; contribution guide.
@@ -158,6 +197,8 @@ in simulation.
 **Done when:** no breaking change is needed for one full release-candidate cycle.
 
 ## v1.0.0: stable
+
+**Status:** pending.
 
 Semantic-versioning guarantees on the public API, the `Production/Stable` classifier,
 and `master` equal to the tagged release.
