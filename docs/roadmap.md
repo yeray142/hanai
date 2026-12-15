@@ -23,7 +23,7 @@ code on `master` and `release/v0.2`, the git tags and the package indexes on 202
 | 0.0.1   | Alpha  | First encoders, operations, QNN layer    | Done            |
 | 0.0.2   | Alpha  | Tidy the alpha: API, docs, release tooling | Done (tags pending) |
 | 0.1     | Beta   | Representations and core API             | Done: 0.1.0 on PyPI; 0.1.1 merged, not yet tagged |
-| 0.2     | Beta   | Quantum image processing                 | **Built** on `release/v0.2` (0.2.0.dev0), release pending |
+| 0.2     | Beta   | Quantum image processing                 | Done: 0.2.0 |
 | 0.3     | Beta   | Image analysis and security              | Planned         |
 | 0.4     | Beta   | Quantum neural layers                    | Planned         |
 | 0.5     | Beta   | Backends, hardware and noise (Qiskit, IBM) | Planned       |
@@ -100,10 +100,9 @@ to measure depth against accuracy.
 | Filtering         | Frequency-domain low-pass and high-pass (`low_pass`, `high_pass`) | Done (0.2.0) |
 | Edge detection    | QSobel (`qsobel`) | Done (0.2.0) on amplitude-encoded images; the NEQR arithmetic variant is pending |
 | Edge detection    | Laplacian variant next to QHED (`laplacian_edge_detection`, `convolve`) | Done (0.2.0) |
-| Release           | Tag `v0.2.0`, merge `release/v0.2` into `master`, PyPI upload | Pending |
+| Release           | Tag `v0.2.0`, merge `release/v0.2` into `master`, PyPI upload | Done (0.2.0) |
 
-"0.2.0" means built on the `release/v0.2` branch (version `0.2.0.dev0`) and not yet
-released.
+"0.2.0" means released in Hanai 0.2.0.
 
 **Done when:** every operation matches a NumPy reference implementation on small
 images in tests. Met: `tests/operations/test_v02_operations.py`,
