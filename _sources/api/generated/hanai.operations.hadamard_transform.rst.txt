@@ -1,0 +1,6 @@
+﻿hadamard\_transform
+===================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: hadamard_transform

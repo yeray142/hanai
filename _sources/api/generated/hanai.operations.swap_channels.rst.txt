@@ -1,0 +1,6 @@
+﻿swap\_channels
+==============
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: swap_channels

@@ -1,0 +1,6 @@
+﻿d4\_wavelet
+===========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: d4_wavelet

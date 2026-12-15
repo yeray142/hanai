@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Changelog &#8212; Hanai 0.1.1</title>
+    <title>Changelog &#8212; Hanai 0.2.0</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -36,12 +36,12 @@
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=a58bc63e"></script>
+    <script src="_static/documentation_options.js?v=938c9ccc"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1" />
+  <meta name="docsearch:version" content="0.2" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -460,20 +460,98 @@
 <a class="reference external" href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and versions follow
 <a class="reference external" href="https://semver.org/">Semantic Versioning</a>. Before 1.0.0, a minor release may break
 the API; every break is listed with a migration note.</p>
-<p>Each pull request into <code class="docutils literal notranslate"><span class="pre">dev</span></code> adds its line under <strong>Unreleased</strong>. At release time that
-section becomes the new version, and the release is tagged <code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code>.</p>
+<p>Each pull request into the version branch (<code class="docutils literal notranslate"><span class="pre">release/vX.Y</span></code>) adds its line under
+<strong>Unreleased</strong>. At release time that section becomes the new version, and the release is
+tagged <code class="docutils literal notranslate"><span class="pre">vX.Y.Z</span></code>.</p>
 <section id="unreleased">
-<h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.1.1...master">Unreleased</a><a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
+<h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.2.0...HEAD">Unreleased</a><a class="headerlink" href="#unreleased" title="Link to this heading">#</a></h2>
 </section>
 <section id="id1">
-<span id="011---2026-12-07"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.1.0...v0.1.1">0.1.1</a> - 2026-12-07<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<span id="020---2026-12-15"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.1.1...v0.2.0">0.2.0</a> - 2026-12-15<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Beta v0.2, “quantum image processing”: geometric, colour, transform, filtering and
+edge-detection operations on quantum images, each checked against a NumPy reference,
+plus the QUALPI log-polar encoder. No breaking changes to the v0.1 API.</p>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.operations.translate</span></code>: cyclic translation of a quantum image, matching
+<code class="docutils literal notranslate"><span class="pre">np.roll</span></code>, with one QFT-based <code class="docutils literal notranslate"><span class="pre">qml.Adder</span></code> per position register. Works on FRQI, NEQR,
+GQIR and amplitude-encoded images, square or not.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.operations.invert</span></code>: the image negative (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">-&gt;</span> <span class="pre">1</span> <span class="pre">-</span> <span class="pre">x</span></code>) with one <code class="docutils literal notranslate"><span class="pre">X</span></code> per colour
+or intensity qubit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.operations.translate_full</span></code>: non-cyclic translation (Wang et al., 2015). Pixels
+that leave the image are dropped and the uncovered band becomes black; one flag qubit
+per moving axis marks the wrapped positions with at most <code class="docutils literal notranslate"><span class="pre">log2</span> <span class="pre">N</span></code> multi-controlled <code class="docutils literal notranslate"><span class="pre">X</span></code>
+gates, and the colour or intensity qubits are swapped into fresh work wires there.
+Works on FRQI, NEQR, GQIR, QUALPI and the colour encoders.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.operations.scale_up</span></code> and <code class="docutils literal notranslate"><span class="pre">scale_down</span></code>: nearest-neighbour scaling by powers of
+two. <code class="docutils literal notranslate"><span class="pre">scale_up</span></code> puts new low-order position qubits in <code class="docutils literal notranslate"><span class="pre">|+&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">np.kron</span></code> with a block of
+ones); <code class="docutils literal notranslate"><span class="pre">scale_down</span></code> post-selects low-order position qubits on an offset
+(<code class="docutils literal notranslate"><span class="pre">image[oy::rows,</span> <span class="pre">ox::cols]</span></code>). Both work on every basis-position encoding, amplitude
+included.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.encoders.QUALPIEncoder</span></code> and <code class="docutils literal notranslate"><span class="pre">qualpi_embedding</span></code>: QUALPI, quantum images in
+log-polar coordinates (Zhang, Lu, Gao and Xu, 2013), with <code class="docutils literal notranslate"><span class="pre">registers()</span></code> returning
+<code class="docutils literal notranslate"><span class="pre">(intensity,</span> <span class="pre">rho,</span> <span class="pre">theta)</span></code>. <code class="docutils literal notranslate"><span class="pre">log_polar_grid</span></code>, <code class="docutils literal notranslate"><span class="pre">log_polar_sample</span></code> and
+<code class="docutils literal notranslate"><span class="pre">log_polar_to_cartesian</span></code> resample Cartesian images onto the grid and back.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.operations.qualpi_rotate</span></code> (rotation by any multiple of <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">pi</span> <span class="pre">/</span> <span class="pre">2^n</span></code> with one
+adder) and <code class="docutils literal notranslate"><span class="pre">qualpi_scale</span></code> (zoom by powers of the radial ratio, black-filled).</p></li>
+<li><p>Tutorial <em>Rotate and zoom with log-polar images (QUALPI)</em>, guide sections on full
+translation, scaling and QUALPI, and <code class="docutils literal notranslate"><span class="pre">tests/operations/test_v02_geometric.py</span></code>, which
+checks every new operation against NumPy on FRQI, NEQR, GQIR, amplitude and QUALPI
+images.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/operations/test_v02_operations.py</span></code>: the v0.2 release gate. Every v0.2 operation
+is checked against a NumPy reference on FRQI and NEQR images; operations still to
+build are listed there and skipped.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.operations.colour_transform</span></code>: add a value to every pixel of an FRQI or MCQI
+image with one <code class="docutils literal notranslate"><span class="pre">RY</span></code> on the colour qubit; for MCQI, one shift per channel through
+rotations controlled on the channel register (Le et al., 2011; Sun et al., 2013).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.operations.swap_channels</span></code>: reorder colour channels (<code class="docutils literal notranslate"><span class="pre">image[perm]</span></code>), with one
+permutation unitary on the MCQI channel register or <code class="docutils literal notranslate"><span class="pre">SWAP</span></code>s between NCQI channel
+registers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.operations.image_qft</span></code> (2D QFT, matching <code class="docutils literal notranslate"><span class="pre">np.fft.fft2(norm=&quot;ortho&quot;)</span></code>, and its
+inverse), <code class="docutils literal notranslate"><span class="pre">hadamard_transform</span></code> (2D Walsh-Hadamard), <code class="docutils literal notranslate"><span class="pre">haar_wavelet</span></code> and <code class="docutils literal notranslate"><span class="pre">d4_wavelet</span></code>
+(multi-level 2D Haar and Daubechies D4 transforms in Mallat order, after Fijany and
+Williams, 1998). One-axis transforms and non-square images are supported.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.operations.low_pass</span></code> and <code class="docutils literal notranslate"><span class="pre">high_pass</span></code>: box filters in the Fourier basis of an
+amplitude-encoded image, with three work wires and one post-selected flag, matching
+<code class="docutils literal notranslate"><span class="pre">ifft2(fft2(image)</span> <span class="pre">*</span> <span class="pre">mask)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hanai.operations.convolve</span></code>, <code class="docutils literal notranslate"><span class="pre">qsobel</span></code> and <code class="docutils literal notranslate"><span class="pre">laplacian_edge_detection</span></code>: cyclic
+small-kernel correlation of an amplitude-encoded image as a linear combination of
+controlled translations, post-selected on the index register. <code class="docutils literal notranslate"><span class="pre">qsobel</span></code> returns both
+Sobel gradients at once on a direction qubit, so summing over it gives the squared
+gradient magnitude; <code class="docutils literal notranslate"><span class="pre">laplacian_edge_detection</span></code> uses the 4- or 8-neighbour Laplacian.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/operations/test_v02_processing.py</span></code>: the colour, transform, filtering and
+edge-detection part of the v0.2 gate, against NumPy references on 4x4, 8x8 and 4x8
+images. Every operation on the v0.2 roadmap is now built.</p></li>
+<li><p>Tutorial <em>Filter and find edges in the frequency domain</em> and guide sections on colour
+operations, transforms, filtering and Sobel/Laplacian edge detection.</p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>CI and the docs build also run on pushes to <code class="docutils literal notranslate"><span class="pre">release/**</span></code> branches, where each version
+is now developed.</p></li>
+</ul>
+</section>
+<section id="fixed">
+<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tests/resources/test_docs_tables.py</span></code> failed on CI for the low-rank rows: their gate
+counts come from a numerical unitary decomposition and shift by a few percent between
+NumPy/SciPy builds. Those rows now match within 5%; every other row stays exact.</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<span id="011---2026-12-07"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.1.0...v0.1.1">0.1.1</a> - 2026-12-07<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <p>Patch release of Beta v0.1: low-rank compression for the FRQI, NEQR and amplitude
 (QPIE) encoders, after <em>Schmidt Decomposition-Based Methods for Efficient Quantum Image
 Encoding</em> (arXiv:2606.10874, 2026), plus the documentation work merged into <code class="docutils literal notranslate"><span class="pre">master</span></code>
 since 0.1.0. No breaking changes: every encoder behaves as before unless you pass the
 new arguments.</p>
-<section id="added">
-<h3>Added<a class="headerlink" href="#added" title="Link to this heading">#</a></h3>
+<section id="id3">
+<span id="added-1"></span><h3>Added<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Low-rank encoders: <code class="docutils literal notranslate"><span class="pre">FRQIEncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">NEQREncoder</span></code> and <code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code> (QPIE) take
 <code class="docutils literal notranslate"><span class="pre">rank=</span></code> (keep at most <code class="docutils literal notranslate"><span class="pre">r</span></code> Schmidt terms) or <code class="docutils literal notranslate"><span class="pre">fidelity=</span></code> (keep the fewest terms that
@@ -512,8 +590,8 @@ metadata and saved outputs.</p></li>
 <code class="docutils literal notranslate"><span class="pre">frqi_position_registers</span></code>, checked by <code class="docutils literal notranslate"><span class="pre">tests/docs/test_docstring_examples.py</span></code>.</p></li>
 </ul>
 </section>
-<section id="changed">
-<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading">#</a></h3>
+<section id="id4">
+<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>API reference rebuilt with autosummary: one page per class and function, grouped by
 subpackage and section (base class, grey-scale and colour encoders, functional
@@ -531,22 +609,22 @@ installs <code class="docutils literal notranslate"><span class="pre">pydata-sph
 <code class="docutils literal notranslate"><span class="pre">sphinx-rtd-theme</span></code>. Repository links in the docs and README point at <code class="docutils literal notranslate"><span class="pre">master</span></code>.</p></li>
 </ul>
 </section>
-<section id="fixed">
-<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading">#</a></h3>
+<section id="id5">
+<span id="fixed-1"></span><h3>Fixed<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>The docs workflow can now push to <code class="docutils literal notranslate"><span class="pre">gh-pages</span></code>: it asks for <code class="docutils literal notranslate"><span class="pre">contents:</span> <span class="pre">write</span></code>, since the
 repository’s default <code class="docutils literal notranslate"><span class="pre">GITHUB_TOKEN</span></code> is read-only and the first deploy from master failed with 403.</p></li>
 </ul>
 </section>
 </section>
-<section id="id2">
-<span id="010---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.0.2...v0.1.0">0.1.0</a> - 2026-12-05<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="id6">
+<span id="010---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.0.2...v0.1.0">0.1.0</a> - 2026-12-05<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
 <p>Beta v0.1, “representations and core API”: the first beta, the first release on PyPI
 and the first merge of <code class="docutils literal notranslate"><span class="pre">dev</span></code> into <code class="docutils literal notranslate"><span class="pre">master</span></code>. Ten encoders now share one interface
 (seven of them encode batches), with resource counts and a release gate: every encoder
 round-trips on 4x4 and 8x8 images. No breaking changes from 0.0.2.</p>
-<section id="id3">
-<span id="added-1"></span><h3>Added<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<section id="id7">
+<span id="added-2"></span><h3>Added<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Encoders <code class="docutils literal notranslate"><span class="pre">GQIREncoder</span></code> (NEQR for any image size, one position register per axis;
 INEQR on <code class="docutils literal notranslate"><span class="pre">2^m</span> <span class="pre">x</span> <span class="pre">2^n</span></code> images), <code class="docutils literal notranslate"><span class="pre">RealKetEncoder</span></code> (quadtree-ordered amplitude encoding)
@@ -579,8 +657,8 @@ environment <code class="docutils literal notranslate"><span class="pre">pypi</s
 passed. Tags on <code class="docutils literal notranslate"><span class="pre">dev</span></code> and pre-release tags stop at TestPyPI.</p></li>
 </ul>
 </section>
-<section id="id4">
-<span id="changed-1"></span><h3>Changed<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<section id="id8">
+<span id="changed-2"></span><h3>Changed<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Version 0.1.0; the package classifier is now “Development Status :: 4 - Beta”.</p></li>
 <li><p>Installation docs and README point at PyPI (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">hanai</span></code>); TestPyPI stays
@@ -589,12 +667,12 @@ available for release candidates.</p></li>
 </ul>
 </section>
 </section>
-<section id="id5">
-<span id="002---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2">0.0.2</a> - 2026-12-05<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="id9">
+<span id="002---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2">0.0.2</a> - 2026-12-05<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
 <p>Alpha v0.0.2, “tidy the alpha”: no new algorithms, a cleaner public API and the
 release tooling the beta releases need.</p>
-<section id="id6">
-<span id="added-2"></span><h3>Added<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<section id="id10">
+<span id="added-3"></span><h3>Added<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code> now exports <code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code>, so <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">hanai.qnn</span> <span class="pre">import</span> <span class="pre">BaseQNN</span></code> works.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">hanai</span></code> imports all four subpackages (<code class="docutils literal notranslate"><span class="pre">hanai.encoders</span></code>, <code class="docutils literal notranslate"><span class="pre">hanai.operations</span></code>,
@@ -615,8 +693,8 @@ examples, roadmap, changelog and release-process pages.</p></li>
 only <code class="docutils literal notranslate"><span class="pre">master</span></code> deploys to GitHub Pages.</p></li>
 </ul>
 </section>
-<section id="id7">
-<span id="changed-2"></span><h3>Changed<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<section id="id11">
+<span id="changed-3"></span><h3>Changed<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Version 0.0.2.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">hanai.layers.quanvolution</span></code> imports <code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code> from its public path <code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code>.</p></li>
@@ -634,11 +712,11 @@ subpackage. Migration: none needed for code that imported from <code class="docu
 </ul>
 </section>
 </section>
-<section id="id8">
-<span id="001---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/tree/v0.0.1">0.0.1</a> - 2026-12-05<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<section id="id12">
+<span id="001---2026-12-05"></span><h2><a class="reference external" href="https://github.com/yeray142/hanai/tree/v0.0.1">0.0.1</a> - 2026-12-05<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
 <p>First alpha on <code class="docutils literal notranslate"><span class="pre">dev</span></code>. Covers the original 2025 work and pull requests #4 to #8.</p>
-<section id="id9">
-<span id="added-3"></span><h3>Added<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<section id="id13">
+<span id="added-4"></span><h3>Added<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">hanai.encoders</span></code>: a shared <code class="docutils literal notranslate"><span class="pre">ImageEncoder</span></code> interface (<code class="docutils literal notranslate"><span class="pre">num_wires</span></code>, <code class="docutils literal notranslate"><span class="pre">__call__</span></code>,
 <code class="docutils literal notranslate"><span class="pre">measure</span></code>, <code class="docutils literal notranslate"><span class="pre">decode</span></code>) with <code class="docutils literal notranslate"><span class="pre">FRQIEncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">NEQREncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">AngleEncoder</span></code> and
@@ -704,25 +782,31 @@ on Python 3.11 and 3.13, Sphinx docs, README and logo.</p></li>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unreleased">Unreleased</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">0.1.1 - 2026-12-07</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">0.2.0 - 2026-12-15</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#added">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changed">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed">Fixed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">0.1.0 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">0.1.1 - 2026-12-07</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Added</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Changed</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Fixed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">0.0.2 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Added</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Changed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">0.1.0 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">Changed</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">0.0.2 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">Added</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">Changed</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#removed">Removed</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">0.0.1 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">Added</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">0.0.1 - 2026-12-05</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">Added</a></li>
 </ul>
 </li>
 </ul>
@@ -766,8 +850,8 @@ on Python 3.11 and 3.13, Sphinx docs, README and logo.</p></li>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -800,7 +884,7 @@ on Python 3.11 and 3.13, Sphinx docs, README and logo.</p></li>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

@@ -1,0 +1,6 @@
+﻿laplacian\_edge\_detection
+==========================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: laplacian_edge_detection

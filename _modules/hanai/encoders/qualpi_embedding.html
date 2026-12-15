@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hanai.encoders.qualpi_embedding &#8212; Hanai 0.2.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7d4c4cad" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/gallery.js?v=ede0f0aa"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hanai/encoders/qualpi_embedding';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../../_static/logo-mark.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.2" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-mark.svg" class="logo__image only-light" alt="Hanai: quantum computer vision"/>
+    <img src="../../../_static/logo-mark.svg" class="logo__image only-dark pst-js-only" alt="Hanai: quantum computer vision"/>
+  
+  
+    <p class="title logo__title">Hanai</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">hanai.encoders.qualpi_embedding</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for hanai.encoders.qualpi_embedding</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""QUALPI: quantum images in log-polar coordinates (Zhang, Lu, Gao and Xu, 2013).</span>
+
+<span class="sd">A QUALPI image is a grey-scale image sampled on a log-polar grid around its centre and</span>
+<span class="sd">stored like NEQR: a ``q``-qubit intensity register, an ``m``-qubit log-radius register</span>
+<span class="sd">``|rho&gt;`` and an ``n``-qubit angle register ``|theta&gt;``. In these coordinates a rotation</span>
+<span class="sd">about the centre is a cyclic shift of ``|theta&gt;`` and a zoom is a shift of ``|rho&gt;``,</span>
+<span class="sd">so both take a single adder (:func:`hanai.operations.qualpi_rotate` and</span>
+<span class="sd">:func:`hanai.operations.qualpi_scale`) for any angle or factor on the grid.</span>
+
+<span class="sd">The classical part, resampling a Cartesian image onto the grid and back, is done by</span>
+<span class="sd">:func:`log_polar_sample` and :func:`log_polar_to_cartesian`.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Tuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageShape</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.gqir_embedding</span><span class="w"> </span><span class="kn">import</span> <span class="n">GQIREncoder</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_is_power_of_two</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+	<span class="k">return</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="mi">1</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">n</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="log_polar_grid">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.log_polar_grid.html#hanai.encoders.log_polar_grid">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">log_polar_grid</span><span class="p">(</span>
+	<span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">,</span>
+	<span class="n">radii</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+	<span class="n">angles</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+	<span class="n">min_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+	<span class="n">max_radius</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">	</span><span class="sd">"""Radii and angles of the log-polar sampling grid used by QUALPI.</span>
+
+<span class="sd">	Radius ``i`` is ``min_radius * (max_radius / min_radius) ** (i / (radii - 1))``</span>
+<span class="sd">	(geometric spacing, so one step of ``|rho&gt;`` scales by the constant ratio</span>
+<span class="sd">	``r[1] / r[0]``), and angle ``j`` is ``2 pi j / angles``, counter-clockwise from the</span>
+<span class="sd">	positive ``x`` axis (to the right of the centre, with ``y`` pointing up).</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		image_shape: ``(H, W)`` of the Cartesian image.</span>
+<span class="sd">		radii: Number of radii (rows of the log-polar image).</span>
+<span class="sd">		angles: Number of angles (columns of the log-polar image).</span>
+<span class="sd">		min_radius: Innermost radius, in pixels. Defaults to 1.</span>
+<span class="sd">		max_radius: Outermost radius, in pixels. Defaults to ``min(H, W) / 2``.</span>
+
+<span class="sd">	Returns:</span>
+<span class="sd">		``(r, theta)``: arrays of length ``radii`` and ``angles``.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If the sizes or radii are not positive, or ``max_radius`` is not</span>
+<span class="sd">			larger than ``min_radius`` when there is more than one radius.</span>
+<span class="sd">	"""</span>
+	<span class="n">height</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">image_shape</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">radii</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">angles</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"radii and angles must be positive."</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">max_radius</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+		<span class="n">max_radius</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+	<span class="k">if</span> <span class="n">min_radius</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">max_radius</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"min_radius and max_radius must be positive."</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">radii</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+		<span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">min_radius</span><span class="p">)])</span>
+	<span class="k">else</span><span class="p">:</span>
+		<span class="k">if</span> <span class="n">max_radius</span> <span class="o">&lt;=</span> <span class="n">min_radius</span><span class="p">:</span>
+			<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"max_radius must be larger than min_radius."</span><span class="p">)</span>
+		<span class="n">r</span> <span class="o">=</span> <span class="n">min_radius</span> <span class="o">*</span> <span class="p">(</span><span class="n">max_radius</span> <span class="o">/</span> <span class="n">min_radius</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">radii</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">radii</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+	<span class="n">theta</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span> <span class="o">/</span> <span class="n">angles</span>
+	<span class="k">return</span> <span class="n">r</span><span class="p">,</span> <span class="n">theta</span></div>
+
+
+
+<div class="viewcode-block" id="log_polar_sample">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.log_polar_sample.html#hanai.encoders.log_polar_sample">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">log_polar_sample</span><span class="p">(</span>
+	<span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+	<span class="n">radii</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+	<span class="n">angles</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+	<span class="n">min_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+	<span class="n">max_radius</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Resample a Cartesian ``(H, W)`` image onto a log-polar grid around its centre.</span>
+
+<span class="sd">	Each grid point of :func:`log_polar_grid` takes the value of the nearest pixel</span>
+<span class="sd">	(ties are rounded away from the centre, and points that fall outside the image are</span>
+<span class="sd">	clipped to its border). On an odd-sized image the centre is a pixel, so a quarter</span>
+<span class="sd">	turn of the image (``np.rot90``) is exactly a cyclic shift of the angles by</span>
+<span class="sd">	``angles / 4`` when ``angles`` is a multiple of 4; on even-sized images the</span>
+<span class="sd">	samples on the axes fall between pixels and the match is approximate. Row ``i`` of the</span>
+<span class="sd">	result is radius ``i`` and column ``j`` is angle ``j``, so it is the image that</span>
+<span class="sd">	:class:`QUALPIEncoder` encodes.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		image: Grey-scale image of shape ``(H, W)``.</span>
+<span class="sd">		radii: Number of radii, the rows of the result.</span>
+<span class="sd">		angles: Number of angles, the columns of the result.</span>
+<span class="sd">		min_radius: Innermost radius, in pixels. Defaults to 1.</span>
+<span class="sd">		max_radius: Outermost radius, in pixels. Defaults to ``min(H, W) / 2``.</span>
+
+<span class="sd">	Returns:</span>
+<span class="sd">		The log-polar image, of shape ``(radii, angles)``.</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; import numpy as np</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.encoders import log_polar_sample</span>
+<span class="sd">		&gt;&gt;&gt; image = np.zeros((7, 7)); image[:3] = 1.0  # top three rows white</span>
+<span class="sd">		&gt;&gt;&gt; log_polar_sample(image, radii=2, angles=4)  # right, up, left, down</span>
+<span class="sd">		array([[0., 1., 0., 0.],</span>
+<span class="sd">		       [0., 1., 0., 0.]])</span>
+<span class="sd">	"""</span>
+	<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">image</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"log_polar_sample needs a 2-D image, got shape </span><span class="si">{</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+	<span class="n">height</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span>
+	<span class="n">r</span><span class="p">,</span> <span class="n">theta</span> <span class="o">=</span> <span class="n">log_polar_grid</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">radii</span><span class="p">,</span> <span class="n">angles</span><span class="p">,</span> <span class="n">min_radius</span><span class="p">,</span> <span class="n">max_radius</span><span class="p">)</span>
+	<span class="n">cy</span><span class="p">,</span> <span class="n">cx</span> <span class="o">=</span> <span class="p">(</span><span class="n">height</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">width</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+	<span class="n">rows</span> <span class="o">=</span> <span class="n">_round_from_centre</span><span class="p">(</span><span class="n">cy</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)))</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">height</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+	<span class="n">cols</span> <span class="o">=</span> <span class="n">_round_from_centre</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)))</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">width</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+	<span class="k">return</span> <span class="n">image</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">]</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_round_from_centre</span><span class="p">(</span><span class="n">centre</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Nearest pixel index to ``centre + offset``, with ties rounded away from the centre.</span>
+
+<span class="sd">	Rounding symmetrically about the centre makes the sampling commute with the</span>
+<span class="sd">	image's own symmetries (flips and quarter turns). Offsets are snapped to 1e-9 so</span>
+<span class="sd">	that ``cos(pi / 2)`` counts as 0.</span>
+<span class="sd">	"""</span>
+	<span class="n">offset</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">offset</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
+	<span class="n">up</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">centre</span> <span class="o">+</span> <span class="n">offset</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
+	<span class="n">down</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">centre</span> <span class="o">+</span> <span class="n">offset</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span>
+	<span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">offset</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">up</span><span class="p">,</span> <span class="n">down</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="log_polar_to_cartesian">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.log_polar_to_cartesian.html#hanai.encoders.log_polar_to_cartesian">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">log_polar_to_cartesian</span><span class="p">(</span>
+	<span class="n">log_polar</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+	<span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">,</span>
+	<span class="n">min_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+	<span class="n">max_radius</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+	<span class="n">fill</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Map a log-polar image back onto a Cartesian ``(H, W)`` grid.</span>
+
+<span class="sd">	The inverse of :func:`log_polar_sample` (with the same radii arguments), by nearest</span>
+<span class="sd">	neighbour on ``(log r, theta)``. Pixels inside ``min_radius`` take the innermost</span>
+<span class="sd">	ring, and pixels beyond ``max_radius`` (plus half a radial step) take ``fill``.</span>
+<span class="sd">	The mapping is lossy, as the log-polar grid is sparse far from the centre.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		log_polar: Image of shape ``(radii, angles)``.</span>
+<span class="sd">		image_shape: ``(H, W)`` of the Cartesian result.</span>
+<span class="sd">		min_radius: Innermost radius, as given to :func:`log_polar_sample`.</span>
+<span class="sd">		max_radius: Outermost radius, as given to :func:`log_polar_sample`.</span>
+<span class="sd">		fill: Value of the pixels outside the outermost radius.</span>
+
+<span class="sd">	Returns:</span>
+<span class="sd">		The Cartesian image, of shape ``image_shape``.</span>
+<span class="sd">	"""</span>
+	<span class="n">log_polar</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">log_polar</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">log_polar</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"log_polar must be 2-D (radii, angles), got shape </span><span class="si">{</span><span class="n">log_polar</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+	<span class="n">radii</span><span class="p">,</span> <span class="n">angles</span> <span class="o">=</span> <span class="n">log_polar</span><span class="o">.</span><span class="n">shape</span>
+	<span class="n">height</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">image_shape</span><span class="p">)</span>
+	<span class="n">r_grid</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">log_polar_grid</span><span class="p">((</span><span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">),</span> <span class="n">radii</span><span class="p">,</span> <span class="n">angles</span><span class="p">,</span> <span class="n">min_radius</span><span class="p">,</span> <span class="n">max_radius</span><span class="p">)</span>
+	<span class="n">cy</span><span class="p">,</span> <span class="n">cx</span> <span class="o">=</span> <span class="p">(</span><span class="n">height</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">width</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+	<span class="n">y</span> <span class="o">=</span> <span class="n">cy</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">height</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span>
+	<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">width</span><span class="p">)[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="n">cx</span>
+	<span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+	<span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mod</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">x</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+	<span class="n">j</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mod</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">theta</span> <span class="o">*</span> <span class="n">angles</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">angles</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">radii</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+		<span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+		<span class="n">outside</span> <span class="o">=</span> <span class="n">r</span> <span class="o">&gt;</span> <span class="n">r_grid</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.5</span>
+	<span class="k">else</span><span class="p">:</span>
+		<span class="n">ratio</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">r_grid</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">r_grid</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+		<span class="n">position</span> <span class="o">=</span> <span class="p">(</span><span class="n">radii</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">r_grid</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">r_grid</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">/</span> <span class="n">ratio</span>
+		<span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">position</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+		<span class="n">outside</span> <span class="o">=</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="n">radii</span> <span class="o">-</span> <span class="mi">1</span>
+		<span class="n">i</span> <span class="o">=</span> <span class="n">i</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">radii</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+	<span class="n">out</span> <span class="o">=</span> <span class="n">log_polar</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]</span>
+	<span class="n">out</span><span class="p">[</span><span class="n">outside</span><span class="p">]</span> <span class="o">=</span> <span class="n">fill</span>
+	<span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="QUALPIEncoder">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.QUALPIEncoder.html#hanai.encoders.QUALPIEncoder">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">QUALPIEncoder</span><span class="p">(</span><span class="n">GQIREncoder</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Encode a log-polar image as QUALPI (Zhang, Lu, Gao and Xu, 2013).</span>
+
+<span class="sd">	For a log-polar image ``g`` with ``2^m`` radii and ``2^n`` angles (from</span>
+<span class="sd">	:func:`log_polar_sample`), the prepared state is</span>
+
+<span class="sd">	.. math::</span>
+
+<span class="sd">		|I\\rangle = \\frac{1}{\\sqrt{2^{m+n}}} \\sum_{\\rho=0}^{2^m-1}</span>
+<span class="sd">		\\sum_{\\theta=0}^{2^n-1} |g(\\rho, \\theta)\\rangle |\\rho\\rangle |\\theta\\rangle,</span>
+
+<span class="sd">	with ``g`` quantised to ``q`` bits as in NEQR. The circuit is the same as</span>
+<span class="sd">	:class:`GQIREncoder` on the ``(radii, angles)`` image; what QUALPI adds is the</span>
+<span class="sd">	meaning of the registers: a rotation about the image centre by ``2 pi k / 2^n`` is</span>
+<span class="sd">	a cyclic shift of ``|theta&gt;`` by ``k`` (:func:`hanai.operations.qualpi_rotate`), and</span>
+<span class="sd">	a zoom by the grid's radial ratio is a shift of ``|rho&gt;``</span>
+<span class="sd">	(:func:`hanai.operations.qualpi_scale`).</span>
+
+<span class="sd">	The encoder takes the log-polar image itself, of shape ``(2^m, 2^n)``, so the round</span>
+<span class="sd">	trip is exact; sample a Cartesian image first with :func:`log_polar_sample` and map</span>
+<span class="sd">	the decoded result back with :func:`log_polar_to_cartesian`.</span>
+
+<span class="sd">	Wire layout: ``wires[:q]`` is the intensity register (most significant bit first),</span>
+<span class="sd">	then the ``m`` radius wires and the ``n`` angle wires, both big-endian.</span>
+<span class="sd">	:meth:`registers` splits a wire list into ``(intensity, rho, theta)``.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		intensity_bits: Number of qubits ``q`` in the intensity register. Defaults to 8.</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; import numpy as np</span>
+<span class="sd">		&gt;&gt;&gt; import pennylane as qml</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.encoders import QUALPIEncoder</span>
+<span class="sd">		&gt;&gt;&gt; log_polar = np.array([[0.0, 1/3, 2/3, 1.0], [1.0, 2/3, 1/3, 0.0]])</span>
+<span class="sd">		&gt;&gt;&gt; encoder = QUALPIEncoder(intensity_bits=2)</span>
+<span class="sd">		&gt;&gt;&gt; wires = list(range(encoder.num_wires(log_polar.shape)))</span>
+<span class="sd">		&gt;&gt;&gt; @qml.qnode(qml.device("default.qubit"))</span>
+<span class="sd">		... def circuit():</span>
+<span class="sd">		...     encoder(log_polar, wires)</span>
+<span class="sd">		...     return encoder.measure(wires)</span>
+<span class="sd">		&gt;&gt;&gt; np.allclose(encoder.decode(circuit(), log_polar.shape), log_polar)</span>
+<span class="sd">		True</span>
+<span class="sd">	"""</span>
+
+	<span class="nd">@staticmethod</span>
+	<span class="k">def</span><span class="w"> </span><span class="nf">_check_shape</span><span class="p">(</span><span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+		<span class="n">shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">image_shape</span><span class="p">)</span>
+		<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">_is_power_of_two</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">shape</span><span class="p">):</span>
+			<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+				<span class="s2">"QUALPIEncoder needs a log-polar image of shape (2^m radii, 2^n angles), "</span>
+				<span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="n">shape</span><span class="si">}</span><span class="s2">. Resample a Cartesian image with log_polar_sample first."</span>
+			<span class="p">)</span>
+		<span class="k">return</span> <span class="n">shape</span>
+
+<div class="viewcode-block" id="QUALPIEncoder.num_wires">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.QUALPIEncoder.html#hanai.encoders.QUALPIEncoder.num_wires">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">num_wires</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Intensity qubits plus ``m`` radius and ``n`` angle qubits (at least one each)."""</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">_check_shape</span><span class="p">(</span><span class="n">image_shape</span><span class="p">)</span>
+		<span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">image_shape</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="QUALPIEncoder.registers">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.QUALPIEncoder.html#hanai.encoders.QUALPIEncoder.registers">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">registers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="nb">list</span><span class="p">,</span> <span class="nb">list</span><span class="p">]:</span>
+<span class="w">		</span><span class="sd">"""Split ``wires`` into ``(intensity_wires, rho_wires, theta_wires)``.</span>
+
+<span class="sd">		Raises:</span>
+<span class="sd">			ValueError: If the shape is not ``(2^m, 2^n)`` or the number of wires is wrong.</span>
+<span class="sd">		"""</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">_check_shape</span><span class="p">(</span><span class="n">image_shape</span><span class="p">)</span>
+		<span class="n">intensity</span><span class="p">,</span> <span class="p">(</span><span class="n">rho</span><span class="p">,</span> <span class="n">theta</span><span class="p">)</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">registers</span><span class="p">(</span><span class="n">wires</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">)</span>
+		<span class="k">return</span> <span class="n">intensity</span><span class="p">,</span> <span class="n">rho</span><span class="p">,</span> <span class="n">theta</span></div>
+
+
+<div class="viewcode-block" id="QUALPIEncoder.encode">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.QUALPIEncoder.html#hanai.encoders.QUALPIEncoder.encode">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Hadamards on ``|rho&gt;`` and ``|theta&gt;``, then one multi-controlled X per set intensity bit."""</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">_check_shape</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">image</span><span class="p">))</span>
+		<span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="QUALPIEncoder.decode">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.QUALPIEncoder.html#hanai.encoders.QUALPIEncoder.decode">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">:</span> <span class="n">ImageShape</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Most likely intensity at each ``(rho, theta)``: the log-polar image, in ``[0, 1]``."""</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">_check_shape</span><span class="p">(</span><span class="n">image_shape</span><span class="p">)</span>
+		<span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">image_shape</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="qualpi_embedding">
+<a class="viewcode-back" href="../../../api/generated/hanai.encoders.qualpi_embedding.html#hanai.encoders.qualpi_embedding">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">qualpi_embedding</span><span class="p">(</span><span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Functional form of :class:`QUALPIEncoder`: ``QUALPIEncoder(intensity_bits)(image, wires)``.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		image: Log-polar image of shape ``(2^m, 2^n)``, values in ``[0, 1]`` (see</span>
+<span class="sd">			:func:`log_polar_sample`).</span>
+<span class="sd">		wires: ``QUALPIEncoder(intensity_bits).num_wires(image.shape)`` wires.</span>
+<span class="sd">		intensity_bits: Qubits per intensity value. Defaults to 8.</span>
+<span class="sd">	"""</span>
+	<span class="n">QUALPIEncoder</span><span class="p">(</span><span class="n">intensity_bits</span><span class="p">)(</span><span class="n">image</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, yeray142.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

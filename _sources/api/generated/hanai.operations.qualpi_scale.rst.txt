@@ -1,0 +1,6 @@
+﻿qualpi\_scale
+=============
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: qualpi_scale

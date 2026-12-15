@@ -1,0 +1,6 @@
+﻿translate\_full
+===============
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: translate_full

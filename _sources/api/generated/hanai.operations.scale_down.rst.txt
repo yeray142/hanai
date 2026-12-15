@@ -1,0 +1,6 @@
+﻿scale\_down
+===========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: scale_down

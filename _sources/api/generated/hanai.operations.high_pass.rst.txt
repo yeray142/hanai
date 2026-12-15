@@ -1,0 +1,6 @@
+﻿high\_pass
+==========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: high_pass

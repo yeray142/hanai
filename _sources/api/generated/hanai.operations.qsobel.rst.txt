@@ -1,0 +1,6 @@
+﻿qsobel
+======
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: qsobel

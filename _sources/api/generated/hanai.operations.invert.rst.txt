@@ -1,0 +1,6 @@
+﻿invert
+======
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: invert

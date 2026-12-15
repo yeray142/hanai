@@ -1,0 +1,6 @@
+﻿colour\_transform
+=================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: colour_transform

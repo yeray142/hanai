@@ -1,0 +1,55 @@
+﻿QUALPIEncoder
+=============
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: QUALPIEncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~QUALPIEncoder.__call__
+   ~QUALPIEncoder.num_wires
+   ~QUALPIEncoder.encode
+   ~QUALPIEncoder.measure
+   ~QUALPIEncoder.decode
+   ~QUALPIEncoder.decode_batch
+   ~QUALPIEncoder.registers
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~QUALPIEncoder.differentiable
+   ~QUALPIEncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: QUALPIEncoder.__call__
+
+.. automethod:: QUALPIEncoder.num_wires
+
+.. automethod:: QUALPIEncoder.encode
+
+.. automethod:: QUALPIEncoder.measure
+
+.. automethod:: QUALPIEncoder.decode
+
+.. automethod:: QUALPIEncoder.decode_batch
+
+.. automethod:: QUALPIEncoder.registers
+
+.. autoattribute:: QUALPIEncoder.differentiable
+
+.. autoattribute:: QUALPIEncoder.supports_batching

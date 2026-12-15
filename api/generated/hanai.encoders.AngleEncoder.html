@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>AngleEncoder &#8212; Hanai 0.1.1</title>
+    <title>AngleEncoder &#8212; Hanai 0.2.0</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -36,12 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=a58bc63e"></script>
+    <script src="../../_static/documentation_options.js?v=938c9ccc"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1" />
+  <meta name="docsearch:version" content="0.2" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -396,6 +396,7 @@
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.FRQIEncoder.html">FRQIEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.NEQREncoder.html">NEQREncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.GQIREncoder.html">GQIREncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.encoders.QUALPIEncoder.html">QUALPIEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.RealKetEncoder.html">RealKetEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.AmplitudeEncoder.html">AmplitudeEncoder</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">AngleEncoder</a></li>
@@ -406,6 +407,7 @@
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.frqi_embedding.html">frqi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.neqr_embedding.html">neqr_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.gqir_embedding.html">gqir_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.encoders.qualpi_embedding.html">qualpi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.real_ket_embedding.html">real_ket_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.amplitude_embedding.html">amplitude_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.angle_embedding.html">angle_embedding</a></li>
@@ -416,6 +418,9 @@
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.low_rank_approximation.html">low_rank_approximation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.low_rank_state_preparation.html">low_rank_state_preparation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.LowRankApproximation.html">LowRankApproximation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.encoders.log_polar_grid.html">log_polar_grid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.encoders.log_polar_sample.html">log_polar_sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.encoders.log_polar_to_cartesian.html">log_polar_to_cartesian</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.encoders.state_to_image.html">state_to_image</a></li>
 </ul>
 </details></li>
@@ -428,6 +433,24 @@
 <li class="toctree-l2"><a class="reference internal" href="hanai.operations.rotate_90.html">rotate_90</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.operations.rotate_180.html">rotate_180</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.operations.rotate.html">rotate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.translate.html">translate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.translate_full.html">translate_full</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.scale_up.html">scale_up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.scale_down.html">scale_down</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.qualpi_rotate.html">qualpi_rotate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.qualpi_scale.html">qualpi_scale</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.invert.html">invert</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.colour_transform.html">colour_transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.swap_channels.html">swap_channels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.image_qft.html">image_qft</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.hadamard_transform.html">hadamard_transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.haar_wavelet.html">haar_wavelet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.d4_wavelet.html">d4_wavelet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.low_pass.html">low_pass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.high_pass.html">high_pass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.convolve.html">convolve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.qsobel.html">qsobel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hanai.operations.laplacian_edge_detection.html">laplacian_edge_detection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.operations.frqi_edge_detection.html">frqi_edge_detection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.operations.qhed.html">qhed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="hanai.operations.decrement.html">decrement</a></li>
@@ -807,8 +830,8 @@ pixel values; basis encodings (NEQR, GQIR, NCQI) cannot batch.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -841,7 +864,7 @@ pixel values; basis encodings (NEQR, GQIR, NCQI) cannot batch.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

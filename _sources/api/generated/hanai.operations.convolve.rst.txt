@@ -1,0 +1,6 @@
+﻿convolve
+========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: convolve

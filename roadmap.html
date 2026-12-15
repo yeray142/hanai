@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Roadmap &#8212; Hanai 0.1.1</title>
+    <title>Roadmap &#8212; Hanai 0.2.0</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -36,12 +36,12 @@
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=a58bc63e"></script>
+    <script src="_static/documentation_options.js?v=938c9ccc"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1" />
+  <meta name="docsearch:version" content="0.2" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -466,7 +466,9 @@ and most QML layers assume a specific image representation (FRQI, NEQR, amplitud
 Qiskit support lands at v0.5, once the API it has to plug into is settled. <code class="docutils literal notranslate"><span class="pre">dev</span></code> merges
 into <code class="docutils literal notranslate"><span class="pre">master</span></code> first at Beta v0.1, then at every minor release (see <a class="reference internal" href="releasing.html"><span class="doc">Release process</span></a>).</p>
 <p>This is a plan, not a promise: scope and order may change, and the <a class="reference internal" href="changelog.html"><span class="doc">Changelog</span></a>
-records what actually shipped.</p>
+records what actually shipped. Every deliverable of a started version has a status:
+<strong>Done</strong> with the version that shipped it, or <strong>Pending</strong>. Status checked against the
+code on <code class="docutils literal notranslate"><span class="pre">master</span></code> and <code class="docutils literal notranslate"><span class="pre">release/v0.2</span></code>, the git tags and the package indexes on 2026-12-14.</p>
 <section id="at-a-glance">
 <h2>At a glance<a class="headerlink" href="#at-a-glance" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -486,17 +488,17 @@ records what actually shipped.</p>
 <tr class="row-odd"><td><p>0.0.2</p></td>
 <td><p>Alpha</p></td>
 <td><p>Tidy the alpha: API, docs, release tooling</p></td>
-<td><p>Done</p></td>
+<td><p>Done (tags pending)</p></td>
 </tr>
 <tr class="row-even"><td><p>0.1</p></td>
 <td><p>Beta</p></td>
 <td><p>Representations and core API</p></td>
-<td><p><strong>This release</strong> (0.1.1)</p></td>
+<td><p>Done: 0.1.0 on PyPI; 0.1.1 merged, not yet tagged</p></td>
 </tr>
 <tr class="row-odd"><td><p>0.2</p></td>
 <td><p>Beta</p></td>
 <td><p>Quantum image processing</p></td>
-<td><p>Next</p></td>
+<td><p>Done: 0.2.0</p></td>
 </tr>
 <tr class="row-even"><td><p>0.3</p></td>
 <td><p>Beta</p></td>
@@ -554,53 +556,101 @@ MNIST example.</p></li>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Category</p></th>
-<th class="head"><p>Deliverables</p></th>
+<th class="head"><p>Deliverable</p></th>
+<th class="head"><p>Status</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>API</p></td>
-<td><p>Export <code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code> from <code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code>; one public import path per class; docstrings on every public symbol</p></td>
+<td><p>Export <code class="docutils literal notranslate"><span class="pre">BaseQNN</span></code> from <code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code></p></td>
+<td><p>Done (0.0.2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>API</p></td>
+<td><p>One public import path per class, enforced by <code class="docutils literal notranslate"><span class="pre">tests/api</span></code></p></td>
+<td><p>Done (0.0.2)</p></td>
+</tr>
+<tr class="row-even"><td><p>API</p></td>
+<td><p>Docstrings on every public symbol</p></td>
+<td><p>Done (0.0.2)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Packaging</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code>; first upload to TestPyPI; git tags per release</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CHANGELOG.md</span></code></p></td>
+<td><p>Done (0.0.2)</p></td>
+</tr>
+<tr class="row-even"><td><p>Packaging</p></td>
+<td><p>Release workflow and first upload to TestPyPI</p></td>
+<td><p>Done: workflow in 0.0.2, first upload was 0.1.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Packaging</p></td>
+<td><p>Git tags per release</p></td>
+<td><p>Pending: only <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> is tagged; <code class="docutils literal notranslate"><span class="pre">v0.0.1</span></code>, <code class="docutils literal notranslate"><span class="pre">v0.0.2</span></code> and <code class="docutils literal notranslate"><span class="pre">v0.1.1</span></code> are not</p></td>
 </tr>
 <tr class="row-even"><td><p>Quality</p></td>
-<td><p>Coverage report in CI; docs pages for <code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code> and <code class="docutils literal notranslate"><span class="pre">hanai.layers</span></code></p></td>
+<td><p>Coverage report in CI (<code class="docutils literal notranslate"><span class="pre">fail_under</span> <span class="pre">=</span> <span class="pre">90</span></code>)</p></td>
+<td><p>Done (0.0.2)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Quality</p></td>
+<td><p>Docs pages for <code class="docutils literal notranslate"><span class="pre">hanai.qnn</span></code> and <code class="docutils literal notranslate"><span class="pre">hanai.layers</span></code></p></td>
+<td><p>Done (0.0.2)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><strong>Done when:</strong> <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">hanai</span></code> from TestPyPI runs the quanvolution example.</p>
+<p><strong>Done when:</strong> <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">hanai</span></code> from TestPyPI runs the quanvolution example. Met with
+0.1.0, the first version uploaded: the release workflow installs it from TestPyPI and
+runs the example.</p>
 </section>
-<section id="beta-v0-1-representations-and-core-api-this-release">
-<span id="beta-v01-representations-and-core-api-this-release"></span><h2>Beta v0.1: representations and core API (this release)<a class="headerlink" href="#beta-v0-1-representations-and-core-api-this-release" title="Link to this heading">#</a></h2>
+<section id="beta-v0-1-representations-and-core-api-done">
+<span id="beta-v01-representations-and-core-api-done"></span><h2>Beta v0.1: representations and core API (done)<a class="headerlink" href="#beta-v0-1-representations-and-core-api-done" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Category</p></th>
-<th class="head"><p>Deliverables</p></th>
+<th class="head"><p>Deliverable</p></th>
+<th class="head"><p>Status</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Encoders</p></td>
-<td><p>Qubit Lattice, Real Ket, MCQI, NCQI, GQIR/INEQR (non-power-of-two sizes), QSMC/QSNC</p></td>
+<td><p>Qubit Lattice, Real Ket, GQIR/INEQR (non-power-of-two sizes)</p></td>
+<td><p>Done (0.1.0)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Encoders</p></td>
-<td><p>Colour images and batches through the existing <code class="docutils literal notranslate"><span class="pre">ImageEncoder</span></code> interface</p></td>
+<td><p>MCQI, NCQI, QSMC/QSNC colour encoders</p></td>
+<td><p>Done (0.1.0)</p></td>
+</tr>
+<tr class="row-even"><td><p>Encoders</p></td>
+<td><p>Colour images and batches through the <code class="docutils literal notranslate"><span class="pre">ImageEncoder</span></code> interface</p></td>
+<td><p>Done (0.1.0)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Readout</p></td>
+<td><p>Shot-based decode for every encoder</p></td>
+<td><p>Done (0.1.0)</p></td>
 </tr>
 <tr class="row-even"><td><p>Readout</p></td>
-<td><p>Shot-based decode for every encoder; <code class="docutils literal notranslate"><span class="pre">state_to_image</span></code> utility for statevector checks</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">state_to_image</span></code> for statevector checks</p></td>
+<td><p>Done (0.1.0)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Resources</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">hanai.resources</span></code>: qubits, depth, two-qubit gate count per circuit</p></td>
+<td><p>Done (0.1.0)</p></td>
 </tr>
 <tr class="row-even"><td><p>Docs</p></td>
-<td><p>Encoder gallery notebook comparing qubits and fidelity per representation</p></td>
+<td><p>Encoder gallery notebook comparing qubits and fidelity</p></td>
+<td><p>Done (0.1.0)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Release</p></td>
+<td><p>First PyPI release and first <code class="docutils literal notranslate"><span class="pre">dev</span></code> to <code class="docutils literal notranslate"><span class="pre">master</span></code> merge</p></td>
+<td><p>Done (0.1.0 on PyPI)</p></td>
+</tr>
+<tr class="row-even"><td><p>Encoders</p></td>
+<td><p>Low-rank (Schmidt) FRQI, NEQR and QPIE encoders, <code class="docutils literal notranslate"><span class="pre">compression_tradeoff</span></code></p></td>
+<td><p>Done (0.1.1, merged into <code class="docutils literal notranslate"><span class="pre">master</span></code>; tag and PyPI upload pending)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p><strong>Done when:</strong> each encoder round-trips (encode then decode) on 4x4 and 8x8 test
-images within tolerance. First PyPI release and first <code class="docutils literal notranslate"><span class="pre">dev</span></code> to <code class="docutils literal notranslate"><span class="pre">master</span></code> merge.</p>
+images within tolerance. First PyPI release and first <code class="docutils literal notranslate"><span class="pre">dev</span></code> to <code class="docutils literal notranslate"><span class="pre">master</span></code> merge. Met.</p>
 <p>Shipped as planned. The gate is <code class="docutils literal notranslate"><span class="pre">tests/encoders/test_release_gate.py</span></code>. Batches use
 parameter broadcasting, so the basis encodings (NEQR, GQIR, NCQI) encode one image at a
 time. Shot-based decoding is tested for every encoder.</p>
@@ -613,33 +663,79 @@ to measure depth against accuracy.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Category</p></th>
-<th class="head"><p>Deliverables</p></th>
+<th class="head"><p>Deliverable</p></th>
+<th class="head"><p>Status</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Geometric</p></td>
-<td><p>Translation (cyclic and full), scaling up and down, arbitrary rotation via QUALPI</p></td>
+<td><p>Cyclic translation (<code class="docutils literal notranslate"><span class="pre">translate</span></code>)</p></td>
+<td><p>Done (0.2.0)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Geometric</p></td>
+<td><p>Full translation with black fill (<code class="docutils literal notranslate"><span class="pre">translate_full</span></code>)</p></td>
+<td><p>Done (0.2.0)</p></td>
+</tr>
+<tr class="row-even"><td><p>Geometric</p></td>
+<td><p>Scaling up and down by powers of two (<code class="docutils literal notranslate"><span class="pre">scale_up</span></code>, <code class="docutils literal notranslate"><span class="pre">scale_down</span></code>)</p></td>
+<td><p>Done (0.2.0)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Geometric</p></td>
+<td><p>Arbitrary rotation and zoom via QUALPI (<code class="docutils literal notranslate"><span class="pre">QUALPIEncoder</span></code>, <code class="docutils literal notranslate"><span class="pre">qualpi_rotate</span></code>, <code class="docutils literal notranslate"><span class="pre">qualpi_scale</span></code>)</p></td>
+<td><p>Done (0.2.0)</p></td>
+</tr>
+<tr class="row-even"><td><p>Pixel and colour</p></td>
+<td><p>Inversion (<code class="docutils literal notranslate"><span class="pre">invert</span></code>)</p></td>
+<td><p>Done (0.2.0)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Pixel and colour</p></td>
-<td><p>Inversion, colour-qubit transforms, MCQI channel operations</p></td>
+<td><p>Colour-qubit transforms (<code class="docutils literal notranslate"><span class="pre">colour_transform</span></code>)</p></td>
+<td><p>Done (0.2.0)</p></td>
+</tr>
+<tr class="row-even"><td><p>Pixel and colour</p></td>
+<td><p>MCQI channel operations (per-channel <code class="docutils literal notranslate"><span class="pre">colour_transform</span></code>, <code class="docutils literal notranslate"><span class="pre">swap_channels</span></code>, also NCQI)</p></td>
+<td><p>Done (0.2.0)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transforms</p></td>
+<td><p>QFT (<code class="docutils literal notranslate"><span class="pre">image_qft</span></code>) and Hadamard (<code class="docutils literal notranslate"><span class="pre">hadamard_transform</span></code>)</p></td>
+<td><p>Done (0.2.0)</p></td>
 </tr>
 <tr class="row-even"><td><p>Transforms</p></td>
-<td><p>QFT, Hadamard and Haar/D4 wavelet transforms on images</p></td>
+<td><p>Haar and D4 wavelets (<code class="docutils literal notranslate"><span class="pre">haar_wavelet</span></code>, <code class="docutils literal notranslate"><span class="pre">d4_wavelet</span></code>)</p></td>
+<td><p>Done (0.2.0)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Filtering</p></td>
-<td><p>Frequency-domain low-pass and high-pass</p></td>
+<td><p>Frequency-domain low-pass and high-pass (<code class="docutils literal notranslate"><span class="pre">low_pass</span></code>, <code class="docutils literal notranslate"><span class="pre">high_pass</span></code>)</p></td>
+<td><p>Done (0.2.0)</p></td>
 </tr>
 <tr class="row-even"><td><p>Edge detection</p></td>
-<td><p>QSobel on NEQR; one Laplacian-style variant next to the existing QHED</p></td>
+<td><p>QSobel (<code class="docutils literal notranslate"><span class="pre">qsobel</span></code>)</p></td>
+<td><p>Done (0.2.0) on amplitude-encoded images; the NEQR arithmetic variant is pending</p></td>
+</tr>
+<tr class="row-odd"><td><p>Edge detection</p></td>
+<td><p>Laplacian variant next to QHED (<code class="docutils literal notranslate"><span class="pre">laplacian_edge_detection</span></code>, <code class="docutils literal notranslate"><span class="pre">convolve</span></code>)</p></td>
+<td><p>Done (0.2.0)</p></td>
+</tr>
+<tr class="row-even"><td><p>Release</p></td>
+<td><p>Tag <code class="docutils literal notranslate"><span class="pre">v0.2.0</span></code>, merge <code class="docutils literal notranslate"><span class="pre">release/v0.2</span></code> into <code class="docutils literal notranslate"><span class="pre">master</span></code>, PyPI upload</p></td>
+<td><p>Done (0.2.0)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>“0.2.0” means released in Hanai 0.2.0.</p>
 <p><strong>Done when:</strong> every operation matches a NumPy reference implementation on small
-images in tests.</p>
+images in tests. Met: <code class="docutils literal notranslate"><span class="pre">tests/operations/test_v02_operations.py</span></code>,
+<code class="docutils literal notranslate"><span class="pre">test_v02_geometric.py</span></code> and <code class="docutils literal notranslate"><span class="pre">test_v02_processing.py</span></code> cover every operation above, and
+the gate’s list of planned operations is empty.</p>
+<p>The NEQR form of QSobel (Zhang et al., 2015) needs eight shifted copies of the image
+register plus quantum adders, more than 30 qubits even for a 4x4 image with 2-bit
+intensities, so v0.2 ships the same operator on amplitude encoding (12 qubits for 8x8).
+The NEQR circuit can follow once hardware-sized tests make sense (v0.5).</p>
 </section>
 <section id="beta-v0-3-image-analysis-and-security">
 <span id="beta-v03-image-analysis-and-security"></span><h2>Beta v0.3: image analysis and security<a class="headerlink" href="#beta-v0-3-image-analysis-and-security" title="Link to this heading">#</a></h2>
+<p><strong>Status:</strong> pending; nothing built yet.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Category</p></th>
@@ -666,6 +762,7 @@ images in tests.</p>
 </section>
 <section id="beta-v0-4-quantum-neural-layers">
 <span id="beta-v04-quantum-neural-layers"></span><h2>Beta v0.4: quantum neural layers<a class="headerlink" href="#beta-v0-4-quantum-neural-layers" title="Link to this heading">#</a></h2>
+<p><strong>Status:</strong> pending; nothing built yet.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Category</p></th>
@@ -695,6 +792,7 @@ images in tests.</p>
 </section>
 <section id="beta-v0-5-backends-hardware-and-noise">
 <span id="beta-v05-backends-hardware-and-noise"></span><h2>Beta v0.5: backends, hardware and noise<a class="headerlink" href="#beta-v0-5-backends-hardware-and-noise" title="Link to this heading">#</a></h2>
+<p><strong>Status:</strong> pending; nothing built yet.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Category</p></th>
@@ -725,6 +823,7 @@ results are logged next to noiseless ones.</p>
 </section>
 <section id="beta-v0-6-generative-models-attention-and-kernels">
 <span id="beta-v06-generative-models-attention-and-kernels"></span><h2>Beta v0.6: generative models, attention and kernels<a class="headerlink" href="#beta-v0-6-generative-models-attention-and-kernels" title="Link to this heading">#</a></h2>
+<p><strong>Status:</strong> pending; nothing built yet.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Category</p></th>
@@ -752,6 +851,7 @@ in simulation.</p>
 </section>
 <section id="beta-v0-7-data-and-benchmarks">
 <span id="beta-v07-data-and-benchmarks"></span><h2>Beta v0.7: data and benchmarks<a class="headerlink" href="#beta-v0-7-data-and-benchmarks" title="Link to this heading">#</a></h2>
+<p><strong>Status:</strong> pending; nothing built yet.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Category</p></th>
@@ -778,6 +878,7 @@ in simulation.</p>
 </section>
 <section id="beta-v0-8-and-v0-9-hardening-and-release-candidates">
 <span id="beta-v08-and-v09-hardening-and-release-candidates"></span><h2>Beta v0.8 and v0.9: hardening and release candidates<a class="headerlink" href="#beta-v0-8-and-v0-9-hardening-and-release-candidates" title="Link to this heading">#</a></h2>
+<p><strong>Status:</strong> pending.</p>
 <ul class="simple">
 <li><p>Full API review; deprecations removed; type hints checked in CI.</p></li>
 <li><p>Batched execution and circuit caching profiled on the benchmark suite.</p></li>
@@ -789,6 +890,7 @@ in simulation.</p>
 </section>
 <section id="v1-0-0-stable">
 <span id="v100-stable"></span><h2>v1.0.0: stable<a class="headerlink" href="#v1-0-0-stable" title="Link to this heading">#</a></h2>
+<p><strong>Status:</strong> pending.</p>
 <p>Semantic-versioning guarantees on the public API, the <code class="docutils literal notranslate"><span class="pre">Production/Stable</span></code> classifier,
 and <code class="docutils literal notranslate"><span class="pre">master</span></code> equal to the tagged release.</p>
 </section>
@@ -950,7 +1052,7 @@ clouds. These are research directions rather than library basics.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#at-a-glance">At a glance</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alpha-v0-0-1-first-alpha-done">Alpha v0.0.1: first alpha (done)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alpha-v0-0-2-tidy-the-alpha-done">Alpha v0.0.2: tidy the alpha (done)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beta-v0-1-representations-and-core-api-this-release">Beta v0.1: representations and core API (this release)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beta-v0-1-representations-and-core-api-done">Beta v0.1: representations and core API (done)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beta-v0-2-quantum-image-processing">Beta v0.2: quantum image processing</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beta-v0-3-image-analysis-and-security">Beta v0.3: image analysis and security</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beta-v0-4-quantum-neural-layers">Beta v0.4: quantum neural layers</a></li>
@@ -1002,8 +1104,8 @@ clouds. These are research directions rather than library basics.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1036,7 +1138,7 @@ clouds. These are research directions rather than library basics.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

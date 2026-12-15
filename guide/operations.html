@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Image operations &#8212; Hanai 0.1.1</title>
+    <title>Image operations &#8212; Hanai 0.2.0</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -36,12 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+    <script src="../_static/documentation_options.js?v=938c9ccc"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1" />
+  <meta name="docsearch:version" content="0.2" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -544,6 +544,231 @@ encoding that stores positions in basis states.</p>
 </pre></div>
 </div>
 </section>
+<section id="translation-and-inversion">
+<h2>Translation and inversion<a class="headerlink" href="#translation-and-inversion" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">translate(row_wires,</span> <span class="pre">col_wires,</span> <span class="pre">rows=0,</span> <span class="pre">cols=0)</span></code> shifts the image cyclically, exactly
+like <code class="docutils literal notranslate"><span class="pre">np.roll(image,</span> <span class="pre">(rows,</span> <span class="pre">cols),</span> <span class="pre">axis=(0,</span> <span class="pre">1))</span></code>: pixels that leave one edge come back
+on the other. Each register gets one QFT-based <code class="docutils literal notranslate"><span class="pre">qml.Adder</span></code>, with no work wires, so the
+image may be any <code class="docutils literal notranslate"><span class="pre">2^m</span> <span class="pre">x</span> <span class="pre">2^n</span></code> size. <code class="docutils literal notranslate"><span class="pre">invert(wires)</span></code> takes the image negative with one <code class="docutils literal notranslate"><span class="pre">X</span></code>
+per intensity wire: pass the colour qubit for FRQI or the intensity qubits for NEQR and
+GQIR, and every pixel <code class="docutils literal notranslate"><span class="pre">x</span></code> becomes <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">x</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">NEQREncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">neqr_position_registers</span><span class="p">,</span> <span class="n">translate</span><span class="p">,</span> <span class="n">invert</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">NEQREncoder</span><span class="p">(</span><span class="n">intensity_bits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">wires</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)))</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">shifted_negative</span><span class="p">(</span><span class="n">img</span><span class="p">):</span>
+    <span class="n">encoder</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">neqr_position_registers</span><span class="p">(</span><span class="n">wires</span><span class="p">,</span> <span class="n">intensity_qubits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">translate</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">cols</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">invert</span><span class="p">(</span><span class="n">wires</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">encoder</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span>
+
+<span class="n">expected</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">shifted_negative</span><span class="p">(</span><span class="n">image</span><span class="p">),</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">expected</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="full-translation">
+<h2>Full translation<a class="headerlink" href="#full-translation" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">translate</span></code> wraps pixels round the edges. <code class="docutils literal notranslate"><span class="pre">translate_full(row_wires,</span> <span class="pre">col_wires,</span> <span class="pre">pixel_wires,</span> <span class="pre">work_wires,</span> <span class="pre">rows=0,</span> <span class="pre">cols=0)</span></code> drops them instead and fills the uncovered
+band with black, the non-cyclic translation of Wang et al. (2015). After the cyclic
+shift, one flag wire per axis marks the positions that wrapped (at most <code class="docutils literal notranslate"><span class="pre">log2</span> <span class="pre">N</span></code>
+multi-controlled <code class="docutils literal notranslate"><span class="pre">X</span></code> gates, from a binary comparison with the shift), and the pixel
+wires are swapped into fresh garbage wires there. Pass the colour qubit (FRQI) or the
+intensity register (NEQR, GQIR, QUALPI) as <code class="docutils literal notranslate"><span class="pre">pixel_wires</span></code>, and <code class="docutils literal notranslate"><span class="pre">len(pixel_wires)</span> <span class="pre">+</span> <span class="pre">2</span></code>
+fresh <code class="docutils literal notranslate"><span class="pre">work_wires</span></code>. Measure only the encoder’s wires: the work wires are traced out.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">FRQIEncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">frqi_position_registers</span><span class="p">,</span> <span class="n">translate_full</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">/</span> <span class="mi">15</span>
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">FRQIEncoder</span><span class="p">()</span>
+<span class="n">wires</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">work</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span>  <span class="c1"># row flag, column flag, garbage for the colour qubit</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">shifted</span><span class="p">():</span>
+    <span class="n">encoder</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
+    <span class="n">translate_full</span><span class="p">(</span><span class="o">*</span><span class="n">frqi_position_registers</span><span class="p">(</span><span class="n">wires</span><span class="p">),</span> <span class="n">wires</span><span class="p">[:</span><span class="mi">1</span><span class="p">],</span> <span class="n">work</span><span class="p">,</span> <span class="n">rows</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">cols</span><span class="o">=-</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">encoder</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span>
+
+<span class="n">expected</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<span class="n">expected</span><span class="p">[</span><span class="mi">1</span><span class="p">:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">image</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">:]</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">shifted</span><span class="p">(),</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">expected</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Amplitude encodings have no pixel wires to blank, so they only support <code class="docutils literal notranslate"><span class="pre">translate</span></code>.</p>
+</section>
+<section id="scaling-by-powers-of-two">
+<h2>Scaling by powers of two<a class="headerlink" href="#scaling-by-powers-of-two" title="Link to this heading">#</a></h2>
+<p>Position registers are big-endian, so the low-order qubits of an axis pick a pixel
+inside a block of neighbours.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scale_up(new_row_wires,</span> <span class="pre">new_col_wires)</span></code> puts fresh wires in <code class="docutils literal notranslate"><span class="pre">|+&gt;</span></code> with one Hadamard
+each. Read the image back with the new wires appended to their axis (after the old
+register): each pixel becomes a <code class="docutils literal notranslate"><span class="pre">2^a</span> <span class="pre">x</span> <span class="pre">2^b</span></code> block, the same as
+<code class="docutils literal notranslate"><span class="pre">np.kron(image,</span> <span class="pre">np.ones((2**a,</span> <span class="pre">2**b)))</span></code>. No post-selection is needed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scale_down(row_wires,</span> <span class="pre">col_wires,</span> <span class="pre">rows=2,</span> <span class="pre">cols=2,</span> <span class="pre">offset=(0,</span> <span class="pre">0))</span></code> measures the
+low-order qubits with post-selection on <code class="docutils literal notranslate"><span class="pre">offset</span></code>, keeping
+<code class="docutils literal notranslate"><span class="pre">image[oy::rows,</span> <span class="pre">ox::cols]</span></code>, and returns the kept registers. It succeeds on a fraction
+<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">(rows</span> <span class="pre">*</span> <span class="pre">cols)</span></code> of the shots; PennyLane renormalises on a simulator, and
+<code class="docutils literal notranslate"><span class="pre">qml.state()</span></code> is not available after post-selection, so return probabilities.</p></li>
+</ul>
+<p>Both work on FRQI, NEQR, GQIR, QUALPI and amplitude encodings.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">NEQREncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">neqr_position_registers</span><span class="p">,</span> <span class="n">scale_down</span><span class="p">,</span> <span class="n">scale_up</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">NEQREncoder</span><span class="p">(</span><span class="n">intensity_bits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">wires</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)))</span>  <span class="c1"># intensity 0-1, row 2, column 3</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">enlarged</span><span class="p">():</span>
+    <span class="n">encoder</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
+    <span class="n">scale_up</span><span class="p">([</span><span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">encoder</span><span class="o">.</span><span class="n">measure</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>  <span class="c1"># old row bit, new row bit, then columns</span>
+
+<span class="n">big</span> <span class="o">=</span> <span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">enlarged</span><span class="p">(),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">big</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))))</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">shrunk</span><span class="p">():</span>
+    <span class="n">encoder</span><span class="p">(</span><span class="n">big</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)))</span>
+    <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">scale_down</span><span class="p">(</span><span class="o">*</span><span class="n">neqr_position_registers</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">encoder</span><span class="o">.</span><span class="n">measure</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">rows</span><span class="p">,</span> <span class="o">*</span><span class="n">cols</span><span class="p">])</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">shrunk</span><span class="p">(),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">image</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="arbitrary-rotation-and-zoom-of-qualpi-images">
+<h2>Arbitrary rotation and zoom of QUALPI images<a class="headerlink" href="#arbitrary-rotation-and-zoom-of-qualpi-images" title="Link to this heading">#</a></h2>
+<p>On a <a class="reference internal" href="../api/generated/hanai.encoders.QUALPIEncoder.html#hanai.encoders.QUALPIEncoder" title="hanai.encoders.QUALPIEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">QUALPIEncoder</span></code></a> image (see <a class="reference internal" href="encoders.html#qualpi-log-polar-images"><span class="std std-ref">the QUALPI section of the encoder guide</span></a>), <code class="docutils literal notranslate"><span class="pre">qualpi_rotate(theta_wires,</span> <span class="pre">steps)</span></code> turns the
+image counter-clockwise by <code class="docutils literal notranslate"><span class="pre">steps</span> <span class="pre">*</span> <span class="pre">360</span> <span class="pre">/</span> <span class="pre">2^n</span></code> degrees with one adder on the angle
+register, so any multiple of the angular step costs the same. <code class="docutils literal notranslate"><span class="pre">qualpi_scale(rho_wires,</span> <span class="pre">steps,</span> <span class="pre">pixel_wires,</span> <span class="pre">work_wires)</span></code> zooms by the grid’s radial ratio to the power <code class="docutils literal notranslate"><span class="pre">steps</span></code>
+by shifting the radius register, filling the uncovered rings with black like
+<code class="docutils literal notranslate"><span class="pre">translate_full</span></code> (it needs <code class="docutils literal notranslate"><span class="pre">len(pixel_wires)</span> <span class="pre">+</span> <span class="pre">1</span></code> work wires).</p>
+</section>
+<section id="colour-and-channel-operations">
+<h2>Colour and channel operations<a class="headerlink" href="#colour-and-channel-operations" title="Link to this heading">#</a></h2>
+<p>FRQI and MCQI store each pixel (each channel of a pixel, for MCQI) as an angle
+<code class="docutils literal notranslate"><span class="pre">theta</span> <span class="pre">=</span> <span class="pre">(pi/2)</span> <span class="pre">x</span></code> on one colour qubit, so a rotation of that qubit changes every pixel
+at once. <code class="docutils literal notranslate"><span class="pre">colour_transform(colour_wire,</span> <span class="pre">shift)</span></code> applies <code class="docutils literal notranslate"><span class="pre">RY(pi</span> <span class="pre">*</span> <span class="pre">shift)</span></code>, mapping <code class="docutils literal notranslate"><span class="pre">x</span></code> to
+<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">+</span> <span class="pre">shift</span></code> while the result stays in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> (past an end the angle folds back). For
+MCQI, pass one shift per channel and the channel register: each rotation is controlled
+on its channel index.</p>
+<p><code class="docutils literal notranslate"><span class="pre">swap_channels(channel_wires,</span> <span class="pre">permutation)</span></code> reorders channels like <code class="docutils literal notranslate"><span class="pre">image[permutation]</span></code>.
+Give the MCQI channel register (one small permutation unitary) or the list of NCQI
+channel registers (<code class="docutils literal notranslate"><span class="pre">SWAP</span></code> gates only).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">MCQIEncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">colour_transform</span><span class="p">,</span> <span class="n">swap_channels</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>  <span class="c1"># RGB, 2x2</span>
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">MCQIEncoder</span><span class="p">()</span>
+<span class="n">wires</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)))</span>  <span class="c1"># colour, 2 channel, 2 position</span>
+<span class="n">channels</span> <span class="o">=</span> <span class="n">wires</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">recoloured</span><span class="p">():</span>
+    <span class="n">encoder</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
+    <span class="n">colour_transform</span><span class="p">(</span><span class="n">wires</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.2</span><span class="p">],</span> <span class="n">channel_wires</span><span class="o">=</span><span class="n">channels</span><span class="p">)</span>  <span class="c1"># warmer</span>
+    <span class="n">swap_channels</span><span class="p">(</span><span class="n">channels</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>                                     <span class="c1"># RGB -&gt; BGR</span>
+    <span class="k">return</span> <span class="n">encoder</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span>
+
+<span class="n">expected</span> <span class="o">=</span> <span class="p">(</span><span class="n">image</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.2</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">])[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">recoloured</span><span class="p">(),</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">expected</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="fourier-hadamard-and-wavelet-transforms">
+<h2>Fourier, Hadamard and wavelet transforms<a class="headerlink" href="#fourier-hadamard-and-wavelet-transforms" title="Link to this heading">#</a></h2>
+<p>A unitary <code class="docutils literal notranslate"><span class="pre">U</span></code> on the row register and <code class="docutils literal notranslate"><span class="pre">V</span></code> on the column register turn the matrix of
+amplitudes <code class="docutils literal notranslate"><span class="pre">A</span></code> into <code class="docutils literal notranslate"><span class="pre">U</span> <span class="pre">A</span> <span class="pre">V^T</span></code>. On an amplitude-encoded image (<code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">qml.AmplitudeEmbedding</span></code>) that is a 2D image transform:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Result on the amplitudes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">image_qft(rows,</span> <span class="pre">cols,</span> <span class="pre">inverse=False)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">np.fft.fft2(A,</span> <span class="pre">norm=&quot;ortho&quot;)</span></code> (<code class="docutils literal notranslate"><span class="pre">ifft2</span></code> when inverse)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hadamard_transform(rows,</span> <span class="pre">cols)</span></code></p></td>
+<td><p>Walsh-Hadamard, <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">A</span> <span class="pre">H^T</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">haar_wavelet(rows,</span> <span class="pre">cols,</span> <span class="pre">levels=1)</span></code></p></td>
+<td><p>orthonormal 2D Haar transform, Mallat order</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">d4_wavelet(rows,</span> <span class="pre">cols,</span> <span class="pre">levels=1)</span></code></p></td>
+<td><p>Daubechies D4 with periodic edges, Mallat order</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each wavelet level is one gate on the least significant qubit (a Hadamard for Haar;
+two rotations around a cyclic decrement for D4, after Fijany and Williams, 1998) and a
+cyclic rotation of the qubits that moves the averages to the first half of the axis.
+Further levels act on the approximation block, controlled on the leading qubits being
+0. Pass an empty register to transform one axis only; images need not be square.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">haar_wavelet</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">coefficients</span><span class="p">():</span>
+    <span class="n">qml</span><span class="o">.</span><span class="n">AmplitudeEmbedding</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">wires</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">haar_wavelet</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">qml</span><span class="o">.</span><span class="n">state</span><span class="p">()</span>
+
+<span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">expected</span> <span class="o">=</span> <span class="n">w</span> <span class="o">@</span> <span class="p">(</span><span class="n">image</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">image</span><span class="p">))</span> <span class="o">@</span> <span class="n">w</span><span class="o">.</span><span class="n">T</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">coefficients</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">expected</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="low-pass-and-high-pass-filtering">
+<h2>Low-pass and high-pass filtering<a class="headerlink" href="#low-pass-and-high-pass-filtering" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">low_pass(rows,</span> <span class="pre">cols,</span> <span class="pre">cutoff,</span> <span class="pre">work_wires)</span></code> keeps the frequencies with <code class="docutils literal notranslate"><span class="pre">|f_y|</span> <span class="pre">&lt;=</span> <span class="pre">cutoff</span></code>
+and <code class="docutils literal notranslate"><span class="pre">|f_x|</span> <span class="pre">&lt;=</span> <span class="pre">cutoff</span></code> (a box; pass <code class="docutils literal notranslate"><span class="pre">(row_cutoff,</span> <span class="pre">col_cutoff)</span></code> for a rectangle);
+<code class="docutils literal notranslate"><span class="pre">high_pass</span></code> keeps the rest. The circuit is a 2D QFT, two flags marking the pass band
+along each axis (a few multi-controlled <code class="docutils literal notranslate"><span class="pre">X</span></code> gates from binary comparisons), a Toffoli
+into a result wire that is post-selected, the flags uncomputed, and the inverse QFT.
+Pass three fresh work wires. The state is proportional to
+<code class="docutils literal notranslate"><span class="pre">np.fft.ifft2(np.fft.fft2(image)</span> <span class="pre">*</span> <span class="pre">mask)</span></code> and post-selection keeps the share of the
+energy in the kept band, so return probabilities.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">low_pass</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">smooth</span><span class="p">():</span>
+    <span class="n">qml</span><span class="o">.</span><span class="n">AmplitudeEmbedding</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">wires</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">low_pass</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">cutoff</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">work_wires</span><span class="o">=</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">qml</span><span class="o">.</span><span class="n">probs</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+
+<span class="n">keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fftfreq</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">8</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="mi">1</span>
+<span class="n">ref</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">ifft2</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fft</span><span class="o">.</span><span class="n">fft2</span><span class="p">(</span><span class="n">image</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">keep</span><span class="p">,</span> <span class="n">keep</span><span class="p">))</span><span class="o">.</span><span class="n">real</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">smooth</span><span class="p">(),</span> <span class="p">(</span><span class="n">ref</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">ref</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
 <section id="edge-detection-with-qhed">
 <h2>Edge detection with QHED<a class="headerlink" href="#edge-detection-with-qhed" title="Link to this heading">#</a></h2>
 <p>Quantum Hadamard Edge Detection (Yao et al., Phys. Rev. X 7, 031041, 2017) puts an
@@ -602,6 +827,39 @@ exactly 1.</p></li>
 </ul>
 </section>
 </section>
+<section id="sobel-and-laplacian-edge-detection">
+<h2>Sobel and Laplacian edge detection<a class="headerlink" href="#sobel-and-laplacian-edge-detection" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">convolve(rows,</span> <span class="pre">cols,</span> <span class="pre">kernel,</span> <span class="pre">work_wires)</span></code> correlates an amplitude-encoded image with a
+small kernel, with cyclic borders: a linear combination of unitaries over one
+controlled <code class="docutils literal notranslate"><span class="pre">translate</span></code> per non-zero entry. An index register of <code class="docutils literal notranslate"><span class="pre">ceil(log2</span> <span class="pre">T)</span></code> work
+wires is prepared with <code class="docutils literal notranslate"><span class="pre">sqrt(|w_t|</span> <span class="pre">/</span> <span class="pre">W)</span></code>, negative weights get a sign flip, and the
+index is post-selected on <code class="docutils literal notranslate"><span class="pre">|0...0&gt;</span></code>. The probabilities on the position wires are
+<code class="docutils literal notranslate"><span class="pre">G**2</span> <span class="pre">/</span> <span class="pre">sum(G**2)</span></code>, with <code class="docutils literal notranslate"><span class="pre">G</span></code> the correlation.</p>
+<p><code class="docutils literal notranslate"><span class="pre">qsobel(rows,</span> <span class="pre">cols,</span> <span class="pre">work_wires)</span></code> applies both Sobel kernels at once with a direction
+qubit (<code class="docutils literal notranslate"><span class="pre">work_wires[0]</span></code>, then three index wires): its <code class="docutils literal notranslate"><span class="pre">0</span></code> branch holds <code class="docutils literal notranslate"><span class="pre">Gx</span></code>, its <code class="docutils literal notranslate"><span class="pre">1</span></code>
+branch <code class="docutils literal notranslate"><span class="pre">Gy</span></code>, so summing over it gives the squared gradient magnitude. The original
+QSobel (Zhang et al., 2015) works on NEQR with eight shifted copies of the image and
+quantum arithmetic; with the image in the amplitudes the same operator needs only four
+extra qubits. <code class="docutils literal notranslate"><span class="pre">laplacian_edge_detection(rows,</span> <span class="pre">cols,</span> <span class="pre">work_wires,</span> <span class="pre">diagonals=False)</span></code> uses
+the 4-neighbour Laplacian (three work wires) or the 8-neighbour one (four).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">qsobel</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">image</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># a bright square</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sobel</span><span class="p">():</span>
+    <span class="n">qml</span><span class="o">.</span><span class="n">AmplitudeEmbedding</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">wires</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">qsobel</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">work_wires</span><span class="o">=</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">qml</span><span class="o">.</span><span class="n">probs</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="o">*</span><span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">)])</span>
+
+<span class="n">magnitude</span> <span class="o">=</span> <span class="n">sobel</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">magnitude</span><span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">)</span> <span class="ow">and</span> <span class="n">magnitude</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span>  <span class="c1"># flat inside, edge outside</span>
+</pre></div>
+</div>
+</section>
 </section>
 
 
@@ -653,11 +911,19 @@ exactly 1.</p></li>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-row-and-column-registers">Finding the row and column registers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#geometric-transformations">Geometric transformations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#translation-and-inversion">Translation and inversion</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#full-translation">Full translation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling-by-powers-of-two">Scaling by powers of two</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arbitrary-rotation-and-zoom-of-qualpi-images">Arbitrary rotation and zoom of QUALPI images</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#colour-and-channel-operations">Colour and channel operations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fourier-hadamard-and-wavelet-transforms">Fourier, Hadamard and wavelet transforms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#low-pass-and-high-pass-filtering">Low-pass and high-pass filtering</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edge-detection-with-qhed">Edge detection with QHED</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#on-an-amplitude-encoded-image">On an amplitude-encoded image</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#on-an-frqi-image">On an FRQI image</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sobel-and-laplacian-edge-detection">Sobel and Laplacian edge detection</a></li>
 </ul>
   </nav></div>
 
@@ -699,8 +965,8 @@ exactly 1.</p></li>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -733,7 +999,7 @@ exactly 1.</p></li>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

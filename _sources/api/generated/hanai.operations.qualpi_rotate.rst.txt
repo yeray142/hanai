@@ -1,0 +1,6 @@
+﻿qualpi\_rotate
+==============
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: qualpi_rotate

@@ -1,0 +1,6 @@
+﻿image\_qft
+==========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: image_qft

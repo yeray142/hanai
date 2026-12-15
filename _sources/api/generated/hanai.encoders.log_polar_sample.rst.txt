@@ -1,0 +1,6 @@
+﻿log\_polar\_sample
+==================
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: log_polar_sample

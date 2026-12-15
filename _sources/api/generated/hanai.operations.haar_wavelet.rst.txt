@@ -1,0 +1,6 @@
+﻿haar\_wavelet
+=============
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: haar_wavelet

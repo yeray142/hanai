@@ -1,0 +1,6 @@
+﻿qualpi\_embedding
+=================
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: qualpi_embedding
