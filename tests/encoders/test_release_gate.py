@@ -29,6 +29,7 @@ CASES = {
 	"FRQIEncoder": (enc.FRQIEncoder(), GREY),
 	"NEQREncoder": (enc.NEQREncoder(), GREY),
 	"GQIREncoder": (enc.GQIREncoder(), GREY),
+	"QUALPIEncoder": (enc.QUALPIEncoder(), GREY),  # (radii, angles) log-polar images
 	"AmplitudeEncoder": (enc.AmplitudeEncoder(), GREY),
 	"RealKetEncoder": (enc.RealKetEncoder(), GREY),
 	"AngleEncoder": (enc.AngleEncoder(), GREY),

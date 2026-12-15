@@ -22,13 +22,16 @@ Hanai is in beta (version 0.1.1): the API may still change between minor version
 ## Features
 
 - **Quantum image encoders** (`hanai.encoders`): FRQI, NEQR, GQIR (any image size),
-  Real Ket, qubit lattice, angle and amplitude encoding, plus MCQI, NCQI and QSMC/QSNC
+  QUALPI (log-polar), Real Ket, qubit lattice, angle and amplitude encoding, plus MCQI, NCQI and QSMC/QSNC
   for colour images, all behind one `ImageEncoder` interface that can also decode a measurement
   back into an image. FRQI, NEQR and amplitude (QPIE) encoders can also prepare a
   low-rank Schmidt approximation of the image (`rank=` or `fidelity=`), with circuits
   up to 99% shallower.
 - **Quantum image operations** (`hanai.operations`): flips, transpose and rotations as
-  qubit permutations, and Quantum Hadamard Edge Detection (QHED).
+  qubit permutations, cyclic and full translation, scaling by powers of two, rotation
+  by any angle and zoom of log-polar (QUALPI) images, intensity inversion, colour-qubit
+  shifts and channel swaps, Fourier, Hadamard and Haar/D4 wavelet transforms,
+  low-pass and high-pass filtering, and edge detection (QHED, Sobel, Laplacian).
 - **Quantum neural networks** (`hanai.qnn`, `hanai.layers`): a `BaseQNN` class for
   building PyTorch-compatible circuits, and a batched `QuanvolutionalLayer`.
 - **Resource counts** (`hanai.resources`): qubits, depth and gate counts of any encoder
@@ -116,6 +119,7 @@ assert np.allclose(restored, image)
 | `AngleEncoder`     | `N`                        | One qubit per pixel, rotated by `pi x` (`rotation="Y"` or `"X"`)   |
 | `AmplitudeEncoder` | `ceil(log2 N)`             | L2-normalised pixels as amplitudes; pass `norm` to `decode`       |
 | `GQIREncoder(q=8)` | `q + ceil(log2 H) + ceil(log2 W)` | NEQR for any size: separate row and column registers      |
+| `QUALPIEncoder(q=8)` | `q + m + n` (`2^m` radii, `2^n` angles) | NEQR on a log-polar grid: rotation and zoom are shifts |
 | `RealKetEncoder`   | `ceil(log2 H) + ceil(log2 W)` | Amplitudes in quadtree order (coarse to fine qubit pairs)      |
 | `QubitLatticeEncoder(copies=1)` | `copies * N`  | One qubit per pixel at angle `(pi/2) x`, depth-1 circuit          |
 | `MCQIEncoder`      | `1 + ceil(log2 C) + ceil(log2 N)` | Colour: one angle per channel, `(C, H, W)` input            |
@@ -151,7 +155,14 @@ assert np.allclose(out, np.rot90(image))
 ```
 
 Available: `flip_horizontal`, `flip_vertical`, `transpose`, `rotate_90`, `rotate_180`,
-`rotate`, plus `frqi_position_registers` and `neqr_position_registers`.
+`rotate`, `translate` (cyclic, like `np.roll`), `translate_full` (black fill),
+`scale_up` and `scale_down` (powers of two, nearest neighbour), `qualpi_rotate` and
+`qualpi_scale` (on QUALPI images), `invert` (image negative), `colour_transform` and
+`swap_channels` (FRQI, MCQI and NCQI colour), `image_qft`, `hadamard_transform`,
+`haar_wavelet` and `d4_wavelet` (transforms), `low_pass` and `high_pass` (frequency
+filters), `convolve`, `qsobel` and `laplacian_edge_detection` (small-kernel
+convolutions on amplitude-encoded images), plus `frqi_position_registers` and
+`neqr_position_registers`.
 
 Edge detection uses QHED (Yao et al., 2017). `qhed(position_wires, ancilla)` applies the
 circuit to any register, and `frqi_edge_detection` runs the whole pipeline on a square
@@ -261,7 +272,7 @@ make html        # output in docs/_build/html
 ```
 hanai/
 ├── encoders/     grey-scale and colour encoders (ImageEncoder interface), state_to_image
-├── operations/   geometric transformations, QHED edge detection, register helpers
+├── operations/   geometric, colour, Fourier/wavelet transforms, filters, edge detection
 ├── qnn/          BaseQNN
 ├── layers/       QuanvolutionalLayer
 └── resources/    qubit, depth and gate counts

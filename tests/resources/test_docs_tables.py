@@ -5,6 +5,12 @@ To regenerate the tables after adding or changing an encoder, run::
     python tests/resources/test_docs_tables.py --write
 
 and add new encoders to ``GREY_ENCODERS``, ``ODD_SIZE_ENCODERS`` or ``COLOUR_ENCODERS`` below.
+
+Rows of low-rank encoders (``rank=`` in the name) are compared with a 5% tolerance on
+their counts. Their general-unitary isometries are decomposed numerically (quantum
+Shannon decomposition), and which near-zero rotations get pruned depends on the NumPy
+and SciPy build: the same code gives e.g. depth 282 on one CI runner and 291 on another.
+Every other row, and the qubit column, must match exactly.
 """
 
 import re
@@ -22,6 +28,7 @@ from hanai.encoders import (
 	NCQIEncoder,
 	NEQREncoder,
 	QSMCEncoder,
+	QUALPIEncoder,
 	QubitLatticeEncoder,
 	RealKetEncoder,
 )
@@ -37,6 +44,7 @@ GREY_ENCODERS = {
 	"NEQREncoder(2)": NEQREncoder(2),
 	"GQIREncoder(8)": GQIREncoder(8),
 	"GQIREncoder(2)": GQIREncoder(2),
+	"QUALPIEncoder(8)": QUALPIEncoder(8),
 	"AmplitudeEncoder()": AmplitudeEncoder(),
 	"RealKetEncoder()": RealKetEncoder(),
 	"AngleEncoder()": AngleEncoder(),
@@ -100,10 +108,32 @@ def write():
 def test_docs_table_matches_code(label):
 	match = _pattern(label).search(PAGE.read_text(encoding="utf-8"))
 	assert match, f"markers for the {label} table are missing from {PAGE.name}"
-	assert match.group(2) == render(label), (
+	documented, current = match.group(2), render(label)
+	hint = (
 		f"The {label} table in docs/guide/resources.md is out of date: "
 		"run `python tests/resources/test_docs_tables.py --write`."
 	)
+	doc_rows, code_rows = _rows(documented), _rows(current)
+	assert [r[0] for r in doc_rows] == [r[0] for r in code_rows], hint
+	for doc_row, code_row in zip(doc_rows, code_rows):
+		if "rank=" not in doc_row[0]:
+			assert doc_row == code_row, f"{hint}\n{doc_row}\n{code_row}"
+			continue
+		assert doc_row[1] == code_row[1], hint  # qubits are exact
+		for doc_cell, code_cell in zip(doc_row[2:], code_row[2:]):
+			assert abs(int(doc_cell) - int(code_cell)) <= LOW_RANK_TOLERANCE * int(doc_cell), (
+				f"{hint}\n{doc_row}\n{code_row}"
+			)
+
+
+#: Relative tolerance on the counts of low-rank rows (see the module docstring).
+LOW_RANK_TOLERANCE = 0.05
+
+
+def _rows(table: str) -> list:
+	"""The table's body rows as lists of stripped cells (header and rule skipped)."""
+	lines = [line for line in table.splitlines() if line.startswith("|")]
+	return [[cell.strip() for cell in line.strip("|").split("|")] for line in lines[2:]]
 
 
 if __name__ == "__main__":

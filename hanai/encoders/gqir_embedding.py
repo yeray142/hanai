@@ -95,7 +95,7 @@ class GQIREncoder(ImageEncoder):
 	def encode(self, image: Any, wires: Sequence) -> None:
 		"""Hadamards on the position registers, then one multi-controlled X per set intensity bit."""
 		shape = tuple(qml.math.shape(image))
-		intensity, axes = self.registers(wires, shape)
+		intensity, axes = GQIREncoder.registers(self, wires, shape)
 		position = [w for axis in axes for w in axis]
 		levels = 2 ** self.q - 1
 		values = np.rint(self._to_numpy(qml.math.flatten(image)) * levels).astype(int)

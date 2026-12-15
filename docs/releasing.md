@@ -1,16 +1,16 @@
 # Release process
 
-Hanai uses two long-lived branches:
+Hanai develops each minor version on its own branch:
 
-- **`dev`** is where development happens. Every change reaches it through a pull
-  request, with tests and a line under **Unreleased** in `CHANGELOG.md`.
-- **`master`** only receives `dev` at a release, starting with Beta v0.1, the first
-  version with stable basics. It is the default branch and the one that deploys these
-  docs to GitHub Pages.
+- **`release/vX.Y`** (for example `release/v0.2`) is where that version is built. Every
+  change reaches it through a pull request, with tests and a line under **Unreleased**
+  in `CHANGELOG.md`. The package version is `X.Y.0.dev0` until the release.
+- **`master`** receives each release as a single squashed commit. It is the default
+  branch and the one that deploys these docs to GitHub Pages.
 
 ## Making a release
 
-1. On `dev`, check that the version's "done when" gate in the {doc}`roadmap` passes.
+1. On `release/vX.Y`, check that the version's "done when" gate in the {doc}`roadmap` passes.
 2. Bump `version` in `pyproject.toml`, and rename the changelog's **Unreleased**
    section to the new version with its date.
 3. Tag the release commit and push the tag:
@@ -30,11 +30,12 @@ Hanai uses two long-lived branches:
    - publishes to [PyPI](https://pypi.org/project/hanai/), but only if the tagged
      commit is on `master` and the tag is a final version (`vX.Y.Z`, no `a`, `b`, `rc`
      or `dev` suffix), and only after the TestPyPI check passed.
-5. From Beta v0.1, a release goes to PyPI: merge `dev` into `master`, then tag the
-   merge commit on `master` and push the tag. A tag on `dev` stops at TestPyPI, which
-   is how to try a release candidate (`v0.2.0rc1`).
+5. From Beta v0.1, a release goes to PyPI: squash-merge `release/vX.Y` into `master`,
+   then tag that commit on `master` and push the tag. A tag on the version branch stops
+   at TestPyPI, which is how to try a release candidate (`v0.3.0rc1`).
 
-Patch fixes (`vX.Y.Z`) go to `dev` first, then to `master` with the next tag.
+Patch fixes (`vX.Y.Z`) go to `master` as their own squashed pull request, and are merged
+into the open version branch afterwards.
 
 ## One-time setup: trusted publishing
 

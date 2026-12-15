@@ -5,10 +5,82 @@ All notable changes to Hanai are listed here. The format follows
 [Semantic Versioning](https://semver.org/). Before 1.0.0, a minor release may break
 the API; every break is listed with a migration note.
 
-Each pull request into `dev` adds its line under **Unreleased**. At release time that
-section becomes the new version, and the release is tagged `vX.Y.Z`.
+Each pull request into the version branch (`release/vX.Y`) adds its line under
+**Unreleased**. At release time that section becomes the new version, and the release is
+tagged `vX.Y.Z`.
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-15
+
+Beta v0.2, "quantum image processing": geometric, colour, transform, filtering and
+edge-detection operations on quantum images, each checked against a NumPy reference,
+plus the QUALPI log-polar encoder. No breaking changes to the v0.1 API.
+
+### Added
+
+- `hanai.operations.translate`: cyclic translation of a quantum image, matching
+  `np.roll`, with one QFT-based `qml.Adder` per position register. Works on FRQI, NEQR,
+  GQIR and amplitude-encoded images, square or not.
+- `hanai.operations.invert`: the image negative (`x -> 1 - x`) with one `X` per colour
+  or intensity qubit.
+- `hanai.operations.translate_full`: non-cyclic translation (Wang et al., 2015). Pixels
+  that leave the image are dropped and the uncovered band becomes black; one flag qubit
+  per moving axis marks the wrapped positions with at most `log2 N` multi-controlled `X`
+  gates, and the colour or intensity qubits are swapped into fresh work wires there.
+  Works on FRQI, NEQR, GQIR, QUALPI and the colour encoders.
+- `hanai.operations.scale_up` and `scale_down`: nearest-neighbour scaling by powers of
+  two. `scale_up` puts new low-order position qubits in `|+>` (`np.kron` with a block of
+  ones); `scale_down` post-selects low-order position qubits on an offset
+  (`image[oy::rows, ox::cols]`). Both work on every basis-position encoding, amplitude
+  included.
+- `hanai.encoders.QUALPIEncoder` and `qualpi_embedding`: QUALPI, quantum images in
+  log-polar coordinates (Zhang, Lu, Gao and Xu, 2013), with `registers()` returning
+  `(intensity, rho, theta)`. `log_polar_grid`, `log_polar_sample` and
+  `log_polar_to_cartesian` resample Cartesian images onto the grid and back.
+- `hanai.operations.qualpi_rotate` (rotation by any multiple of `2 pi / 2^n` with one
+  adder) and `qualpi_scale` (zoom by powers of the radial ratio, black-filled).
+- Tutorial *Rotate and zoom with log-polar images (QUALPI)*, guide sections on full
+  translation, scaling and QUALPI, and `tests/operations/test_v02_geometric.py`, which
+  checks every new operation against NumPy on FRQI, NEQR, GQIR, amplitude and QUALPI
+  images.
+- `tests/operations/test_v02_operations.py`: the v0.2 release gate. Every v0.2 operation
+  is checked against a NumPy reference on FRQI and NEQR images; operations still to
+  build are listed there and skipped.
+- `hanai.operations.colour_transform`: add a value to every pixel of an FRQI or MCQI
+  image with one `RY` on the colour qubit; for MCQI, one shift per channel through
+  rotations controlled on the channel register (Le et al., 2011; Sun et al., 2013).
+- `hanai.operations.swap_channels`: reorder colour channels (`image[perm]`), with one
+  permutation unitary on the MCQI channel register or `SWAP`s between NCQI channel
+  registers.
+- `hanai.operations.image_qft` (2D QFT, matching `np.fft.fft2(norm="ortho")`, and its
+  inverse), `hadamard_transform` (2D Walsh-Hadamard), `haar_wavelet` and `d4_wavelet`
+  (multi-level 2D Haar and Daubechies D4 transforms in Mallat order, after Fijany and
+  Williams, 1998). One-axis transforms and non-square images are supported.
+- `hanai.operations.low_pass` and `high_pass`: box filters in the Fourier basis of an
+  amplitude-encoded image, with three work wires and one post-selected flag, matching
+  `ifft2(fft2(image) * mask)`.
+- `hanai.operations.convolve`, `qsobel` and `laplacian_edge_detection`: cyclic
+  small-kernel correlation of an amplitude-encoded image as a linear combination of
+  controlled translations, post-selected on the index register. `qsobel` returns both
+  Sobel gradients at once on a direction qubit, so summing over it gives the squared
+  gradient magnitude; `laplacian_edge_detection` uses the 4- or 8-neighbour Laplacian.
+- `tests/operations/test_v02_processing.py`: the colour, transform, filtering and
+  edge-detection part of the v0.2 gate, against NumPy references on 4x4, 8x8 and 4x8
+  images. Every operation on the v0.2 roadmap is now built.
+- Tutorial *Filter and find edges in the frequency domain* and guide sections on colour
+  operations, transforms, filtering and Sobel/Laplacian edge detection.
+
+### Changed
+
+- CI and the docs build also run on pushes to `release/**` branches, where each version
+  is now developed.
+
+### Fixed
+
+- `tests/resources/test_docs_tables.py` failed on CI for the low-rank rows: their gate
+  counts come from a numerical unitary decomposition and shift by a few percent between
+  NumPy/SciPy builds. Those rows now match within 5%; every other row stays exact.
 
 ## [0.1.1] - 2026-12-07
 
@@ -182,7 +254,8 @@ First alpha on `dev`. Covers the original 2025 work and pull requests #4 to #8.
 - `pyproject.toml` packaging (Python 3.11+, PennyLane 0.43+, PyTorch 2.8+), pytest CI
   on Python 3.11 and 3.13, Sphinx docs, README and logo.
 
-[Unreleased]: https://github.com/yeray142/hanai/compare/v0.1.1...master
+[Unreleased]: https://github.com/yeray142/hanai/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/yeray142/hanai/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/yeray142/hanai/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/yeray142/hanai/compare/v0.0.2...v0.1.0
 [0.0.2]: https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2
