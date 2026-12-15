@@ -11,8 +11,11 @@ tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
-Work towards Beta v0.2, "quantum image processing", on the `release/v0.2` branch. The
-package version is `0.2.0.dev0` until the release.
+## [0.2.0] - 2026-12-15
+
+Beta v0.2, "quantum image processing": geometric, colour, transform, filtering and
+edge-detection operations on quantum images, each checked against a NumPy reference,
+plus the QUALPI log-polar encoder. No breaking changes to the v0.1 API.
 
 ### Added
 
@@ -251,7 +254,8 @@ First alpha on `dev`. Covers the original 2025 work and pull requests #4 to #8.
 - `pyproject.toml` packaging (Python 3.11+, PennyLane 0.43+, PyTorch 2.8+), pytest CI
   on Python 3.11 and 3.13, Sphinx docs, README and logo.
 
-[Unreleased]: https://github.com/yeray142/hanai/compare/v0.1.1...release/v0.2
+[Unreleased]: https://github.com/yeray142/hanai/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/yeray142/hanai/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/yeray142/hanai/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/yeray142/hanai/compare/v0.0.2...v0.1.0
 [0.0.2]: https://github.com/yeray142/hanai/compare/v0.0.1...v0.0.2
