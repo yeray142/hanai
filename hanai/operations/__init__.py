@@ -4,7 +4,8 @@ Geometric transformations (flips, transpose, rotations, cyclic and full translat
 scaling by powers of two, and arbitrary rotation and zoom of QUALPI log-polar images)
 acting on the position qubits; pixel-wise and colour operations (inversion, colour-qubit
 shifts, channel swaps); Fourier, Hadamard and wavelet transforms; frequency-domain
-filtering; and edge detection (QHED, QSobel, Laplacian). They act on images already
+filtering; and edge detection (QHED, QSobel, Laplacian, and fully quantum NEQR edge
+detection with exact arithmetic and QPA thresholding). They act on images already
 loaded with :mod:`hanai.encoders` or with amplitude encoding.
 """
 
@@ -19,6 +20,9 @@ from .transforms import image_qft, hadamard_transform, haar_wavelet, d4_wavelet
 from .filtering import low_pass, high_pass
 from .convolution import convolve, qsobel, laplacian_edge_detection
 from .edge_detection import decrement, qhed, frqi_edge_detection
+from .neqr_edge_detection import (
+	quantum_partition, neqr_edge_num_work_wires, neqr_edge_detector, neqr_edge_detection,
+)
 
 __all__ = [
 	'frqi_position_registers', 'neqr_position_registers',
@@ -30,4 +34,5 @@ __all__ = [
 	'low_pass', 'high_pass',
 	'convolve', 'qsobel', 'laplacian_edge_detection',
 	'decrement', 'qhed', 'frqi_edge_detection',
+	'quantum_partition', 'neqr_edge_num_work_wires', 'neqr_edge_detector', 'neqr_edge_detection',
 ]
