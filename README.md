@@ -31,7 +31,7 @@ Hanai is in beta (version 0.1.1): the API may still change between minor version
   qubit permutations, cyclic and full translation, scaling by powers of two, rotation
   by any angle and zoom of log-polar (QUALPI) images, intensity inversion, colour-qubit
   shifts and channel swaps, Fourier, Hadamard and Haar/D4 wavelet transforms,
-  low-pass and high-pass filtering, and edge detection (QHED, Sobel, Laplacian).
+  low-pass and high-pass filtering, and edge detection (QHED, Sobel, Laplacian, and fully quantum NEQR edge detection).
 - **Quantum neural networks** (`hanai.qnn`, `hanai.layers`): a `BaseQNN` class for
   building PyTorch-compatible circuits, and a batched `QuanvolutionalLayer`.
 - **Resource counts** (`hanai.resources`): qubits, depth and gate counts of any encoder
@@ -179,6 +179,19 @@ edges = frqi_edge_detection(img, direction="both")   # "horizontal", "vertical" 
 
 Edge strengths are differences of `sin(pi x / 2)`, the amplitude FRQI stores per pixel,
 so a black to white step gives exactly 1.
+
+`neqr_edge_detection` is the fully quantum alternative on NEQR images (Sun,
+arXiv:2604.23535): cyclic shifts load each neighbour's intensity, an exact subtractor
+takes the difference, and an in-place threshold (`quantum_partition`) marks the darker
+pixel of every step in one output qubit. The result is a binary edge map:
+
+```python
+import numpy as np
+from hanai.operations import neqr_edge_detection
+
+img = np.array([[0.0, 0.0, 1.0, 1.0]] * 2)
+edges = neqr_edge_detection(img, threshold=0.5, intensity_bits=2)  # True at column 1
+```
 
 ### Quantum neural networks
 

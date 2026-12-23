@@ -333,6 +333,45 @@ edges = frqi_edge_detection(img, direction="both", wrap=False)
   each pixel. `s` is monotone and equals `x` at 0 and 1, so a black-to-white step gives
   exactly 1.
 
+## Fully quantum edge detection on NEQR
+
+NEQR stores every pixel value exactly in its intensity register, so edges can be found
+with reversible arithmetic instead of amplitude interference. This follows Sun, "A Fully
+Quantum Algorithm for Image Edge Detection" (arXiv:2604.23535, 2026). For each axis and
+each of the two neighbours `p + e` along it, the circuit
+
+1. loads `I(p + e)` into a second register: a cyclic shift of the position register,
+   the NEQR oracle, and the inverse shift;
+2. subtracts `I(p)` exactly with a two's-complement Cuccaro ripple-carry adder, keeping
+   the sign in its own qubit;
+3. thresholds in place with the **Quantum Partitioning Algorithm**
+   ({func}`~hanai.operations.quantum_partition`): an ancilla in `|+>` gets a phase flip
+   from one multi-controlled `Z` per block of values `>= T`, then a Hadamard;
+4. uncomputes the difference and the neighbour register.
+
+A pixel is an edge when a neighbour is brighter by at least `T` grey levels, so edges
+sit on the darker side of every step, as with the paper's direction-aware shift. The
+flags are ORed into one output qubit; positions measured with `output = 1` are the edges.
+
+```python
+import numpy as np
+from hanai.operations import neqr_edge_detection
+
+img = np.zeros((4, 4))
+img[1:3, 1:3] = 1.0  # a bright square
+edges = neqr_edge_detection(img, threshold=0.5, intensity_bits=2)
+assert edges.sum() == 8 and not edges[1:3, 1:3].any()  # the dark ring around it
+```
+
+- `threshold` is a fraction of full scale, rounded up to whole grey levels.
+- `direction` and `wrap` work as in `frqi_edge_detection`; with `wrap=False` a boundary
+  qubit switches off comparisons across the border.
+- {func}`~hanai.operations.neqr_edge_detector` is the circuit itself, to use after your
+  own `NEQREncoder` call; it needs `neqr_edge_num_work_wires(q, direction, wrap)` fresh
+  wires (`q + 8` for both axes without wrapping) and returns the output wire.
+- The result is binary and exact, unlike QHED's amplitude-based strengths, but the
+  circuit needs `log2(H W) + 2q + 8` qubits, so simulate small images with small `q`.
+
 ## Sobel and Laplacian edge detection
 
 `convolve(rows, cols, kernel, work_wires)` correlates an amplitude-encoded image with a

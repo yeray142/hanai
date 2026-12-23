@@ -11,6 +11,27 @@ tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-20
+
+Patch release: fully quantum edge detection on NEQR images, next to QHED. No breaking
+changes.
+
+### Added
+
+- `hanai.operations.neqr_edge_detection`, `neqr_edge_detector` and
+  `neqr_edge_num_work_wires`: the fully quantum edge detector of Sun, "A Fully Quantum
+  Algorithm for Image Edge Detection" (arXiv:2604.23535, 2026). Neighbour intensities are
+  loaded with cyclic shifts and the NEQR oracle, differenced exactly with a
+  two's-complement Cuccaro subtractor, and thresholded in place; edges sit on the darker
+  side of each step and the flags of both axes are ORed into one output qubit. Works on
+  `(2^a, 2^b)` images, with or without cyclic borders, and uses `2q + O(1)` work-side
+  qubits (the paper's absolute-value step and pixel duplication are not needed).
+- `hanai.operations.quantum_partition`: the paper's Quantum Partitioning Algorithm, an
+  in-place threshold `value >= T` with one multi-controlled `Z` per block of values and
+  no comparator register.
+- `tests/operations/test_neqr_edge_detection.py`: the subtractor on every input pair, QPA
+  on every threshold, uncomputation of the work wires, and the edge maps against NumPy.
+
 ## [0.2.0] - 2026-12-15
 
 Beta v0.2, "quantum image processing": geometric, colour, transform, filtering and
