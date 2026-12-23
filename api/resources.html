@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>hanai.resources &#8212; Hanai 0.2.1</title>
+    <title>hanai.resources &#8212; Hanai 0.2.2</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=37f418d5"></script>
+    <script src="../_static/documentation_options.js?v=000c92bf"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -458,6 +458,8 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_edge_detector.html">neqr_edge_detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_edge_num_work_wires.html">neqr_edge_num_work_wires</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.quantum_partition.html">quantum_partition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.quantum_median3.html">quantum_median3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_median_filter.html">neqr_median_filter</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="qnn.html">hanai.qnn</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -477,6 +479,9 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.compression_tradeoff.html">compression_tradeoff</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.tradeoff_table.html">tradeoff_table</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.CompressionPoint.html">CompressionPoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.median_resources.html">median_resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.solver_costs.html">solver_costs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.resources.MedianCost.html">MedianCost</a></li>
 </ul>
 </details></li>
 </ul>
@@ -624,6 +629,28 @@ frozenset(iterable) -&gt; frozenset object</p>
 </dd></dl>
 
 </section>
+<section id="denoising">
+<h2>Denoising<a class="headerlink" href="#denoising" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.resources.median_resources.html#hanai.resources.median_resources" title="hanai.resources.median_resources"><code class="xref py py-obj docutils literal notranslate"><span class="pre">median_resources</span></code></a></p></td>
+<td><p>Count the circuit behind <a class="reference internal" href="generated/hanai.operations.neqr_median_filter.html#hanai.operations.neqr_median_filter" title="hanai.operations.neqr_median_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">hanai.operations.neqr_median_filter()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.resources.solver_costs.html#hanai.resources.solver_costs" title="hanai.resources.solver_costs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">solver_costs</span></code></a></p></td>
+<td><p>Compare algorithm-only scaling proxies from Section 5.2 of Lü and Wu.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.resources.MedianCost.html#hanai.resources.MedianCost" title="hanai.resources.MedianCost"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MedianCost</span></code></a></p></td>
+<td><p>Costs of a full image under ideal independent NEQR sampling.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 </section>
 
 
@@ -682,6 +709,9 @@ frozenset(iterable) -&gt; frozenset object</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hanai.resources.DEFAULT_GATE_SET"><code class="docutils literal notranslate"><span class="pre">DEFAULT_GATE_SET</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#denoising">Denoising</a><ul class="pst-show_toc_level nav section-nav flex-column">
 </ul>
 </li>
 </ul>

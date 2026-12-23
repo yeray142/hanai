@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Image operations &#8212; Hanai 0.2.1</title>
+    <title>Image operations &#8212; Hanai 0.2.2</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=37f418d5"></script>
+    <script src="../_static/documentation_options.js?v=000c92bf"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -899,6 +899,28 @@ the 4-neighbour Laplacian (three work wires) or the 8-neighbour one (four).</p>
 </pre></div>
 </div>
 </section>
+<section id="median-denoising-on-neqr">
+<h2>Median denoising on NEQR<a class="headerlink" href="#median-denoising-on-neqr" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/hanai.operations.neqr_median_filter.html#hanai.operations.neqr_median_filter" title="hanai.operations.neqr_median_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_median_filter()</span></code></a> rounds to four grey levels and takes a
+three-pixel median along one axis. Each endpoint wraps to the opposite end.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">neqr_median_filter</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">filtered</span> <span class="o">=</span> <span class="n">neqr_median_filter</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_equal</span><span class="p">(</span><span class="n">filtered</span><span class="p">,</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>This small simulator example uses a line of three pixels. A full 3 by 3
+neighbourhood would need nine values. Even running the filter along both axes
+usually gives a different result from that nine-value median.</p>
+<p>For a custom circuit, <a class="reference internal" href="../api/generated/hanai.operations.quantum_median3.html#hanai.operations.quantum_median3" title="hanai.operations.quantum_median3"><code class="xref py py-func docutils literal notranslate"><span class="pre">quantum_median3()</span></code></a> sorts three
+big-endian two-bit registers with three compare-exchanges. Each checks the
+leading bits, breaks ties with the low bits and swaps on a strict inversion.
+The four clean work wires hold a reusable scratch bit and three swap flags.
+Keep the flags until you reverse the computation. See the
+<a class="reference internal" href="../tutorials/median_denoising.html"><span class="doc">worked example</span></a> for a superposition test.</p>
+</section>
 </section>
 
 
@@ -964,6 +986,7 @@ the 4-neighbour Laplacian (three work wires) or the 8-neighbour one (four).</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fully-quantum-edge-detection-on-neqr">Fully quantum edge detection on NEQR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sobel-and-laplacian-edge-detection">Sobel and Laplacian edge detection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#median-denoising-on-neqr">Median denoising on NEQR</a></li>
 </ul>
   </nav></div>
 

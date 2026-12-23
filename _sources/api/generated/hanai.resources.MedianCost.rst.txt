@@ -1,0 +1,43 @@
+﻿MedianCost
+==========
+
+.. currentmodule:: hanai.resources
+
+.. autoclass:: MedianCost
+   :show-inheritance:
+   :no-members:
+
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~MedianCost.num_wires
+   ~MedianCost.total_gates
+   ~MedianCost.preparation
+   ~MedianCost.network
+   ~MedianCost.shots
+   ~MedianCost.measured_bits
+   ~MedianCost.pixels
+
+
+
+.. rubric:: Details
+
+
+.. autoattribute:: MedianCost.num_wires
+
+.. autoattribute:: MedianCost.total_gates
+
+.. autoattribute:: MedianCost.preparation
+
+.. autoattribute:: MedianCost.network
+
+.. autoattribute:: MedianCost.shots
+
+.. autoattribute:: MedianCost.measured_bits
+
+.. autoattribute:: MedianCost.pixels

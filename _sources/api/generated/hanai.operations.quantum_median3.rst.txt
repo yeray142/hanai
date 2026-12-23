@@ -1,0 +1,6 @@
+﻿quantum\_median3
+================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: quantum_median3

@@ -1,0 +1,6 @@
+﻿median\_resources
+=================
+
+.. currentmodule:: hanai.resources
+
+.. autofunction:: median_resources

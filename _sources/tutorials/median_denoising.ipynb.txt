@@ -1,0 +1,220 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "f0e288c4",
+   "metadata": {},
+   "source": [
+    "# The cost of a quantum median filter\n",
+    "\n",
+    "Remove an isolated bright pixel and track the gates needed to see the result. Familiarity with NEQR and computational basis measurements will help. We use the three-value circuit from [Lü and Wu](https://arxiv.org/abs/2612.14749)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "cell-1",
+   "metadata": {
+    "tags": [
+     "remove-cell"
+    ]
+   },
+   "outputs": [],
+   "source": [
+    "# On Colab or a fresh environment, install Hanai first (skipped when it is already installed).\n",
+    "import importlib.util\n",
+    "\n",
+    "if importlib.util.find_spec(\"hanai\") is None:\n",
+    "    get_ipython().run_line_magic(\"pip\", \"install -q 'hanai[examples] @ git+https://github.com/yeray142/hanai'\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "7194101a",
+   "metadata": {},
+   "source": [
+    "## Sort a window\n",
+    "\n",
+    "Three comparisons put the middle value in the second register. Each comparison saves one decision bit so the circuit can run backwards. For three uniform inputs, middle grey levels should be more common than either extreme."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "662b3020",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "[0.15625 0.34375 0.34375 0.15625]\n"
+     ]
+    }
+   ],
+   "source": [
+    "import numpy as np\n",
+    "import pennylane as qml\n",
+    "from hanai.operations import quantum_median3, neqr_median_filter\n",
+    "from hanai.resources import median_resources, solver_costs\n",
+    "\n",
+    "@qml.qnode(qml.device(\"default.qubit\", wires=10))\n",
+    "def experiment():\n",
+    "    for wire in range(6):\n",
+    "        qml.Hadamard(wire)\n",
+    "    median = quantum_median3([0, 1], [2, 3], [4, 5], [6, 7, 8, 9])\n",
+    "    return qml.probs(wires=median)\n",
+    "\n",
+    "print(experiment())"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "633888c6",
+   "metadata": {},
+   "source": [
+    "## Filter horizontally\n",
+    "\n",
+    "Our four grey levels already fit two bits. Compare each pixel with its left and right neighbours, wrapping around each row. This removes isolated changes, including genuine single-pixel features. The simulator reads the full probability array."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "121a25b4",
+   "metadata": {
+    "tags": [
+     "thumbnail"
+    ]
+   },
+   "outputs": [
+    {
+     "data": {
+      "image/png": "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"
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    }
+   ],
+   "source": [
+    "import matplotlib.pyplot as plt\n",
+    "\n",
+    "clean = np.zeros((4, 8))\n",
+    "clean[:, 2:6] = np.arange(1, 5).clip(max=3)[:, None] / 3\n",
+    "noisy = clean.copy()\n",
+    "noisy[0, 0] = noisy[1, 4] = 1\n",
+    "noisy[2, 3] = 0\n",
+    "filtered = neqr_median_filter(noisy)\n",
+    "reference = np.median([np.roll(noisy, shift, axis=1) for shift in (-1, 0, 1)], axis=0)\n",
+    "np.testing.assert_allclose(filtered, reference)\n",
+    "\n",
+    "fig, axes = plt.subplots(1, 3, figsize=(8, 2), layout=\"constrained\")\n",
+    "for ax, image, title in zip(axes, [clean, noisy, filtered], [\"Original\", \"Impulse noise\", \"NEQR median\"]):\n",
+    "    ax.imshow(image, cmap=\"gray\", vmin=0, vmax=1, interpolation=\"nearest\")\n",
+    "    ax.set_title(title)\n",
+    "    ax.axis(\"off\")\n",
+    "fig"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f9c54466",
+   "metadata": {},
+   "source": [
+    "## Recover the image from samples\n",
+    "\n",
+    "A shot reveals one random pixel. Budget for at most a 1% chance of missing any address. Count a fresh preparation and sort for each shot, then scan the records to reconstruct the image."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "1f8adfb0",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Logical\n",
+      "Gates per shot for loading and sorting 80 24\n",
+      "Shots, total gates, measured bits 255 26520 1785\n",
+      "Decomposed\n",
+      "Gates per shot for loading and sorting 35767 393\n",
+      "Shots, total gates, measured bits 255 9220800 1785\n"
+     ]
+    }
+   ],
+   "source": [
+    "for logical in [True, False]:\n",
+    "    cost = median_resources(noisy, decompose=not logical)\n",
+    "    print(\"Logical\" if logical else \"Decomposed\")\n",
+    "    print(\"Gates per shot for loading and sorting\", cost.preparation.num_gates, cost.network.num_gates)\n",
+    "    print(\"Shots, total gates, measured bits\", cost.shots, cost.total_gates, cost.measured_bits)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ed6a7146",
+   "metadata": {},
+   "source": [
+    "## Change the solver convention\n",
+    "\n",
+    "A separate linear denoising model compares conjugate gradients with HHL. Count only the solver at condition number 5 and error 0.001. Including five nonzeros per row shifts where the improved HHL estimate first beats CG."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "35c57895",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "1024 {'cg': 22819, 'hhl_without_sparsity': 50000, 'hhl_improved': 250000, 'hhl_original': 6250000}\n",
+      "4096 {'cg': 91276, 'hhl_without_sparsity': 60000, 'hhl_improved': 300000, 'hhl_original': 7500000}\n",
+      "16384 {'cg': 365104, 'hhl_without_sparsity': 70000, 'hhl_improved': 350000, 'hhl_original': 8750000}\n",
+      "65536 {'cg': 1460415, 'hhl_without_sparsity': 80000, 'hhl_improved': 400000, 'hhl_original': 10000000}\n"
+     ]
+    }
+   ],
+   "source": [
+    "for exponent in (10, 12, 14, 16):\n",
+    "    n = 2**exponent\n",
+    "    print(n, {key: round(value) for key, value in solver_costs(n).items()})"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0d15c005",
+   "metadata": {},
+   "source": [
+    "## Summary\n",
+    "\n",
+    "The sort has fixed width while loading depends on the image and the sampling budget grows with pixel count. The solver comparison leaves both costs out. See the [resource guide](../guide/resources.md) for the sampling bound and the classical benchmark."
+   ]
+  }
+ ],
+ "metadata": {
+  "hanai": {
+   "description": "Remove impulse noise with a reversible median and count the cost of recovering every pixel.",
+   "level": "intermediate",
+   "order": 130,
+   "runtime": "< 1 min",
+   "tags": [
+    "operations",
+    "resources",
+    "readout"
+   ]
+  },
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}

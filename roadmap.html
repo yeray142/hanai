@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Roadmap &#8212; Hanai 0.2.1</title>
+    <title>Roadmap &#8212; Hanai 0.2.2</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=37f418d5"></script>
+    <script src="_static/documentation_options.js?v=000c92bf"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -498,7 +498,7 @@ code on <code class="docutils literal notranslate"><span class="pre">master</spa
 <tr class="row-odd"><td><p>0.2</p></td>
 <td><p>Beta</p></td>
 <td><p>Quantum image processing</p></td>
-<td><p>Done: 0.2.0; 0.2.1 adds NEQR edge detection</p></td>
+<td><p>Done: 0.2.0; 0.2.1 adds NEQR edges, 0.2.2 adds median denoising</p></td>
 </tr>
 <tr class="row-even"><td><p>0.3</p></td>
 <td><p>Beta</p></td>
@@ -720,7 +720,11 @@ to measure depth against accuracy.</p>
 <td><p>Fully quantum NEQR edge detection with exact subtraction and QPA thresholding, Sun 2026 (<code class="docutils literal notranslate"><span class="pre">neqr_edge_detection</span></code>, <code class="docutils literal notranslate"><span class="pre">quantum_partition</span></code>)</p></td>
 <td><p>Done (0.2.1)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Release</p></td>
+<tr class="row-odd"><td><p>Denoising</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2612.14749">Lü and Wu</a>, reversible median, cost accounting and classical benchmarks</p></td>
+<td><p>Done (0.2.2)</p></td>
+</tr>
+<tr class="row-even"><td><p>Release</p></td>
 <td><p>Tag <code class="docutils literal notranslate"><span class="pre">v0.2.0</span></code>, merge <code class="docutils literal notranslate"><span class="pre">release/v0.2</span></code> into <code class="docutils literal notranslate"><span class="pre">master</span></code>, PyPI upload</p></td>
 <td><p>Done (0.2.0)</p></td>
 </tr>
@@ -730,7 +734,7 @@ to measure depth against accuracy.</p>
 <p>“0.2.0” means released in Hanai 0.2.0; “0.2.1” means the 0.2.1 patch release.</p>
 <p><strong>Done when:</strong> every operation matches a NumPy reference implementation on small
 images in tests. Met: <code class="docutils literal notranslate"><span class="pre">tests/operations/test_v02_operations.py</span></code>,
-<code class="docutils literal notranslate"><span class="pre">test_v02_geometric.py</span></code> and <code class="docutils literal notranslate"><span class="pre">test_v02_processing.py</span></code> cover every operation above, and
+<code class="docutils literal notranslate"><span class="pre">test_v02_geometric.py</span></code>, <code class="docutils literal notranslate"><span class="pre">test_v02_processing.py</span></code> and <code class="docutils literal notranslate"><span class="pre">test_denoising.py</span></code> cover every operation above, and
 the gate’s list of planned operations is empty.</p>
 <p>The NEQR form of QSobel (Zhang et al., 2015) needs eight shifted copies of the image
 register plus quantum adders, more than 30 qubits even for a 4x4 image with 2-bit

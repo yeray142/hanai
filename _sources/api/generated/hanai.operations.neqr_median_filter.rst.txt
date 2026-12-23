@@ -1,0 +1,6 @@
+﻿neqr\_median\_filter
+====================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: neqr_median_filter
