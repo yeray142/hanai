@@ -159,3 +159,14 @@ detection on NEQR images with exact arithmetic (Sun, 2026).
    neqr_edge_detector
    neqr_edge_num_work_wires
    quantum_partition
+
+Median denoising
+----------------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   quantum_median3
+   neqr_median_filter

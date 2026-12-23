@@ -240,3 +240,74 @@ These counts use PennyLane's default decompositions. They are a reproducible bas
 for comparing representations, not the best compilation possible: a compiler with
 ancilla qubits or a native multi-controlled gate can do much better on FRQI and NEQR,
 and so can low-rank compression, if an approximate image is acceptable.
+
+## What does one denoised image cost?
+
+[Lü and Wu (2026)](https://arxiv.org/abs/2612.14749) separate preparation,
+processing, measurement and reconstruction. Try the exact circuit behind
+{func}`~hanai.operations.neqr_median_filter` with logical gates first.
+
+```python
+from hanai.resources import median_resources, solver_costs
+
+cost = median_resources([[0, 1], [1, 1]], decompose=False)
+assert (cost.network.num_wires, cost.network.num_gates, cost.network.depth) == (10, 24, 22)
+assert cost.preparation.num_gates == 20
+assert cost.shots == 21 and cost.total_gates == 924
+print(cost.num_wires, cost.measured_bits, cost.pixels)
+```
+
+1. **Prepare.** Compile three shifted intensity tables in linear classical time.
+   Two Hadamards and 18 controlled writes load them over a shared address.
+   The 12 wires include the two address bits. Loading varies with the image.
+2. **Sort.** The 24 logical gates match Listing 2. Use the default
+   `decompose=True` to count both stages in Hanai's elementary basis.
+3. **Measure.** The simulator can inspect exact probabilities. On an ideal
+   sampling device each shot reveals one uniform address and its two-bit median.
+   After $S$ shots the probability of missing any of $N$ addresses is at most
+   $N(1-1/N)^S$ by the union bound. The default failure budget is 1%.
+   All 21 shots repeat both stages, returning 84 bits in total.
+4. **Reconstruct.** Scan the records and fill one value per address. This costs
+   $O(S+N)$ classical work and $O(N)$ storage. The bound assumes noiseless
+   independent samples. It covers missing addresses only.
+
+### Limits of larger windows
+
+Table 7 estimates 21 compare-exchanges for a nine-value window. With eight
+bits per intensity, the paper budgets 72 data wires and 22 helpers. Adding six
+address wires and three shift controls for an 8 by 8 image gives 103 wires.
+This is the paper's resource estimate. Hanai simulates only the three-value
+two-bit network, and compiles shifted tables instead of using shift controls.
+
+### Solver scaling and classical baselines
+
+```python
+costs = solver_costs(16384, kappa=5, epsilon=0.001, sparsity=5)
+assert costs["hhl_improved"] < costs["cg"] < costs["hhl_original"]
+```
+
+For condition number $k$, sparsity $s$ and precision $e$, the CG proxy is
+$N\sqrt{k}\log_2(1/e)$. The improved HHL proxy is $sk\log_2(N)/e$.
+The original multiplies that by $sk$, while dropping sparsity divides it by $s$.
+These unit-prefactor models use base two throughout, so rounding and constants
+can differ from Table 5. Their crossings exclude loading and readout. They
+cannot establish end-to-end speedup.
+
+Run the companion experiments from a checkout with the optional dependencies.
+
+```bash
+python -m pip install -e ".[benchmarks]"
+python examples/denoising.py results
+```
+
+The script draws the network, checks 4- and 8-bit NEQR recovery at 8192 shots,
+solves five zero-boundary systems with SciPy CG and prints the first power-of-two
+crossing for each HHL convention. It also writes a comparison panel, PSNR curves
+and per-trial PSNR, SSIM and gain to `baseline_stats.csv`.
+
+The benchmark centre-crops scikit-image's camera to 256 by 256 without resampling.
+It uses seed 2024, three trials each at Gaussian noise levels 0.05, 0.10 and 0.20,
+and clips pixels to [0, 1]. The seven classical filters include three-level Haar
+BayesShrink and fast non-local means with known noise. Library defaults and
+the crop can affect scores. These trials compare classical methods on one image.
+The two-bit quantum experiment tests circuit correctness separately.

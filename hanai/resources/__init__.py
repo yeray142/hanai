@@ -22,9 +22,11 @@ from .counts import (
 	encoder_resources,
 	resource_table,
 )
+from .denoising import MedianCost, median_resources, solver_costs
 from .compression import CompressionPoint, compression_tradeoff, tradeoff_table
 
 __all__ = [
+	"MedianCost", "median_resources", "solver_costs",
 	"DEFAULT_GATE_SET",
 	"ResourceCount",
 	"circuit_resources",

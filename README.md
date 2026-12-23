@@ -7,15 +7,15 @@
 
 # Hanai
 
-[![tests](https://github.com/yeray142/hanai/actions/workflows/tests.yml/badge.svg?branch=dev)](https://github.com/yeray142/hanai/actions/workflows/tests.yml)
-[![docs](https://github.com/yeray142/hanai/actions/workflows/docs.yml/badge.svg?branch=dev)](https://yeray142.github.io/hanai/)
+[![tests](https://github.com/yeray142/hanai/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/yeray142/hanai/actions/workflows/tests.yml)
+[![docs](https://github.com/yeray142/hanai/actions/workflows/docs.yml/badge.svg?branch=master)](https://yeray142.github.io/hanai/)
 
 Hanai is a Python library for quantum computer vision. It brings quantum computing and
 classical machine learning together for images: quantum image encoders, quantum image
 operations, and quantum neural network layers that plug into PyTorch models.
 
 It is built on [PennyLane](https://pennylane.ai) and [PyTorch](https://pytorch.org).
-Hanai is in beta (version 0.1.1): the API may still change between minor versions until 1.0. See the
+Hanai is in beta (version 0.2.2): the API may still change between minor versions until 1.0. See the
 [changelog](https://github.com/yeray142/hanai/blob/master/CHANGELOG.md) for what changed and the
 [roadmap](https://yeray142.github.io/hanai/roadmap.html) for what comes next.
 
@@ -31,7 +31,7 @@ Hanai is in beta (version 0.1.1): the API may still change between minor version
   qubit permutations, cyclic and full translation, scaling by powers of two, rotation
   by any angle and zoom of log-polar (QUALPI) images, intensity inversion, colour-qubit
   shifts and channel swaps, Fourier, Hadamard and Haar/D4 wavelet transforms,
-  low-pass and high-pass filtering, and edge detection (QHED, Sobel, Laplacian, and fully quantum NEQR edge detection).
+  low-pass and high-pass filtering, [NEQR median denoising and its costs](https://yeray142.github.io/hanai/tutorials/median_denoising.html), and edge detection (QHED, Sobel, Laplacian, and fully quantum NEQR edge detection).
 - **Quantum neural networks** (`hanai.qnn`, `hanai.layers`): a `BaseQNN` class for
   building PyTorch-compatible circuits, and a batched `QuanvolutionalLayer`.
 - **Resource counts** (`hanai.resources`): qubits, depth and gate counts of any encoder
@@ -302,8 +302,8 @@ Each version has one theme (full plan in the
 | Version | Theme |
 |---------|-------|
 | 0.0.2 | Tidy the alpha: public API, docs, changelog, TestPyPI, coverage |
-| 0.1 (this release) | More image representations (MCQI, NCQI, GQIR, Real Ket, ...), colour and batches, resource counts; first PyPI release |
-| 0.2 | Quantum image processing: translation, scaling, QFT and wavelets, filtering, QSobel |
+| 0.1 | More image representations (MCQI, NCQI, GQIR, Real Ket, ...), colour and batches, resource counts; first PyPI release |
+| 0.2 (this release) | Quantum image processing, including transforms, edge detection and median denoising |
 | 0.3 | Image analysis and security: morphology, segmentation, matching, watermarking |
 | 0.4 | Quantum neural layers: QCNN, QCCNN, re-uploading, tensor-network classifiers |
 | 0.5 | Qiskit export, IBM hardware, noise models and error mitigation |
