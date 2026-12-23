@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Image operations &#8212; Hanai 0.2.0</title>
+    <title>Image operations &#8212; Hanai 0.2.1</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=938c9ccc"></script>
+    <script src="../_static/documentation_options.js?v=37f418d5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -827,6 +827,45 @@ exactly 1.</p></li>
 </ul>
 </section>
 </section>
+<section id="fully-quantum-edge-detection-on-neqr">
+<h2>Fully quantum edge detection on NEQR<a class="headerlink" href="#fully-quantum-edge-detection-on-neqr" title="Link to this heading">#</a></h2>
+<p>NEQR stores every pixel value exactly in its intensity register, so edges can be found
+with reversible arithmetic instead of amplitude interference. This follows Sun, “A Fully
+Quantum Algorithm for Image Edge Detection” (arXiv:2604.23535, 2026). For each axis and
+each of the two neighbours <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">+</span> <span class="pre">e</span></code> along it, the circuit</p>
+<ol class="arabic simple">
+<li><p>loads <code class="docutils literal notranslate"><span class="pre">I(p</span> <span class="pre">+</span> <span class="pre">e)</span></code> into a second register: a cyclic shift of the position register,
+the NEQR oracle, and the inverse shift;</p></li>
+<li><p>subtracts <code class="docutils literal notranslate"><span class="pre">I(p)</span></code> exactly with a two’s-complement Cuccaro ripple-carry adder, keeping
+the sign in its own qubit;</p></li>
+<li><p>thresholds in place with the <strong>Quantum Partitioning Algorithm</strong>
+(<a class="reference internal" href="../api/generated/hanai.operations.quantum_partition.html#hanai.operations.quantum_partition" title="hanai.operations.quantum_partition"><code class="xref py py-func docutils literal notranslate"><span class="pre">quantum_partition()</span></code></a>): an ancilla in <code class="docutils literal notranslate"><span class="pre">|+&gt;</span></code> gets a phase flip
+from one multi-controlled <code class="docutils literal notranslate"><span class="pre">Z</span></code> per block of values <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">T</span></code>, then a Hadamard;</p></li>
+<li><p>uncomputes the difference and the neighbour register.</p></li>
+</ol>
+<p>A pixel is an edge when a neighbour is brighter by at least <code class="docutils literal notranslate"><span class="pre">T</span></code> grey levels, so edges
+sit on the darker side of every step, as with the paper’s direction-aware shift. The
+flags are ORed into one output qubit; positions measured with <code class="docutils literal notranslate"><span class="pre">output</span> <span class="pre">=</span> <span class="pre">1</span></code> are the edges.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">neqr_edge_detection</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">img</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># a bright square</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="n">neqr_edge_detection</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">edges</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">8</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">edges</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>  <span class="c1"># the dark ring around it</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">threshold</span></code> is a fraction of full scale, rounded up to whole grey levels.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">direction</span></code> and <code class="docutils literal notranslate"><span class="pre">wrap</span></code> work as in <code class="docutils literal notranslate"><span class="pre">frqi_edge_detection</span></code>; with <code class="docutils literal notranslate"><span class="pre">wrap=False</span></code> a boundary
+qubit switches off comparisons across the border.</p></li>
+<li><p><a class="reference internal" href="../api/generated/hanai.operations.neqr_edge_detector.html#hanai.operations.neqr_edge_detector" title="hanai.operations.neqr_edge_detector"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_edge_detector()</span></code></a> is the circuit itself, to use after your
+own <code class="docutils literal notranslate"><span class="pre">NEQREncoder</span></code> call; it needs <code class="docutils literal notranslate"><span class="pre">neqr_edge_num_work_wires(q,</span> <span class="pre">direction,</span> <span class="pre">wrap)</span></code> fresh
+wires (<code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">+</span> <span class="pre">8</span></code> for both axes without wrapping) and returns the output wire.</p></li>
+<li><p>The result is binary and exact, unlike QHED’s amplitude-based strengths, but the
+circuit needs <code class="docutils literal notranslate"><span class="pre">log2(H</span> <span class="pre">W)</span> <span class="pre">+</span> <span class="pre">2q</span> <span class="pre">+</span> <span class="pre">8</span></code> qubits, so simulate small images with small <code class="docutils literal notranslate"><span class="pre">q</span></code>.</p></li>
+</ul>
+</section>
 <section id="sobel-and-laplacian-edge-detection">
 <h2>Sobel and Laplacian edge detection<a class="headerlink" href="#sobel-and-laplacian-edge-detection" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">convolve(rows,</span> <span class="pre">cols,</span> <span class="pre">kernel,</span> <span class="pre">work_wires)</span></code> correlates an amplitude-encoded image with a
@@ -923,6 +962,7 @@ the 4-neighbour Laplacian (three work wires) or the 8-neighbour one (four).</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#on-an-frqi-image">On an FRQI image</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fully-quantum-edge-detection-on-neqr">Fully quantum edge detection on NEQR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sobel-and-laplacian-edge-detection">Sobel and Laplacian edge detection</a></li>
 </ul>
   </nav></div>

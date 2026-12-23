@@ -1,0 +1,6 @@
+﻿quantum\_partition
+==================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: quantum_partition

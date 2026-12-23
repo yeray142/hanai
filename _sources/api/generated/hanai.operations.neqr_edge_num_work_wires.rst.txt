@@ -1,0 +1,6 @@
+﻿neqr\_edge\_num\_work\_wires
+============================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: neqr_edge_num_work_wires

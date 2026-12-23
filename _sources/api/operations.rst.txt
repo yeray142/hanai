@@ -141,8 +141,9 @@ and small-kernel correlations as linear combinations of cyclic shifts.
 Edge detection
 --------------
 
-Quantum Hadamard Edge Detection (QHED, Yao et al., 2017) and its building blocks, and the
-Sobel and Laplacian operators on amplitude-encoded images.
+Quantum Hadamard Edge Detection (QHED, Yao et al., 2017) and its building blocks, the
+Sobel and Laplacian operators on amplitude-encoded images, and fully quantum edge
+detection on NEQR images with exact arithmetic (Sun, 2026).
 
 .. autosummary::
    :toctree: generated/
@@ -154,3 +155,7 @@ Sobel and Laplacian operators on amplitude-encoded images.
    frqi_edge_detection
    qhed
    decrement
+   neqr_edge_detection
+   neqr_edge_detector
+   neqr_edge_num_work_wires
+   quantum_partition

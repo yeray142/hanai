@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hanai.operations.neqr_edge_detection &#8212; Hanai 0.2.1</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=7d4c4cad" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=37f418d5"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../../_static/gallery.js?v=ede0f0aa"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/hanai/operations/neqr_edge_detection';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../../_static/logo-mark.svg"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.2" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-mark.svg" class="logo__image only-light" alt="Hanai: quantum computer vision"/>
+    <img src="../../../_static/logo-mark.svg" class="logo__image only-dark pst-js-only" alt="Hanai: quantum computer vision"/>
+  
+  
+    <p class="title logo__title">Hanai</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials/index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">hanai.operations.neqr_edge_detection</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for hanai.operations.neqr_edge_detection</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Fully quantum edge detection on NEQR images (Sun, arXiv:2604.23535, 2026).</span>
+
+<span class="sd">The NEQR intensity register holds each pixel value exactly, so edges can be found with</span>
+<span class="sd">reversible arithmetic instead of amplitude interference (compare :func:`qhed`). For every</span>
+<span class="sd">direction the circuit</span>
+
+<span class="sd">1. loads the neighbour's intensity ``I(p + e)`` into a second register: a cyclic shift of</span>
+<span class="sd">   the position register, the NEQR loading oracle, and the inverse shift;</span>
+<span class="sd">2. computes the exact difference ``I(p + e) - I(p)`` in place with a two's-complement</span>
+<span class="sd">   Cuccaro ripple-carry subtractor, keeping its sign in a separate qubit;</span>
+<span class="sd">3. thresholds the result in place with the Quantum Partitioning Algorithm (QPA): an</span>
+<span class="sd">   ancilla in ``|+&gt;`` takes a phase flip from one multi-controlled ``Z`` per block of</span>
+<span class="sd">   values ``&gt;= T``, and a Hadamard turns the phase into a bit;</span>
+<span class="sd">4. uncomputes the difference and the neighbour register so they can be reused.</span>
+
+<span class="sd">The paper places every edge on the darker pixel of the pair (its direction-aware shift).</span>
+<span class="sd">Here that is done by testing each pixel against both of its neighbours along an axis: a</span>
+<span class="sd">pixel is an edge when one of them is brighter by at least ``T`` grey levels. This gives</span>
+<span class="sd">the same edge set as the paper's shifted copy, without moving the position register or</span>
+<span class="sd">duplicating pixels, so the flags of both axes can be ORed into one output qubit on the</span>
+<span class="sd">same pixel. Taking the signed difference (``s = 0`` and ``|d| &gt;= T``) also makes the</span>
+<span class="sd">paper's absolute-value step unnecessary, and the difference fits in the ``q`` qubits of</span>
+<span class="sd">the neighbour register plus one sign qubit.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.edge_detection</span><span class="w"> </span><span class="kn">import</span> <span class="n">decrement</span>
+
+<span class="n">_DIRECTIONS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"horizontal"</span><span class="p">,</span> <span class="s2">"vertical"</span><span class="p">,</span> <span class="s2">"both"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bits</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+	<span class="k">return</span> <span class="p">[(</span><span class="n">value</span> <span class="o">&gt;&gt;</span> <span class="p">(</span><span class="n">width</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">i</span><span class="p">))</span> <span class="o">&amp;</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">width</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_levels</span><span class="p">(</span><span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Grey levels ``round(x * (2^q - 1))`` of ``image``, exactly as NEQR stores them."""</span>
+	<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="s2">"detach"</span><span class="p">):</span>
+		<span class="n">image</span> <span class="o">=</span> <span class="n">image</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+	<span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="n">intensity_bits</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_load</span><span class="p">(</span><span class="n">levels</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">position_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">target_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""NEQR loading oracle ``|k&gt;|t&gt; -&gt; |k&gt;|t XOR I_k&gt;`` (no Hadamards on the position)."""</span>
+	<span class="n">n</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">position_wires</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">target_wires</span><span class="p">)</span>
+	<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">levels</span><span class="o">.</span><span class="n">ravel</span><span class="p">()):</span>
+		<span class="n">ctrl</span> <span class="o">=</span> <span class="n">_bits</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+		<span class="k">for</span> <span class="n">b</span><span class="p">,</span> <span class="n">bit</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">_bits</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">q</span><span class="p">)):</span>
+			<span class="k">if</span> <span class="n">bit</span><span class="p">:</span>
+				<span class="n">qml</span><span class="o">.</span><span class="n">MultiControlledX</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">position_wires</span><span class="p">,</span> <span class="n">target_wires</span><span class="p">[</span><span class="n">b</span><span class="p">]],</span> <span class="n">control_values</span><span class="o">=</span><span class="n">ctrl</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_increment</span><span class="p">(</span><span class="n">wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">):</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">adjoint</span><span class="p">(</span><span class="n">decrement</span><span class="p">)(</span><span class="n">wires</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_maj</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">CNOT</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">])</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">CNOT</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">])</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">Toffoli</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_uma</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">Toffoli</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">])</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">CNOT</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">])</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">CNOT</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="n">c</span><span class="p">,</span> <span class="n">b</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cuccaro_add</span><span class="p">(</span><span class="n">a_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">b_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">carry</span><span class="p">,</span> <span class="n">carry_out</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Cuccaro ripple-carry adder: ``b &lt;- a + b + carry mod 2^q``, ``carry_out ^= overflow``.</span>
+
+<span class="sd">	Registers are most significant bit first; ``a`` and ``carry`` are restored.</span>
+<span class="sd">	"""</span>
+	<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">a_wires</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="nb">list</span><span class="p">(</span><span class="n">b_wires</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># least significant bit first</span>
+	<span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+	<span class="n">_maj</span><span class="p">(</span><span class="n">carry</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+	<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+		<span class="n">_maj</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">CNOT</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="n">a</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">carry_out</span><span class="p">])</span>
+	<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+		<span class="n">_uma</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+	<span class="n">_uma</span><span class="p">(</span><span class="n">carry</span><span class="p">,</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_subtract</span><span class="p">(</span><span class="n">a_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">b_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">carry</span><span class="p">,</span> <span class="n">nonnegative</span><span class="p">):</span>
+<span class="w">	</span><span class="sd">"""``b &lt;- b - a mod 2^q`` and ``nonnegative ^= [b &gt;= a]``, in two's complement.</span>
+
+<span class="sd">	``b - a = b + NOT(a) + 1``: flip ``a``, add it with the carry-in set to 1, and the</span>
+<span class="sd">	adder's carry-out is 1 exactly when there is no borrow. ``a`` and ``carry`` (in ``|0&gt;``)</span>
+<span class="sd">	are restored.</span>
+<span class="sd">	"""</span>
+	<span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">a_wires</span><span class="p">:</span>
+		<span class="n">qml</span><span class="o">.</span><span class="n">PauliX</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">PauliX</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">carry</span><span class="p">)</span>
+	<span class="n">_cuccaro_add</span><span class="p">(</span><span class="n">a_wires</span><span class="p">,</span> <span class="n">b_wires</span><span class="p">,</span> <span class="n">carry</span><span class="p">,</span> <span class="n">nonnegative</span><span class="p">)</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">PauliX</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">carry</span><span class="p">)</span>
+	<span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">a_wires</span><span class="p">:</span>
+		<span class="n">qml</span><span class="o">.</span><span class="n">PauliX</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="quantum_partition">
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.quantum_partition.html#hanai.operations.quantum_partition">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">quantum_partition</span><span class="p">(</span>
+	<span class="n">value_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
+	<span class="n">threshold</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+	<span class="n">output</span><span class="p">,</span>
+	<span class="n">control_wires</span><span class="p">:</span> <span class="n">Sequence</span> <span class="o">=</span> <span class="p">(),</span>
+	<span class="n">control_values</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Quantum Partitioning Algorithm: flip ``output`` when the register value is ``&gt;= threshold``.</span>
+
+<span class="sd">	The thresholding step of Sun (arXiv:2604.23535). ``output`` is put in ``|+&gt;``; the Fast</span>
+<span class="sd">	Threshold Phase Oracle flips the phase of every value ``s &gt;= T`` with one</span>
+<span class="sd">	multi-controlled ``Z`` per block of such values (a block for each 0 bit of ``T``: equal</span>
+<span class="sd">	higher bits, a 1 there, anything below, plus ``s = T`` itself), each with at most</span>
+<span class="sd">	``len(value_wires)`` controls; a final Hadamard maps the phase to the bit. No threshold</span>
+<span class="sd">	register or comparator is needed, and ``value_wires`` are left unchanged.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		value_wires: The register to compare, most significant bit first.</span>
+<span class="sd">		threshold: The classical threshold ``T``, a non-negative integer. ``T = 0`` flips</span>
+<span class="sd">			``output`` always, ``T &gt;= 2^len(value_wires)`` never.</span>
+<span class="sd">		output: The wire to flip (any basis state; it is XORed with the result).</span>
+<span class="sd">		control_wires: Extra wires that must hold ``control_values`` for the flip.</span>
+<span class="sd">		control_values: Values of ``control_wires``; all 1 by default.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If ``threshold`` is negative or the control values do not match the</span>
+<span class="sd">			control wires.</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; import pennylane as qml</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.operations import quantum_partition</span>
+<span class="sd">		&gt;&gt;&gt; @qml.qnode(qml.device("default.qubit", wires=4))</span>
+<span class="sd">		... def at_least_5(value):</span>
+<span class="sd">		...     qml.BasisState(value, wires=[0, 1, 2])</span>
+<span class="sd">		...     quantum_partition([0, 1, 2], 5, output=3)</span>
+<span class="sd">		...     return qml.probs(wires=3)</span>
+<span class="sd">		&gt;&gt;&gt; [int(at_least_5([int(b) for b in f"{v:03b}"])[1].round()) for v in range(8)]</span>
+<span class="sd">		[0, 0, 0, 0, 0, 1, 1, 1]</span>
+<span class="sd">	"""</span>
+	<span class="n">value_wires</span><span class="p">,</span> <span class="n">control_wires</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">value_wires</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">control_wires</span><span class="p">)</span>
+	<span class="n">threshold</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">threshold</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">threshold</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"threshold must be non-negative, got </span><span class="si">{</span><span class="n">threshold</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+	<span class="n">control_values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">control_wires</span><span class="p">)</span> <span class="k">if</span> <span class="n">control_values</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">control_values</span><span class="p">)</span>
+	<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">control_values</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">control_wires</span><span class="p">):</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"control_values must have one entry per control wire."</span><span class="p">)</span>
+	<span class="n">q</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">value_wires</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">threshold</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="o">**</span> <span class="n">q</span><span class="p">:</span>
+		<span class="k">return</span>
+
+	<span class="n">blocks</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># (number of leading value bits fixed, their values)</span>
+	<span class="k">if</span> <span class="n">threshold</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+		<span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="p">[]))</span>
+	<span class="k">else</span><span class="p">:</span>
+		<span class="n">t</span> <span class="o">=</span> <span class="n">_bits</span><span class="p">(</span><span class="n">threshold</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+		<span class="n">blocks</span> <span class="o">+=</span> <span class="p">[(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">t</span><span class="p">[:</span><span class="n">i</span><span class="p">],</span> <span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">q</span><span class="p">)</span> <span class="k">if</span> <span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+		<span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">q</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
+
+	<span class="n">qml</span><span class="o">.</span><span class="n">Hadamard</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">output</span><span class="p">)</span>
+	<span class="k">for</span> <span class="n">length</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">:</span>
+		<span class="n">controls</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">control_wires</span><span class="p">,</span> <span class="o">*</span><span class="n">value_wires</span><span class="p">[:</span><span class="n">length</span><span class="p">]]</span>
+		<span class="k">if</span> <span class="n">controls</span><span class="p">:</span>
+			<span class="n">qml</span><span class="o">.</span><span class="n">ctrl</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">PauliZ</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">output</span><span class="p">),</span> <span class="n">control</span><span class="o">=</span><span class="n">controls</span><span class="p">,</span> <span class="n">control_values</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">control_values</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">])</span>
+		<span class="k">else</span><span class="p">:</span>
+			<span class="n">qml</span><span class="o">.</span><span class="n">PauliZ</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">output</span><span class="p">)</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">Hadamard</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">output</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="neqr_edge_num_work_wires">
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.neqr_edge_num_work_wires.html#hanai.operations.neqr_edge_num_work_wires">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">neqr_edge_num_work_wires</span><span class="p">(</span><span class="n">intensity_bits</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"both"</span><span class="p">,</span> <span class="n">wrap</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Number of work wires :func:`neqr_edge_detector` needs.</span>
+
+<span class="sd">	``q`` for the neighbour intensity, one carry, one sign, one flag per tested neighbour</span>
+<span class="sd">	(two per axis), one output, and one boundary qubit unless ``wrap=True``.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		intensity_bits: The NEQR intensity register size ``q``.</span>
+<span class="sd">		direction: ``"horizontal"``, ``"vertical"`` or ``"both"``.</span>
+<span class="sd">		wrap: Whether the detector compares across the image border.</span>
+
+<span class="sd">	Returns:</span>
+<span class="sd">		``q + 3 + 2 * axes + (0 if wrap else 1)``.</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.operations import neqr_edge_num_work_wires</span>
+<span class="sd">		&gt;&gt;&gt; neqr_edge_num_work_wires(4)</span>
+<span class="sd">		12</span>
+<span class="sd">	"""</span>
+	<span class="k">if</span> <span class="n">direction</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_DIRECTIONS</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"direction must be one of </span><span class="si">{</span><span class="n">_DIRECTIONS</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">direction</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+	<span class="n">axes</span> <span class="o">=</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s2">"both"</span> <span class="k">else</span> <span class="mi">1</span>
+	<span class="k">return</span> <span class="n">intensity_bits</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">axes</span> <span class="o">+</span> <span class="p">(</span><span class="mi">0</span> <span class="k">if</span> <span class="n">wrap</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="neqr_edge_detector">
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.neqr_edge_detector.html#hanai.operations.neqr_edge_detector">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">neqr_edge_detector</span><span class="p">(</span>
+	<span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+	<span class="n">intensity_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
+	<span class="n">row_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
+	<span class="n">col_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
+	<span class="n">work_wires</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
+	<span class="n">threshold_level</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+	<span class="n">direction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"both"</span><span class="p">,</span>
+	<span class="n">wrap</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">	</span><span class="sd">"""Mark the edge pixels of an NEQR image in an output qubit (Sun, arXiv:2604.23535).</span>
+
+<span class="sd">	Apply it after :class:`~hanai.encoders.NEQREncoder` has loaded ``image``. Each pixel</span>
+<span class="sd">	``p`` is compared with its two neighbours along each chosen axis: with cyclic shifts,</span>
+<span class="sd">	the NEQR oracle, an exact subtractor and :func:`quantum_partition`, a flag is set when</span>
+<span class="sd">	``I(neighbour) - I(p) &gt;= threshold_level`` grey levels, so edges sit on the darker side</span>
+<span class="sd">	of every intensity step. The flags are ORed into the output qubit; the neighbour,</span>
+<span class="sd">	difference and sign registers are uncomputed back to ``|0&gt;``. Measuring the output</span>
+<span class="sd">	together with the position register gives the edge map: every position seen with</span>
+<span class="sd">	``output = 1`` is an edge pixel.</span>
+
+<span class="sd">	The image is needed again because the neighbour intensities are loaded with the same</span>
+<span class="sd">	oracle as the encoding; quantise it the same way (pass the same array and use</span>
+<span class="sd">	``len(intensity_wires)`` as the encoder's ``intensity_bits``).</span>
+
+<span class="sd">	Work wire layout (``q = len(intensity_wires)``): ``work_wires[:q]`` neighbour</span>
+<span class="sd">	intensity, then carry, sign, the flags (two per axis), the output, and, unless</span>
+<span class="sd">	``wrap``, a boundary qubit. :func:`neqr_edge_num_work_wires` gives the count.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		image: The ``(2^a, 2^b)`` image the NEQR state holds, values in ``[0, 1]``.</span>
+<span class="sd">		intensity_wires: The encoder's intensity register, most significant bit first.</span>
+<span class="sd">		row_wires: Its row register (``a`` wires); see</span>
+<span class="sd">			:func:`~hanai.operations.neqr_position_registers`.</span>
+<span class="sd">		col_wires: Its column register (``b`` wires).</span>
+<span class="sd">		work_wires: Fresh wires in ``|0&gt;``, as many as :func:`neqr_edge_num_work_wires`.</span>
+<span class="sd">		threshold_level: Minimum difference in grey levels, ``1 &lt;= T &lt;= 2^q - 1``.</span>
+<span class="sd">		direction: ``"horizontal"`` (neighbours left and right: vertical edges),</span>
+<span class="sd">			``"vertical"`` (above and below) or ``"both"``.</span>
+<span class="sd">		wrap: Compare the first and last pixel of each line as neighbours (cyclic image).</span>
+<span class="sd">			By default the boundary qubit switches those comparisons off.</span>
+
+<span class="sd">	Returns:</span>
+<span class="sd">		The output wire.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If the direction, threshold or wire counts are invalid.</span>
+<span class="sd">	"""</span>
+	<span class="n">intensity</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">work</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">intensity_wires</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">row_wires</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">col_wires</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">work_wires</span><span class="p">)</span>
+	<span class="n">q</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">intensity</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">direction</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_DIRECTIONS</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"direction must be one of </span><span class="si">{</span><span class="n">_DIRECTIONS</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">direction</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+	<span class="k">if</span> <span class="ow">not</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="nb">int</span><span class="p">(</span><span class="n">threshold_level</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="o">**</span> <span class="n">q</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"threshold_level must be between 1 and </span><span class="si">{</span><span class="mi">2</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">threshold_level</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+	<span class="n">needed</span> <span class="o">=</span> <span class="n">neqr_edge_num_work_wires</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="n">wrap</span><span class="p">)</span>
+	<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">work</span><span class="p">)</span> <span class="o">!=</span> <span class="n">needed</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"neqr_edge_detector needs </span><span class="si">{</span><span class="n">needed</span><span class="si">}</span><span class="s2"> work wires, got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">work</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+	<span class="n">levels</span> <span class="o">=</span> <span class="n">_levels</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
+	<span class="k">if</span> <span class="n">levels</span><span class="o">.</span><span class="n">size</span> <span class="o">!=</span> <span class="mi">2</span> <span class="o">**</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">cols</span><span class="p">)):</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"image size does not match the row and column registers."</span><span class="p">)</span>
+
+	<span class="n">neighbour</span><span class="p">,</span> <span class="n">carry</span><span class="p">,</span> <span class="n">sign</span> <span class="o">=</span> <span class="n">work</span><span class="p">[:</span><span class="n">q</span><span class="p">],</span> <span class="n">work</span><span class="p">[</span><span class="n">q</span><span class="p">],</span> <span class="n">work</span><span class="p">[</span><span class="n">q</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+	<span class="n">n_flags</span> <span class="o">=</span> <span class="mi">4</span> <span class="k">if</span> <span class="n">direction</span> <span class="o">==</span> <span class="s2">"both"</span> <span class="k">else</span> <span class="mi">2</span>
+	<span class="n">flags</span> <span class="o">=</span> <span class="n">work</span><span class="p">[</span><span class="n">q</span> <span class="o">+</span> <span class="mi">2</span><span class="p">:</span> <span class="n">q</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">n_flags</span><span class="p">]</span>
+	<span class="n">output</span> <span class="o">=</span> <span class="n">work</span><span class="p">[</span><span class="n">q</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">n_flags</span><span class="p">]</span>
+	<span class="n">boundary</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">wrap</span> <span class="k">else</span> <span class="n">work</span><span class="p">[</span><span class="n">q</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">+</span> <span class="n">n_flags</span><span class="p">]</span>
+	<span class="n">position</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="n">rows</span><span class="p">,</span> <span class="o">*</span><span class="n">cols</span><span class="p">]</span>
+
+	<span class="n">axes</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"horizontal"</span><span class="p">:</span> <span class="p">[</span><span class="n">cols</span><span class="p">],</span> <span class="s2">"vertical"</span><span class="p">:</span> <span class="p">[</span><span class="n">rows</span><span class="p">],</span> <span class="s2">"both"</span><span class="p">:</span> <span class="p">[</span><span class="n">cols</span><span class="p">,</span> <span class="n">rows</span><span class="p">]}[</span><span class="n">direction</span><span class="p">]</span>
+	<span class="n">comparisons</span> <span class="o">=</span> <span class="p">[(</span><span class="n">axis</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span> <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="n">axes</span> <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="p">(</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)]</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">shift</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">step</span><span class="p">):</span>
+		<span class="p">(</span><span class="n">_increment</span> <span class="k">if</span> <span class="n">step</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">decrement</span><span class="p">)(</span><span class="n">axis</span><span class="p">)</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">mark_boundary</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">step</span><span class="p">):</span>
+		<span class="c1"># boundary = 1 except on the last (step +1) or first (step -1) pixel of the line.</span>
+		<span class="n">qml</span><span class="o">.</span><span class="n">PauliX</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">boundary</span><span class="p">)</span>
+		<span class="n">qml</span><span class="o">.</span><span class="n">MultiControlledX</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">axis</span><span class="p">,</span> <span class="n">boundary</span><span class="p">],</span> <span class="n">control_values</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span> <span class="k">if</span> <span class="n">step</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">axis</span><span class="p">))</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">compute_difference</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">step</span><span class="p">):</span>
+		<span class="n">shift</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+		<span class="n">_load</span><span class="p">(</span><span class="n">levels</span><span class="p">,</span> <span class="n">position</span><span class="p">,</span> <span class="n">neighbour</span><span class="p">)</span>  <span class="c1"># neighbour = I(p + step)</span>
+		<span class="n">shift</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="o">-</span><span class="n">step</span><span class="p">)</span>
+		<span class="n">_subtract</span><span class="p">(</span><span class="n">intensity</span><span class="p">,</span> <span class="n">neighbour</span><span class="p">,</span> <span class="n">carry</span><span class="p">,</span> <span class="n">sign</span><span class="p">)</span>  <span class="c1"># neighbour = I(p+step) - I(p), sign = [&gt;= 0]</span>
+
+	<span class="k">for</span> <span class="n">flag</span><span class="p">,</span> <span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">flags</span><span class="p">,</span> <span class="n">comparisons</span><span class="p">):</span>
+		<span class="n">compute_difference</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+		<span class="n">controls</span> <span class="o">=</span> <span class="p">[</span><span class="n">sign</span><span class="p">]</span> <span class="k">if</span> <span class="n">wrap</span> <span class="k">else</span> <span class="p">[</span><span class="n">sign</span><span class="p">,</span> <span class="n">boundary</span><span class="p">]</span>
+		<span class="k">if</span> <span class="ow">not</span> <span class="n">wrap</span><span class="p">:</span>
+			<span class="n">mark_boundary</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+		<span class="n">quantum_partition</span><span class="p">(</span><span class="n">neighbour</span><span class="p">,</span> <span class="n">threshold_level</span><span class="p">,</span> <span class="n">flag</span><span class="p">,</span> <span class="n">control_wires</span><span class="o">=</span><span class="n">controls</span><span class="p">)</span>
+		<span class="k">if</span> <span class="ow">not</span> <span class="n">wrap</span><span class="p">:</span>
+			<span class="n">qml</span><span class="o">.</span><span class="n">adjoint</span><span class="p">(</span><span class="n">mark_boundary</span><span class="p">)(</span><span class="n">axis</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+		<span class="n">qml</span><span class="o">.</span><span class="n">adjoint</span><span class="p">(</span><span class="n">compute_difference</span><span class="p">)(</span><span class="n">axis</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+
+	<span class="c1"># output = OR(flags) = NOT AND(NOT flags)</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">MultiControlledX</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="n">flags</span><span class="p">,</span> <span class="n">output</span><span class="p">],</span> <span class="n">control_values</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">flags</span><span class="p">))</span>
+	<span class="n">qml</span><span class="o">.</span><span class="n">PauliX</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="n">output</span><span class="p">)</span>
+	<span class="k">return</span> <span class="n">output</span></div>
+
+
+
+<div class="viewcode-block" id="neqr_edge_detection">
+<a class="viewcode-back" href="../../../api/generated/hanai.operations.neqr_edge_detection.html#hanai.operations.neqr_edge_detection">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">neqr_edge_detection</span><span class="p">(</span>
+	<span class="n">image</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+	<span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+	<span class="n">intensity_bits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
+	<span class="n">direction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"both"</span><span class="p">,</span>
+	<span class="n">wrap</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+	<span class="n">device</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Detect edges with the fully quantum NEQR algorithm and return a binary edge map.</span>
+
+<span class="sd">	Encodes ``image`` with :class:`~hanai.encoders.NEQREncoder`, applies</span>
+<span class="sd">	:func:`neqr_edge_detector`, simulates the circuit exactly and reads the positions whose</span>
+<span class="sd">	output qubit is ``|1&gt;``. A pixel is an edge when a neighbour along a chosen axis is</span>
+<span class="sd">	brighter by at least ``threshold`` (a fraction of full scale), measured on the ``2^q``</span>
+<span class="sd">	grey levels NEQR stores; edges lie on the darker side of each step, as in the paper.</span>
+
+<span class="sd">	The circuit needs ``a + b + q + neqr_edge_num_work_wires(q, direction, wrap)`` qubits</span>
+<span class="sd">	for a ``(2^a, 2^b)`` image (20 for 4x4 with ``q = 4``), so keep images and ``q`` small</span>
+<span class="sd">	on a statevector simulator.</span>
+
+<span class="sd">	Args:</span>
+<span class="sd">		image: ``(2^a, 2^b)`` array or tensor with values in ``[0, 1]``, both sides ``&gt;= 2``.</span>
+<span class="sd">		threshold: Minimum intensity difference in ``(0, 1]``. It is rounded up to whole</span>
+<span class="sd">			grey levels: an edge needs ``I_neighbour - I_p &gt;= threshold * (2^q - 1)``.</span>
+<span class="sd">		intensity_bits: NEQR intensity qubits ``q``. Defaults to 4 (16 grey levels).</span>
+<span class="sd">		direction: ``"horizontal"`` (vertical edges), ``"vertical"`` (horizontal edges) or</span>
+<span class="sd">			``"both"``.</span>
+<span class="sd">		wrap: Treat the image as cyclic, comparing the first and last pixel of each line.</span>
+<span class="sd">		device: PennyLane device name. Defaults to ``"default.qubit"``.</span>
+
+<span class="sd">	Returns:</span>
+<span class="sd">		Boolean array of the image's shape, ``True`` on edge pixels.</span>
+
+<span class="sd">	Raises:</span>
+<span class="sd">		ValueError: If the image is not 2D with power-of-two sides ``&gt;= 2`` or the threshold</span>
+<span class="sd">			is outside ``(0, 1]``.</span>
+
+<span class="sd">	Example:</span>
+<span class="sd">		&gt;&gt;&gt; import numpy as np</span>
+<span class="sd">		&gt;&gt;&gt; from hanai.operations import neqr_edge_detection</span>
+<span class="sd">		&gt;&gt;&gt; image = np.array([[0.0, 0.0, 1.0, 1.0]] * 2)</span>
+<span class="sd">		&gt;&gt;&gt; neqr_edge_detection(image, threshold=0.5, intensity_bits=2).astype(int)</span>
+<span class="sd">		array([[0, 1, 0, 0],</span>
+<span class="sd">		       [0, 1, 0, 0]])</span>
+<span class="sd">	"""</span>
+	<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">NEQREncoder</span>
+
+	<span class="n">shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+	<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">s</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">s</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">s</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">shape</span><span class="p">):</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"image must be 2D with power-of-two sides &gt;= 2, got </span><span class="si">{</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+	<span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">threshold</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"threshold must be in (0, 1], got </span><span class="si">{</span><span class="n">threshold</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+	<span class="n">level</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">threshold</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">**</span> <span class="n">intensity_bits</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1e-9</span><span class="p">))</span>
+
+	<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">shape</span><span class="p">)</span>
+	<span class="n">encoder</span> <span class="o">=</span> <span class="n">NEQREncoder</span><span class="p">(</span><span class="n">intensity_bits</span><span class="p">)</span>
+	<span class="n">wires</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">shape</span><span class="p">)))</span>
+	<span class="n">intensity</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">wires</span><span class="p">[:</span><span class="n">intensity_bits</span><span class="p">],</span> <span class="n">wires</span><span class="p">[</span><span class="n">intensity_bits</span><span class="p">:</span><span class="n">intensity_bits</span> <span class="o">+</span> <span class="n">a</span><span class="p">],</span> <span class="n">wires</span><span class="p">[</span><span class="n">intensity_bits</span> <span class="o">+</span> <span class="n">a</span><span class="p">:]</span>
+	<span class="n">n_work</span> <span class="o">=</span> <span class="n">neqr_edge_num_work_wires</span><span class="p">(</span><span class="n">intensity_bits</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="n">wrap</span><span class="p">)</span>
+	<span class="n">work</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wires</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span> <span class="o">+</span> <span class="n">n_work</span><span class="p">))</span>
+
+	<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="n">device</span> <span class="ow">or</span> <span class="s2">"default.qubit"</span><span class="p">,</span> <span class="n">wires</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span> <span class="o">+</span> <span class="n">n_work</span><span class="p">))</span>
+	<span class="k">def</span><span class="w"> </span><span class="nf">circuit</span><span class="p">():</span>
+		<span class="n">encoder</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
+		<span class="n">out</span> <span class="o">=</span> <span class="n">neqr_edge_detector</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">intensity</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">work</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="n">wrap</span><span class="p">)</span>
+		<span class="k">return</span> <span class="n">qml</span><span class="o">.</span><span class="n">probs</span><span class="p">(</span><span class="n">wires</span><span class="o">=</span><span class="p">[</span><span class="n">out</span><span class="p">,</span> <span class="o">*</span><span class="n">rows</span><span class="p">,</span> <span class="o">*</span><span class="n">cols</span><span class="p">])</span>
+
+	<span class="n">probs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">circuit</span><span class="p">())</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="o">*</span><span class="n">shape</span><span class="p">)</span>
+	<span class="k">return</span> <span class="n">probs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="o">/</span> <span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, yeray142.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

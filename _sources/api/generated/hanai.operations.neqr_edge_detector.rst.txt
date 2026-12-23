@@ -1,0 +1,6 @@
+﻿neqr\_edge\_detector
+====================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: neqr_edge_detector
