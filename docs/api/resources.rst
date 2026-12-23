@@ -63,3 +63,21 @@ Constants
 
 .. autodata:: DEFAULT_GATE_SET
    :no-value:
+
+Denoising
+---------
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/function.rst
+   :nosignatures:
+
+   median_resources
+   solver_costs
+
+.. autosummary::
+   :toctree: generated/
+   :template: autosummary/class.rst
+   :nosignatures:
+
+   MedianCost

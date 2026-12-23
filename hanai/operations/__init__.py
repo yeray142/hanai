@@ -19,12 +19,14 @@ from .colour import colour_transform, swap_channels
 from .transforms import image_qft, hadamard_transform, haar_wavelet, d4_wavelet
 from .filtering import low_pass, high_pass
 from .convolution import convolve, qsobel, laplacian_edge_detection
+from .denoising import quantum_median3, neqr_median_filter
 from .edge_detection import decrement, qhed, frqi_edge_detection
 from .neqr_edge_detection import (
 	quantum_partition, neqr_edge_num_work_wires, neqr_edge_detector, neqr_edge_detection,
 )
 
 __all__ = [
+	"quantum_median3", "neqr_median_filter",
 	'frqi_position_registers', 'neqr_position_registers',
 	'flip_horizontal', 'flip_vertical', 'transpose', 'rotate_90', 'rotate_180', 'rotate',
 	'translate', 'translate_full', 'scale_up', 'scale_down',

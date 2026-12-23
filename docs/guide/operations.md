@@ -406,3 +406,28 @@ def sobel():
 magnitude = sobel().reshape(2, 8, 8).sum(axis=0)
 assert np.isclose(magnitude[4, 4], 0.0) and magnitude[1, 3] > 0  # flat inside, edge outside
 ```
+
+## Median denoising on NEQR
+
+{func}`~hanai.operations.neqr_median_filter` rounds to four grey levels and takes a
+three-pixel median along one axis. Each endpoint wraps to the opposite end.
+
+```python
+import numpy as np
+from hanai.operations import neqr_median_filter
+
+image = np.array([[0, 1, 0, 0], [1, 1, 0, 1]], dtype=float)
+filtered = neqr_median_filter(image, axis=1)
+np.testing.assert_equal(filtered, [[0, 0, 0, 0], [1, 1, 1, 1]])
+```
+
+This small simulator example uses a line of three pixels. A full 3 by 3
+neighbourhood would need nine values. Even running the filter along both axes
+usually gives a different result from that nine-value median.
+
+For a custom circuit, {func}`~hanai.operations.quantum_median3` sorts three
+big-endian two-bit registers with three compare-exchanges. Each checks the
+leading bits, breaks ties with the low bits and swaps on a strict inversion.
+The four clean work wires hold a reusable scratch bit and three swap flags.
+Keep the flags until you reverse the computation. See the
+{doc}`worked example </tutorials/median_denoising>` for a superposition test.
