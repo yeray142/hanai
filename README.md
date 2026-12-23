@@ -15,7 +15,7 @@ classical machine learning together for images: quantum image encoders, quantum 
 operations, and quantum neural network layers that plug into PyTorch models.
 
 It is built on [PennyLane](https://pennylane.ai) and [PyTorch](https://pytorch.org).
-Hanai is in beta (version 0.2.3): the API may still change between minor versions until 1.0. See the
+Hanai is in beta (version 0.2.2): the API may still change between minor versions until 1.0. See the
 [changelog](https://github.com/yeray142/hanai/blob/master/CHANGELOG.md) for what changed and the
 [roadmap](https://yeray142.github.io/hanai/roadmap.html) for what comes next.
 

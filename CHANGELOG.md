@@ -11,7 +11,7 @@ tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
-## [0.2.3] - 2026-12-23
+## [0.2.2] - 2026-12-23
 
 ### Added
 
@@ -286,8 +286,8 @@ First alpha on `dev`. Covers the original 2025 work and pull requests #4 to #8.
 - `pyproject.toml` packaging (Python 3.11+, PennyLane 0.43+, PyTorch 2.8+), pytest CI
   on Python 3.11 and 3.13, Sphinx docs, README and logo.
 
-[Unreleased]: https://github.com/yeray142/hanai/compare/v0.2.3...HEAD
-[0.2.3]: https://github.com/yeray142/hanai/compare/v0.2.1...v0.2.3
+[Unreleased]: https://github.com/yeray142/hanai/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/yeray142/hanai/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/yeray142/hanai/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/yeray142/hanai/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/yeray142/hanai/compare/v0.1.0...v0.1.1

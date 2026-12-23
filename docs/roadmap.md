@@ -23,7 +23,7 @@ code on `master` and `release/v0.2`, the git tags and the package indexes on 202
 | 0.0.1   | Alpha  | First encoders, operations, QNN layer    | Done            |
 | 0.0.2   | Alpha  | Tidy the alpha: API, docs, release tooling | Done (tags pending) |
 | 0.1     | Beta   | Representations and core API             | Done: 0.1.0 on PyPI; 0.1.1 merged, not yet tagged |
-| 0.2     | Beta   | Quantum image processing                 | Done: 0.2.0; 0.2.1 adds NEQR edges, 0.2.3 adds median denoising |
+| 0.2     | Beta   | Quantum image processing                 | Done: 0.2.0; 0.2.1 adds NEQR edges, 0.2.2 adds median denoising |
 | 0.3     | Beta   | Image analysis and security              | Planned         |
 | 0.4     | Beta   | Quantum neural layers                    | Planned         |
 | 0.5     | Beta   | Backends, hardware and noise (Qiskit, IBM) | Planned       |
@@ -101,7 +101,7 @@ to measure depth against accuracy.
 | Edge detection    | QSobel (`qsobel`) | Done (0.2.0) on amplitude-encoded images; the NEQR arithmetic variant is pending |
 | Edge detection    | Laplacian variant next to QHED (`laplacian_edge_detection`, `convolve`) | Done (0.2.0) |
 | Edge detection    | Fully quantum NEQR edge detection with exact subtraction and QPA thresholding, Sun 2026 (`neqr_edge_detection`, `quantum_partition`) | Done (0.2.1) |
-| Denoising         | [Lü and Wu](https://arxiv.org/abs/2612.14749), reversible median, cost accounting and classical benchmarks | Done (0.2.3) |
+| Denoising         | [Lü and Wu](https://arxiv.org/abs/2612.14749), reversible median, cost accounting and classical benchmarks | Done (0.2.2) |
 | Release           | Tag `v0.2.0`, merge `release/v0.2` into `master`, PyPI upload | Done (0.2.0) |
 
 "0.2.0" means released in Hanai 0.2.0; "0.2.1" means the 0.2.1 patch release.
