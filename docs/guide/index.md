@@ -10,7 +10,7 @@ pages is executed by the test suite, so it matches the current release.
 :link: encoders
 :link-type: doc
 
-The encoder contract and the grey-scale encoders: FRQI, NEQR, GQIR, Real Ket, qubit
+The encoder contract and the grey-scale encoders: FRQI, NEQR, BRQI, GQIR, Real Ket, qubit
 lattice, angle and amplitude.
 :::
 
@@ -25,7 +25,7 @@ MCQI, NCQI and QSMC for multi-channel images.
 :link: operations
 :link-type: doc
 
-Geometric transforms and quantum edge detection.
+Geometric transforms, edge detection, image analysis, watermarking and scrambling.
 :::
 
 :::{grid-item-card} {octicon}`cpu;1.4em` Quantum neural networks

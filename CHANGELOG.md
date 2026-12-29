@@ -11,6 +11,46 @@ tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+Beta v0.3, "image analysis and security": a bit-plane encoder and eight new groups of
+operations. No breaking changes. The array-in, array-out functions simulate their
+circuits exactly, so they suit small images.
+
+### Added
+
+- `hanai.encoders.BRQIEncoder` and `brqi_embedding`: the bit-plane representation of
+  [Li et al. (2018)](https://doi.org/10.1109/ACCESS.2018.2871691). An 8-bit `2^n x 2^n`
+  image takes `2n + 4` qubits, against `2n + 8` for NEQR, with a deeper loading circuit.
+- Morphology: `neqr_erosion` and `neqr_dilation` on binary images with any odd-sized
+  footprint and wrap-around borders, and their gates `binary_erode` and `binary_dilate`.
+- Segmentation: `neqr_threshold`, and `histogram_segmentation` with an automatic Otsu
+  split or fixed thresholds.
+- Q-Seg ([Venkatesh et al., 2024](https://doi.org/10.1109/MCG.2024.3455012)):
+  `qseg_qubo`, `simulated_annealing` and `qseg_segmentation`. The default solver is pure
+  NumPy; `solver="dwave"` needs the separate `dwave-system` package and an account.
+- Features: `neqr_feature_points` marks strict local maxima and minima from exact NEQR
+  differences.
+- Matching: `swap_test`, `image_similarity` (the fraction of pixels with equal grey
+  levels) and `grover_pattern_search` for exact binary patterns.
+- Watermarking: `lsb_watermark_embed` and `lsb_watermark_extract` (one bit per pixel),
+  `geometric_watermark_embed` and `geometric_watermark_extract` (one bit per block).
+  Both recover the mark exactly without the original image. Symmetric blocks, which
+  cannot hold a geometric bit, raise `ValueError`.
+- Steganography: `lsb_stego_embed` and `lsb_stego_extract` for a bit sequence with an
+  optional offset.
+- Scrambling: `scramble`, `unscramble`, `geometric_encrypt` and `geometric_decrypt`.
+  These are demonstrations and are **not cryptographically secure**.
+- Guide sections, API reference pages and resource-table rows for all of the above.
+
+### Changed
+
+- Contributing: the `dev` branch is gone. New work goes on `feature/<feature_name>` from
+  the open `release/vX.Y` branch, and fixes on `hotfix/<hotfix_name>` from `master`.
+
+### Fixed
+
+- Roadmap: BRQI needs `2n + 4` qubits for 8-bit images, not `2n + 3`; the v0.3 papers are
+  now linked; 0.1.1 is no longer listed as untagged.
+
 ## [0.2.2] - 2026-12-23
 
 ### Added

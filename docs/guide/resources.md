@@ -52,7 +52,7 @@ assert as_written.decomposed is False
 
 ### Pixel values matter
 
-Some circuits depend on the image, not only on its size: NEQR adds one
+Some circuits depend on the image, not only on its size: NEQR and BRQI add one
 multi-controlled `X` per set intensity bit, and amplitude encoding skips rotations by
 zero. Pass the actual image to count it exactly. A shape such as `(4, 4)` stands for a
 fixed pseudo-random image with values in `[0.05, 0.95]`, a typical case:
@@ -115,6 +115,8 @@ they always match the code.
 | `FRQIEncoder()`         | 5      | 833   | 1220  | 384           |
 | `NEQREncoder(8)`        | 12     | 8503  | 12948 | 4636          |
 | `NEQREncoder(2)`        | 6      | 2010  | 2974  | 1064          |
+| `BRQIEncoder(8)`        | 8      | 53619 | 84381 | 31720         |
+| `BRQIEncoder(2)`        | 6      | 4396  | 6691  | 2464          |
 | `GQIREncoder(8)`        | 12     | 8503  | 12948 | 4636          |
 | `GQIREncoder(2)`        | 6      | 2010  | 2974  | 1064          |
 | `QUALPIEncoder(8)`      | 12     | 8503  | 12948 | 4636          |
@@ -132,6 +134,8 @@ they always match the code.
 | `FRQIEncoder()`         | 7      | 9796   | 16518  | 6144          |
 | `NEQREncoder(8)`        | 14     | 133919 | 209484 | 78732         |
 | `NEQREncoder(2)`        | 8      | 34394  | 53450  | 20088         |
+| `BRQIEncoder(8)`        | 10     | 398763 | 674839 | 256608        |
+| `BRQIEncoder(2)`        | 8      | 54498  | 85757  | 32240         |
 | `GQIREncoder(8)`        | 14     | 133919 | 209484 | 78732         |
 | `GQIREncoder(2)`        | 8      | 34394  | 53450  | 20088         |
 | `QUALPIEncoder(8)`      | 14     | 133919 | 209484 | 78732         |

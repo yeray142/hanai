@@ -6,7 +6,11 @@ acting on the position qubits; pixel-wise and colour operations (inversion, colo
 shifts, channel swaps); Fourier, Hadamard and wavelet transforms; frequency-domain
 filtering; and edge detection (QHED, QSobel, Laplacian, and fully quantum NEQR edge
 detection with exact arithmetic and QPA thresholding). They act on images already
-loaded with :mod:`hanai.encoders` or with amplitude encoding.
+loaded with :mod:`hanai.encoders` or with amplitude encoding. Image analysis
+also includes binary morphology, thresholding, Q-Seg, local extrema,
+swap-test comparison and Grover pattern search. Watermarking, steganography
+and reversible image permutations are teaching examples. These permutations
+are not cryptographically secure encryption.
 """
 
 from .registers import frqi_position_registers, neqr_position_registers
@@ -24,6 +28,16 @@ from .edge_detection import decrement, qhed, frqi_edge_detection
 from .neqr_edge_detection import (
 	quantum_partition, neqr_edge_num_work_wires, neqr_edge_detector, neqr_edge_detection,
 )
+from .morphology import binary_erode, binary_dilate, neqr_erosion, neqr_dilation
+from .segmentation import neqr_threshold, histogram_segmentation
+from .qubo import qseg_qubo, simulated_annealing, qseg_segmentation
+from .features import neqr_feature_points
+from .matching import swap_test, image_similarity, grover_pattern_search
+from .watermarking import (
+	lsb_watermark_embed, lsb_watermark_extract, geometric_watermark_embed, geometric_watermark_extract,
+)
+from .steganography import lsb_stego_embed, lsb_stego_extract
+from .encryption import scramble, unscramble, geometric_encrypt, geometric_decrypt
 
 __all__ = [
 	"quantum_median3", "neqr_median_filter",
@@ -37,4 +51,13 @@ __all__ = [
 	'convolve', 'qsobel', 'laplacian_edge_detection',
 	'decrement', 'qhed', 'frqi_edge_detection',
 	'quantum_partition', 'neqr_edge_num_work_wires', 'neqr_edge_detector', 'neqr_edge_detection',
+	'binary_erode', 'binary_dilate', 'neqr_erosion', 'neqr_dilation',
+	'neqr_threshold', 'histogram_segmentation',
+	'qseg_qubo', 'simulated_annealing', 'qseg_segmentation',
+	'neqr_feature_points',
+	'swap_test', 'image_similarity', 'grover_pattern_search',
+	'lsb_watermark_embed', 'lsb_watermark_extract',
+	'geometric_watermark_embed', 'geometric_watermark_extract',
+	'lsb_stego_embed', 'lsb_stego_extract',
+	'scramble', 'unscramble', 'geometric_encrypt', 'geometric_decrypt',
 ]

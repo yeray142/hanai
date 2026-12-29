@@ -13,7 +13,7 @@ changelog entry.
 :link: encoders
 :link-type: doc
 
-The `ImageEncoder` contract, seven grey-scale and three colour encoders, functional
+The `ImageEncoder` contract, nine grey-scale and three colour encoders, functional
 shortcuts and `state_to_image`.
 :::
 
@@ -21,8 +21,8 @@ shortcuts and `state_to_image`.
 :link: operations
 :link-type: doc
 
-Flips, transposes and rotations of encoded images, QHED edge detection and register
-helpers.
+Geometric transforms, filtering, edge detection, morphology, segmentation, matching,
+watermarking and register helpers.
 :::
 
 :::{grid-item-card} {octicon}`cpu;1.4em` hanai.qnn

@@ -22,6 +22,7 @@ import pytest
 from hanai.encoders import (
 	AmplitudeEncoder,
 	AngleEncoder,
+	BRQIEncoder,
 	FRQIEncoder,
 	GQIREncoder,
 	MCQIEncoder,
@@ -42,6 +43,8 @@ GREY_ENCODERS = {
 	"FRQIEncoder()": FRQIEncoder(),
 	"NEQREncoder(8)": NEQREncoder(8),
 	"NEQREncoder(2)": NEQREncoder(2),
+	"BRQIEncoder(8)": BRQIEncoder(8),
+	"BRQIEncoder(2)": BRQIEncoder(2),
 	"GQIREncoder(8)": GQIREncoder(8),
 	"GQIREncoder(2)": GQIREncoder(2),
 	"QUALPIEncoder(8)": QUALPIEncoder(8),

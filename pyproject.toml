@@ -34,6 +34,7 @@ test = ["pytest>=8", "pytest-cov>=6.1", "pennylane-lightning>=0.43", "matplotlib
 docs = ["sphinx>=8", "pydata-sphinx-theme>=0.16", "sphinx-design>=0.6", "sphinx-copybutton>=0.5", "myst-parser>=4", "myst-nb>=1.1"]
 examples = ["torchvision", "matplotlib"]
 benchmarks = ["scikit-image>=0.24", "PyWavelets>=1.6", "scipy>=1.14", "matplotlib"]
+dwave = ["dwave-system"]
 dev = ["hanai[test,docs,lightning]", "build", "twine", "nbconvert", "ipykernel"]
 
 [project.urls]
