@@ -1,7 +1,7 @@
 name: docs
 on:
   push:
-    branches: [master, dev, "release/**"]
+    branches: [master, "release/**"]
   pull_request:
 
 jobs:
@@ -31,7 +31,7 @@ jobs:
         cd docs
         make html SPHINXOPTS="-W --keep-going"
 
-    # Only the default branch publishes to GitHub Pages; dev and PRs just check the build.
+    # Only the default branch publishes to GitHub Pages; release branches and PRs just check the build.
     # https://github.com/peaceiris/actions-gh-pages
     - name: Deploy
       if: success() && github.event_name == 'push' && github.ref == 'refs/heads/master'

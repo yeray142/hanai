@@ -8,6 +8,24 @@ Hanai develops each minor version on its own branch:
 - **`master`** receives each release as a single squashed commit. It is the default
   branch and the one that deploys these docs to GitHub Pages.
 
+(branch-names)=
+## Branches for your changes
+
+Work on a short-lived branch named after the change, and delete it once it is merged:
+
+| Branch                   | Use it for                    | Start from, and open the pull request into |
+|--------------------------|-------------------------------|--------------------------------------------|
+| `feature/<feature_name>` | New functionality             | the open `release/vX.Y` branch             |
+| `hotfix/<hotfix_name>`   | Fixes to the released version | `master`                                   |
+
+Other changes follow the same pattern, such as `docs/<topic>`. If no `release/vX.Y`
+branch is open, start from `master`. For example:
+
+```bash
+git checkout release/vX.Y              # the open version branch
+git checkout -b feature/my-encoder
+```
+
 ## Making a release
 
 1. On `release/vX.Y`, check that the version's "done when" gate in the {doc}`roadmap` passes.

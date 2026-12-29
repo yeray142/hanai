@@ -1,7 +1,7 @@
 """The v0.1 "done when" gate: every encoder round-trips on 4x4 and 8x8 test images.
 
 Grey-scale encoders run on ``(4, 4)`` and ``(8, 8)`` images, colour encoders on
-``(3, 4, 4)`` and ``(3, 8, 8)`` RGB images. Basis encoders (NEQR, GQIR, NCQI) must
+``(3, 4, 4)`` and ``(3, 8, 8)`` RGB images. Basis encoders (NEQR, BRQI, GQIR, NCQI) must
 come back within half a grey level; every other encoder must come back exactly.
 
 The product-state encoders (angle, qubit lattice) need 64 qubits for 8x8, too many
@@ -28,6 +28,7 @@ COLOUR = [(3, 4, 4), (3, 8, 8)]
 CASES = {
 	"FRQIEncoder": (enc.FRQIEncoder(), GREY),
 	"NEQREncoder": (enc.NEQREncoder(), GREY),
+	"BRQIEncoder": (enc.BRQIEncoder(), GREY),
 	"GQIREncoder": (enc.GQIREncoder(), GREY),
 	"QUALPIEncoder": (enc.QUALPIEncoder(), GREY),  # (radii, angles) log-polar images
 	"AmplitudeEncoder": (enc.AmplitudeEncoder(), GREY),

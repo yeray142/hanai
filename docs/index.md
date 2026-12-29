@@ -39,7 +39,7 @@ html_theme.sidebar_secondary.remove: true
 :link: guide/encoders
 :link-type: doc
 
-Load classical images into quantum states and decode them back: FRQI, NEQR, GQIR,
+Load classical images into quantum states and decode them back: FRQI, NEQR, BRQI, GQIR,
 Real Ket, qubit lattice, angle and amplitude encoding, with one shared contract.
 :::
 
@@ -55,8 +55,8 @@ PyTorch tensors.
 :link: guide/operations
 :link-type: doc
 
-Flips, transposes and rotations on encoded images, plus quantum Hadamard edge
-detection, all as circuits.
+Geometric transforms, filtering and edge detection on encoded images, plus
+segmentation, pattern search and watermarking on small images.
 :::
 
 :::{grid-item-card} {octicon}`cpu;1.4em` Quantum neural networks

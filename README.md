@@ -15,13 +15,13 @@ classical machine learning together for images: quantum image encoders, quantum 
 operations, and quantum neural network layers that plug into PyTorch models.
 
 It is built on [PennyLane](https://pennylane.ai) and [PyTorch](https://pytorch.org).
-Hanai is in beta (version 0.2.2): the API may still change between minor versions until 1.0. See the
+Hanai is in beta (version 0.3.0): the API may still change between minor versions until 1.0. See the
 [changelog](https://github.com/yeray142/hanai/blob/master/CHANGELOG.md) for what changed and the
 [roadmap](https://yeray142.github.io/hanai/roadmap.html) for what comes next.
 
 ## Features
 
-- **Quantum image encoders** (`hanai.encoders`): FRQI, NEQR, GQIR (any image size),
+- **Quantum image encoders** (`hanai.encoders`): FRQI, NEQR, BRQI (bit planes), GQIR (any image size),
   QUALPI (log-polar), Real Ket, qubit lattice, angle and amplitude encoding, plus MCQI, NCQI and QSMC/QSNC
   for colour images, all behind one `ImageEncoder` interface that can also decode a measurement
   back into an image. FRQI, NEQR and amplitude (QPIE) encoders can also prepare a
@@ -32,6 +32,11 @@ Hanai is in beta (version 0.2.2): the API may still change between minor version
   by any angle and zoom of log-polar (QUALPI) images, intensity inversion, colour-qubit
   shifts and channel swaps, Fourier, Hadamard and Haar/D4 wavelet transforms,
   low-pass and high-pass filtering, [NEQR median denoising and its costs](https://yeray142.github.io/hanai/tutorials/median_denoising.html), and edge detection (QHED, Sobel, Laplacian, and fully quantum NEQR edge detection).
+- **Image analysis and security** (`hanai.operations`): binary erosion and dilation,
+  histogram thresholding, Q-Seg graph-cut segmentation as a QUBO, feature points,
+  swap-test similarity, Grover pattern search, LSB and geometric watermarking, LSB
+  steganography, and scrambling and geometric encryption. The last two are
+  demonstrations, **not secure cryptography**.
 - **Quantum neural networks** (`hanai.qnn`, `hanai.layers`): a `BaseQNN` class for
   building PyTorch-compatible circuits, and a batched `QuanvolutionalLayer`.
 - **Resource counts** (`hanai.resources`): qubits, depth and gate counts of any encoder
@@ -68,7 +73,7 @@ Optional extras, defined in `pyproject.toml`:
 | `lightning`  | `pennylane-lightning` (faster simulator) | `pip install ".[lightning]"`   |
 | `examples`   | `torchvision`, `matplotlib`, for the examples | `pip install ".[examples]"` |
 | `test`       | `pytest`, `pytest-cov`, `pennylane-lightning`, `matplotlib` | `pip install ".[test]"` |
-| `docs`       | `sphinx`, `sphinx-rtd-theme`, `myst-parser` | `pip install ".[docs]"`     |
+| `docs`       | `sphinx`, `pydata-sphinx-theme`, `myst-parser`, `myst-nb` | `pip install ".[docs]"`     |
 | `dev`        | `test`, `docs`, `lightning`, `build`, `twine` | `pip install -e ".[dev]"` |
 
 `pennylane-lightning` must have the same minor version as `pennylane` (for example
@@ -115,23 +120,28 @@ assert np.allclose(restored, image)
 | Encoder            | Wires for N pixels         | Notes                                                             |
 |--------------------|----------------------------|-------------------------------------------------------------------|
 | `FRQIEncoder`      | `1 + ceil(log2 N)`         | Pixel `x` becomes angle `(pi/2) x` on one colour qubit            |
-| `NEQREncoder(q=8)` | `q + ceil(log2 N)`         | Intensity quantised to `q` bits in a basis register (MSB first)   |
+| `NEQREncoder(q)` | `q + ceil(log2 N)`         | Intensity quantised to `q` bits in a basis register (MSB first)   |
+| `BRQIEncoder(q)` | `1 + ceil(log2 q) + ceil(log2 N)` | One bit per (bit plane, position) address: `2n + 4` qubits for an 8-bit `2^n x 2^n` image |
 | `AngleEncoder`     | `N`                        | One qubit per pixel, rotated by `pi x` (`rotation="Y"` or `"X"`)   |
 | `AmplitudeEncoder` | `ceil(log2 N)`             | L2-normalised pixels as amplitudes; pass `norm` to `decode`       |
-| `GQIREncoder(q=8)` | `q + ceil(log2 H) + ceil(log2 W)` | NEQR for any size: separate row and column registers      |
-| `QUALPIEncoder(q=8)` | `q + m + n` (`2^m` radii, `2^n` angles) | NEQR on a log-polar grid: rotation and zoom are shifts |
+| `GQIREncoder(q)` | `q + ceil(log2 H) + ceil(log2 W)` | NEQR for any size: separate row and column registers      |
+| `QUALPIEncoder(q)` | `q + m + n` (`2^m` radii, `2^n` angles) | NEQR on a log-polar grid: rotation and zoom are shifts |
 | `RealKetEncoder`   | `ceil(log2 H) + ceil(log2 W)` | Amplitudes in quadtree order (coarse to fine qubit pairs)      |
 | `QubitLatticeEncoder(copies=1)` | `copies * N`  | One qubit per pixel at angle `(pi/2) x`, depth-1 circuit          |
 | `MCQIEncoder`      | `1 + ceil(log2 C) + ceil(log2 N)` | Colour: one angle per channel, `(C, H, W)` input            |
-| `NCQIEncoder(q=8)` | `C q + ceil(log2 N)`       | Colour: `q` bits per channel, RGB side by side (NEQR for colour)  |
+| `NCQIEncoder(q)` | `C q + ceil(log2 N)`       | Colour: `q` bits per channel, RGB side by side (NEQR for colour)  |
 | `QSMCEncoder`      | `2 + ceil(log2 N)`         | Colour angle plus a coordinate angle per pixel (QSMC & QSNC)      |
+
+`q` is the encoder's `intensity_bits` argument, 8 by default.
 
 Images can have any shape (`(H, W)`, `(C, H, W)`, ...). They are flattened in row-major
 order, and the position register is big-endian, so for a square image the first half of
 the position wires holds the row and the second half the column. Each encoder also has
-a functional shortcut: `frqi_embedding`, `neqr_embedding`, `angle_embedding`,
-`amplitude_embedding`, `gqir_embedding`, `real_ket_embedding`,
-`qubit_lattice_embedding`. Encoders take one unbatched image.
+a functional shortcut: `frqi_embedding`, `neqr_embedding`, `brqi_embedding`,
+`angle_embedding`, `amplitude_embedding`, `gqir_embedding`, `qualpi_embedding`,
+`real_ket_embedding`, `qubit_lattice_embedding`, `mcqi_embedding`, `ncqi_embedding` and
+`qsmc_embedding`. Encoders take one image at a time; those with `supports_batching` also
+take a stack of images with `batched=True`.
 
 ### Image operations
 
@@ -192,6 +202,42 @@ from hanai.operations import neqr_edge_detection
 img = np.array([[0.0, 0.0, 1.0, 1.0]] * 2)
 edges = neqr_edge_detection(img, threshold=0.5, intensity_bits=2)  # True at column 1
 ```
+
+### Image analysis and security
+
+These functions take an image array, simulate the circuit exactly and return the result,
+so keep the images small:
+
+```python
+from hanai.operations import (
+    grover_pattern_search, lsb_watermark_embed, lsb_watermark_extract, neqr_threshold,
+)
+
+cover = np.random.default_rng(0).random((4, 4))
+mask = neqr_threshold(cover, 0.5, intensity_bits=4)          # True where bright
+
+mark = np.eye(4, dtype=int)
+marked = lsb_watermark_embed(cover, mark)                    # one hidden bit per pixel
+assert np.array_equal(lsb_watermark_extract(marked), mark)   # no original image needed
+
+scene = np.zeros((4, 4), dtype=int)
+scene[1:3, 2:4] = 1
+assert grover_pattern_search(scene, np.ones((2, 2), dtype=int)) == [(1, 2)]  # (row, column)
+```
+
+| Family | Functions |
+|--------|-----------|
+| Morphology | `neqr_erosion`, `neqr_dilation`, and the gates `binary_erode`, `binary_dilate` |
+| Segmentation | `neqr_threshold`, `histogram_segmentation`, `qseg_segmentation`, `qseg_qubo`, `simulated_annealing` |
+| Features and matching | `neqr_feature_points`, `swap_test`, `image_similarity`, `grover_pattern_search` |
+| Watermarking | `lsb_watermark_embed`, `lsb_watermark_extract`, `geometric_watermark_embed`, `geometric_watermark_extract` |
+| Steganography | `lsb_stego_embed`, `lsb_stego_extract` |
+| Scrambling and geometric encryption | `scramble`, `unscramble`, `geometric_encrypt`, `geometric_decrypt` |
+
+Q-Seg is solved locally by simulated annealing unless you pick the optional D-Wave solver.
+Scrambling and geometric encryption only move pixels around: they are demonstrations and
+are **not cryptographically secure**. The [operations guide](https://yeray142.github.io/hanai/guide/operations.html) explains
+each method and cites the papers.
 
 ### Quantum neural networks
 
@@ -271,7 +317,7 @@ make html        # output in docs/_build/html
 ## Continuous integration
 
 - `tests.yml` runs `pytest` with coverage on Python 3.11 and 3.13 for every push to
-  `master` and `dev` and for every pull request. The coverage table goes to the job
+  `master` and the `release/*` branches and for every pull request. The coverage table goes to the job
   summary, and the run fails below 90%.
 - `docs.yml` builds the Sphinx docs with warnings as errors on every push and pull
   request, and deploys them to the `gh-pages` branch on pushes to `master`.
@@ -285,7 +331,8 @@ make html        # output in docs/_build/html
 ```
 hanai/
 ├── encoders/     grey-scale and colour encoders (ImageEncoder interface), state_to_image
-├── operations/   geometric, colour, Fourier/wavelet transforms, filters, edge detection
+├── operations/   geometric, colour, Fourier/wavelet transforms, filters, edge detection,
+│                 morphology, segmentation, matching, watermarking, scrambling
 ├── qnn/          BaseQNN
 ├── layers/       QuanvolutionalLayer
 └── resources/    qubit, depth and gate counts
@@ -303,8 +350,8 @@ Each version has one theme (full plan in the
 |---------|-------|
 | 0.0.2 | Tidy the alpha: public API, docs, changelog, TestPyPI, coverage |
 | 0.1 | More image representations (MCQI, NCQI, GQIR, Real Ket, ...), colour and batches, resource counts; first PyPI release |
-| 0.2 (this release) | Quantum image processing, including transforms, edge detection and median denoising |
-| 0.3 | Image analysis and security: morphology, segmentation, matching, watermarking |
+| 0.2 | Quantum image processing, including transforms, edge detection and median denoising |
+| 0.3 (this release) | Image analysis and security: BRQI encoder, morphology, segmentation, feature points, matching, watermarking, steganography, scrambling |
 | 0.4 | Quantum neural layers: QCNN, QCCNN, re-uploading, tensor-network classifiers |
 | 0.5 | Qiskit export, IBM hardware, noise models and error mitigation |
 | 0.6 | Quantum GANs, autoencoders, attention, quantum kernels |
@@ -317,9 +364,20 @@ v0.5.
 
 ## Contributing
 
-Contributions are welcome. Fork the repository, branch off `dev`, and open a pull request
-into `dev`. Please add tests, make sure `pytest --cov` passes, and add a line under
-**Unreleased** in [CHANGELOG.md](https://github.com/yeray142/hanai/blob/master/CHANGELOG.md).
+Contributions are welcome. Fork the repository and work on a short-lived branch named
+after the change:
+
+| Branch | Use it for | Start from, and open the pull request into |
+|--------|------------|--------------------------------------------|
+| `feature/<feature_name>` | New functionality | the open `release/vX.Y` branch |
+| `hotfix/<hotfix_name>` | Fixes to the released version | `master` |
+
+Other changes follow the same pattern, such as `docs/<topic>`. If no `release/vX.Y`
+branch is open, start from `master`. Please add tests, make sure `pytest --cov` passes,
+and add a line under **Unreleased** in
+[CHANGELOG.md](https://github.com/yeray142/hanai/blob/master/CHANGELOG.md). See the
+[release process](https://yeray142.github.io/hanai/releasing.html) for how branches
+become releases.
 
 ## License
 
