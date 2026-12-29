@@ -11,6 +11,8 @@ tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
 Beta v0.3, "image analysis and security": a bit-plane encoder and eight new groups of
 operations. No breaking changes. The array-in, array-out functions simulate their
 circuits exactly, so they suit small images.
@@ -326,7 +328,8 @@ First alpha on `dev`. Covers the original 2025 work and pull requests #4 to #8.
 - `pyproject.toml` packaging (Python 3.11+, PennyLane 0.43+, PyTorch 2.8+), pytest CI
   on Python 3.11 and 3.13, Sphinx docs, README and logo.
 
-[Unreleased]: https://github.com/yeray142/hanai/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/yeray142/hanai/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/yeray142/hanai/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/yeray142/hanai/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/yeray142/hanai/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/yeray142/hanai/compare/v0.1.1...v0.2.0

@@ -121,7 +121,7 @@ The NEQR circuit can follow once hardware-sized tests make sense (v0.5).
 ## Beta v0.3: image analysis and security
 
 **Status:** pending release. Every deliverable below is built on `release/v0.3`
-(`0.3.0.dev0`) and becomes **Done** when 0.3.0 ships.
+(`0.3.0`) and becomes **Done** when 0.3.0 ships.
 
 | Category      | Deliverable | Based on | Status |
 |---------------|-------------|----------|--------|
