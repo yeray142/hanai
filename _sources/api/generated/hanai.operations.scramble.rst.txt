@@ -1,0 +1,6 @@
+﻿scramble
+========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: scramble

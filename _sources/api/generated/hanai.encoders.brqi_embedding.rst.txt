@@ -1,0 +1,6 @@
+﻿brqi\_embedding
+===============
+
+.. currentmodule:: hanai.encoders
+
+.. autofunction:: brqi_embedding

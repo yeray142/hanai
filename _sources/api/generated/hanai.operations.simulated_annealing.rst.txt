@@ -1,0 +1,6 @@
+﻿simulated\_annealing
+====================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: simulated_annealing

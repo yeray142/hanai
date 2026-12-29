@@ -1,0 +1,6 @@
+﻿geometric\_watermark\_embed
+===========================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: geometric_watermark_embed

@@ -1,0 +1,6 @@
+﻿swap\_test
+==========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: swap_test

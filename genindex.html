@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; Hanai 0.2.2</title>
+    <title>Index &#8212; Hanai 0.3.0</title>
   
   
   
@@ -24,9 +24,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -34,13 +34,13 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7d4c4cad" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="_static/documentation_options.js?v=000c92bf"></script>
+    <script src="_static/documentation_options.js?v=e259d695"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.2" />
+  <meta name="docsearch:version" content="0.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -77,7 +77,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="search.html"
@@ -92,7 +93,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -190,10 +191,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -246,10 +247,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -422,6 +423,7 @@
  | <a href="#R"><strong>R</strong></a>
  | <a href="#S"><strong>S</strong></a>
  | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
  | <a href="#W"><strong>W</strong></a>
  
 </div>
@@ -432,6 +434,8 @@
 
       <ul>
         <li><a href="api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.__call__">(AngleEncoder method)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder.__call__">(BRQIEncoder method)</a>
 </li>
         <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.__call__">(FRQIEncoder method)</a>
 </li>
@@ -490,6 +494,16 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.qnn.BaseQNN.html#hanai.qnn.BaseQNN">BaseQNN (class in hanai.qnn)</a>
 </li>
+      <li><a href="api/generated/hanai.operations.binary_dilate.html#hanai.operations.binary_dilate">binary_dilate() (in module hanai.operations)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/hanai.operations.binary_erode.html#hanai.operations.binary_erode">binary_erode() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.encoders.brqi_embedding.html#hanai.encoders.brqi_embedding">brqi_embedding() (in module hanai.encoders)</a>
+</li>
+      <li><a href="api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder">BRQIEncoder (class in hanai.encoders)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -541,6 +555,8 @@
       <ul>
         <li><a href="api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.decode">(AngleEncoder method)</a>
 </li>
+        <li><a href="api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder.decode">(BRQIEncoder method)</a>
+</li>
         <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.decode">(FRQIEncoder method)</a>
 </li>
         <li><a href="api/generated/hanai.encoders.GQIREncoder.html#hanai.encoders.GQIREncoder.decode">(GQIREncoder method)</a>
@@ -566,6 +582,8 @@
 
       <ul>
         <li><a href="api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.decode_batch">(AngleEncoder method)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder.decode_batch">(BRQIEncoder method)</a>
 </li>
         <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.decode_batch">(FRQIEncoder method)</a>
 </li>
@@ -605,6 +623,8 @@
       <ul>
         <li><a href="api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.differentiable">(AngleEncoder attribute)</a>
 </li>
+        <li><a href="api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder.differentiable">(BRQIEncoder attribute)</a>
+</li>
         <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.differentiable">(FRQIEncoder attribute)</a>
 </li>
         <li><a href="api/generated/hanai.encoders.GQIREncoder.html#hanai.encoders.GQIREncoder.differentiable">(GQIREncoder attribute)</a>
@@ -636,6 +656,8 @@
 
       <ul>
         <li><a href="api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.encode">(AngleEncoder method)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder.encode">(BRQIEncoder method)</a>
 </li>
         <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.encode">(FRQIEncoder method)</a>
 </li>
@@ -710,11 +732,21 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.resources.ResourceCount.html#hanai.resources.ResourceCount.gate_counts">gate_counts (ResourceCount attribute)</a>
 </li>
+      <li><a href="api/generated/hanai.operations.geometric_decrypt.html#hanai.operations.geometric_decrypt">geometric_decrypt() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.geometric_encrypt.html#hanai.operations.geometric_encrypt">geometric_encrypt() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.geometric_watermark_embed.html#hanai.operations.geometric_watermark_embed">geometric_watermark_embed() (in module hanai.operations)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/hanai.operations.geometric_watermark_extract.html#hanai.operations.geometric_watermark_extract">geometric_watermark_extract() (in module hanai.operations)</a>
+</li>
       <li><a href="api/generated/hanai.encoders.gqir_embedding.html#hanai.encoders.gqir_embedding">gqir_embedding() (in module hanai.encoders)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.GQIREncoder.html#hanai.encoders.GQIREncoder">GQIREncoder (class in hanai.encoders)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.grover_pattern_search.html#hanai.operations.grover_pattern_search">grover_pattern_search() (in module hanai.operations)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -740,8 +772,6 @@
         <li><a href="api/layers.html#module-hanai.layers">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     hanai.operations
 
@@ -749,6 +779,8 @@
         <li><a href="api/operations.html#module-hanai.operations">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     hanai.qnn
 
@@ -765,6 +797,8 @@
       </ul></li>
       <li><a href="api/generated/hanai.operations.high_pass.html#hanai.operations.high_pass">high_pass() (in module hanai.operations)</a>
 </li>
+      <li><a href="api/generated/hanai.operations.histogram_segmentation.html#hanai.operations.histogram_segmentation">histogram_segmentation() (in module hanai.operations)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -772,6 +806,8 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.operations.image_qft.html#hanai.operations.image_qft">image_qft() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.image_similarity.html#hanai.operations.image_similarity">image_similarity() (in module hanai.operations)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -797,8 +833,6 @@
 </li>
       <li><a href="api/generated/hanai.encoders.log_polar_to_cartesian.html#hanai.encoders.log_polar_to_cartesian">log_polar_to_cartesian() (in module hanai.encoders)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.operations.low_pass.html#hanai.operations.low_pass">low_pass() (in module hanai.operations)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder.low_rank">low_rank() (AmplitudeEncoder method)</a>
@@ -809,11 +843,21 @@
         <li><a href="api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder.low_rank">(NEQREncoder method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.encoders.low_rank_approximation.html#hanai.encoders.low_rank_approximation">low_rank_approximation() (in module hanai.encoders)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.low_rank_state_preparation.html#hanai.encoders.low_rank_state_preparation">low_rank_state_preparation() (in module hanai.encoders)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation">LowRankApproximation (class in hanai.encoders)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.lsb_stego_embed.html#hanai.operations.lsb_stego_embed">lsb_stego_embed() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.lsb_stego_extract.html#hanai.operations.lsb_stego_extract">lsb_stego_extract() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.lsb_watermark_embed.html#hanai.operations.lsb_watermark_embed">lsb_watermark_embed() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.lsb_watermark_extract.html#hanai.operations.lsb_watermark_extract">lsb_watermark_extract() (in module hanai.operations)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -831,6 +875,8 @@
 
       <ul>
         <li><a href="api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.measure">(AngleEncoder method)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder.measure">(BRQIEncoder method)</a>
 </li>
         <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.measure">(FRQIEncoder method)</a>
 </li>
@@ -890,6 +936,8 @@
 </li>
       <li><a href="api/generated/hanai.encoders.NCQIEncoder.html#hanai.encoders.NCQIEncoder">NCQIEncoder (class in hanai.encoders)</a>
 </li>
+      <li><a href="api/generated/hanai.operations.neqr_dilation.html#hanai.operations.neqr_dilation">neqr_dilation() (in module hanai.operations)</a>
+</li>
       <li><a href="api/generated/hanai.operations.neqr_edge_detection.html#hanai.operations.neqr_edge_detection">neqr_edge_detection() (in module hanai.operations)</a>
 </li>
       <li><a href="api/generated/hanai.operations.neqr_edge_detector.html#hanai.operations.neqr_edge_detector">neqr_edge_detector() (in module hanai.operations)</a>
@@ -898,9 +946,15 @@
 </li>
       <li><a href="api/generated/hanai.encoders.neqr_embedding.html#hanai.encoders.neqr_embedding">neqr_embedding() (in module hanai.encoders)</a>
 </li>
+      <li><a href="api/generated/hanai.operations.neqr_erosion.html#hanai.operations.neqr_erosion">neqr_erosion() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.neqr_feature_points.html#hanai.operations.neqr_feature_points">neqr_feature_points() (in module hanai.operations)</a>
+</li>
       <li><a href="api/generated/hanai.operations.neqr_median_filter.html#hanai.operations.neqr_median_filter">neqr_median_filter() (in module hanai.operations)</a>
 </li>
       <li><a href="api/generated/hanai.operations.neqr_position_registers.html#hanai.operations.neqr_position_registers">neqr_position_registers() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.neqr_threshold.html#hanai.operations.neqr_threshold">neqr_threshold() (in module hanai.operations)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder">NEQREncoder (class in hanai.encoders)</a>
 </li>
@@ -908,18 +962,20 @@
 </li>
       <li><a href="api/generated/hanai.resources.ResourceCount.html#hanai.resources.ResourceCount.num_gates">num_gates (ResourceCount attribute)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.resources.MedianCost.html#hanai.resources.MedianCost.num_wires">num_wires (MedianCost attribute)</a>
 
       <ul>
         <li><a href="api/generated/hanai.resources.ResourceCount.html#hanai.resources.ResourceCount.num_wires">(ResourceCount attribute)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.encoders.AmplitudeEncoder.html#hanai.encoders.AmplitudeEncoder.num_wires">num_wires() (AmplitudeEncoder method)</a>
 
       <ul>
         <li><a href="api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.num_wires">(AngleEncoder method)</a>
+</li>
+        <li><a href="api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder.num_wires">(BRQIEncoder method)</a>
 </li>
         <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.num_wires">(FRQIEncoder method)</a>
 </li>
@@ -964,6 +1020,10 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api/generated/hanai.operations.qhed.html#hanai.operations.qhed">qhed() (in module hanai.operations)</a>
 </li>
+      <li><a href="api/generated/hanai.operations.qseg_qubo.html#hanai.operations.qseg_qubo">qseg_qubo() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.qseg_segmentation.html#hanai.operations.qseg_segmentation">qseg_segmentation() (in module hanai.operations)</a>
+</li>
       <li><a href="api/generated/hanai.encoders.qsmc_embedding.html#hanai.encoders.qsmc_embedding">qsmc_embedding() (in module hanai.encoders)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.QSMCEncoder.html#hanai.encoders.QSMCEncoder">QSMCEncoder (class in hanai.encoders)</a>
@@ -972,10 +1032,10 @@
 </li>
       <li><a href="api/generated/hanai.encoders.qualpi_embedding.html#hanai.encoders.qualpi_embedding">qualpi_embedding() (in module hanai.encoders)</a>
 </li>
-      <li><a href="api/generated/hanai.operations.qualpi_rotate.html#hanai.operations.qualpi_rotate">qualpi_rotate() (in module hanai.operations)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/hanai.operations.qualpi_rotate.html#hanai.operations.qualpi_rotate">qualpi_rotate() (in module hanai.operations)</a>
+</li>
       <li><a href="api/generated/hanai.operations.qualpi_scale.html#hanai.operations.qualpi_scale">qualpi_scale() (in module hanai.operations)</a>
 </li>
       <li><a href="api/generated/hanai.encoders.QUALPIEncoder.html#hanai.encoders.QUALPIEncoder">QUALPIEncoder (class in hanai.encoders)</a>
@@ -1048,7 +1108,11 @@
 </li>
       <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.schmidt_rank">schmidt_rank (LowRankApproximation attribute)</a>
 </li>
+      <li><a href="api/generated/hanai.operations.scramble.html#hanai.operations.scramble">scramble() (in module hanai.operations)</a>
+</li>
       <li><a href="api/generated/hanai.resources.MedianCost.html#hanai.resources.MedianCost.shots">shots (MedianCost attribute)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.simulated_annealing.html#hanai.operations.simulated_annealing">simulated_annealing() (in module hanai.operations)</a>
 </li>
       <li><a href="api/generated/hanai.resources.solver_costs.html#hanai.resources.solver_costs">solver_costs() (in module hanai.resources)</a>
 </li>
@@ -1073,6 +1137,8 @@
       <ul>
         <li><a href="api/generated/hanai.encoders.AngleEncoder.html#hanai.encoders.AngleEncoder.supports_batching">(AngleEncoder attribute)</a>
 </li>
+        <li><a href="api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder.supports_batching">(BRQIEncoder attribute)</a>
+</li>
         <li><a href="api/generated/hanai.encoders.FRQIEncoder.html#hanai.encoders.FRQIEncoder.supports_batching">(FRQIEncoder attribute)</a>
 </li>
         <li><a href="api/generated/hanai.encoders.GQIREncoder.html#hanai.encoders.GQIREncoder.supports_batching">(GQIREncoder attribute)</a>
@@ -1095,6 +1161,8 @@
 </li>
       </ul></li>
       <li><a href="api/generated/hanai.operations.swap_channels.html#hanai.operations.swap_channels">swap_channels() (in module hanai.operations)</a>
+</li>
+      <li><a href="api/generated/hanai.operations.swap_test.html#hanai.operations.swap_test">swap_test() (in module hanai.operations)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1125,6 +1193,14 @@
       <li><a href="api/generated/hanai.encoders.LowRankApproximation.html#hanai.encoders.LowRankApproximation.truncation_error">truncation_error (LowRankApproximation attribute)</a>
 </li>
       <li><a href="api/generated/hanai.resources.ResourceCount.html#hanai.resources.ResourceCount.two_qubit_gates">two_qubit_gates (ResourceCount attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api/generated/hanai.operations.unscramble.html#hanai.operations.unscramble">unscramble() (in module hanai.operations)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1173,9 +1249,9 @@
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1208,7 +1284,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

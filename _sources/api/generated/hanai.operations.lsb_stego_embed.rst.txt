@@ -1,0 +1,6 @@
+﻿lsb\_stego\_embed
+=================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: lsb_stego_embed

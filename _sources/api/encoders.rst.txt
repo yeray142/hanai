@@ -40,6 +40,9 @@ Encoders for single-channel images of any shape (``(H, W)``, ``(N,)``, ...).
    * - :class:`NEQREncoder`
      - :math:`q + \lceil\log_2 N\rceil`
      - :math:`q` bits, in a basis state
+   * - :class:`BRQIEncoder`
+     - :math:`1 + \lceil\log_2 q\rceil + \lceil\log_2 N\rceil`
+     - :math:`q` bits, one per bit-plane address
    * - :class:`GQIREncoder`
      - :math:`q + \lceil\log_2 H\rceil + \lceil\log_2 W\rceil`
      - :math:`q` bits, with one register per axis
@@ -66,6 +69,7 @@ Encoders for single-channel images of any shape (``(H, W)``, ``(N,)``, ...).
 
    FRQIEncoder
    NEQREncoder
+   BRQIEncoder
    GQIREncoder
    QUALPIEncoder
    RealKetEncoder
@@ -100,6 +104,7 @@ inside a QNode when you do not need :meth:`~ImageEncoder.decode`.
 
    frqi_embedding
    neqr_embedding
+   brqi_embedding
    gqir_embedding
    qualpi_embedding
    real_ket_embedding

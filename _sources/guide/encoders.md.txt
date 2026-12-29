@@ -39,6 +39,7 @@ For an image of `N` pixels:
 |----------------------|--------------------|--------------------------------------------|----------------|-------|
 | `FRQIEncoder`        | `1 + ceil(log2 N)` | angle `(pi/2) x` on one colour qubit       | yes | Le, Dong, Hirota, 2011 |
 | `NEQREncoder(q)`     | `q + ceil(log2 N)` | `q`-bit basis string, MSB first            | no  | Zhang, Lu, Gao, Wang, 2013 |
+| `BRQIEncoder(q)`     | `1 + ceil(log2 q) + ceil(log2 N)` | one bit per (bit plane, position) address | no | [Li et al., 2018](https://doi.org/10.1109/ACCESS.2018.2871691) |
 | `AngleEncoder`       | `N`                | rotation `pi x` on its own qubit           | yes | standard QML feature map |
 | `AmplitudeEncoder`   | `ceil(log2 N)`     | amplitude `x / ||x||`                      | yes | QPIE, Yao et al., 2017 |
 | `GQIREncoder(q)`     | `q + ceil(log2 H) + ceil(log2 W)` | `q`-bit basis string at its true `(y, x)` | no | Jiang, Abd-El-Atty, Wang, 2015 |
@@ -49,6 +50,7 @@ For an image of `N` pixels:
 Rules of thumb: amplitude encoding uses the fewest qubits but loses the overall
 brightness (pass `norm` to `decode`); FRQI adds one qubit and keeps each pixel's value
 independent; NEQR is exact and suits algorithms that compare or copy pixel values;
+BRQI holds the same bits as NEQR in fewer qubits, with a deeper loading circuit;
 angle encoding needs a qubit per pixel, so use it for patches or pooled features, as
 {class}`~hanai.layers.QuanvolutionalLayer` does. GQIR is NEQR for images whose sides
 are not powers of two, and QUALPI is GQIR on a log-polar resampling of the image, where
@@ -58,7 +60,7 @@ circuit of all (depth 1) when you can afford a qubit per pixel.
 
 State preparation is the expensive part of most quantum image algorithms: these
 reference circuits use one multi-controlled gate per pixel (FRQI) or per set bit
-(NEQR), so circuit depth grows with the number of pixels. {doc}`resources` measures
+(NEQR and BRQI), so circuit depth grows with the number of pixels. {doc}`resources` measures
 that cost and compares every encoder on 4x4 and 8x8 images, and
 {ref}`low-rank-encoders` trades a little accuracy for much shallower FRQI, NEQR and
 amplitude circuits.
@@ -119,6 +121,43 @@ def circuit(img):
 
 assert np.allclose(encoder.decode(circuit(image), image.shape), image)
 ```
+
+## BRQI (bit planes)
+
+```{math}
+|I\rangle = \frac{1}{\sqrt{2^{p+n}}} \sum_{l}\sum_{k} |b_{lk}\rangle|l\rangle|k\rangle,
+\qquad p = \lceil\log_2 q\rceil
+```
+
+BRQI ([Li, Chen, Xia, Liang and Zhou, 2018](https://doi.org/10.1109/ACCESS.2018.2871691))
+splits the image into its `q` bit planes and stores the bit `b_lk` of plane `l` at
+position `k` on a single value qubit. An 8-bit `2^n x 2^n` image takes `2n + 4` qubits:
+one value, three plane and `2n` position qubits. NEQR takes `2n + 8`.
+
+Wire layout: `wires[0]` is the value qubit, the next `ceil(log2 q)` wires select the
+plane (plane 0 is the most significant bit), and the rest is the position register.
+Grey levels are rounded as in NEQR.
+
+```python
+from hanai.encoders import BRQIEncoder
+
+image = np.array([[0.0, 1/3], [2/3, 1.0]])
+encoder = BRQIEncoder(intensity_bits=2)
+wires = range(encoder.num_wires(image.shape))       # 1 value + 1 plane + 2 position
+
+@qml.qnode(qml.device("default.qubit"))
+def circuit(img):
+    encoder(img, wires)
+    return encoder.measure(wires)
+
+assert np.allclose(encoder.decode(circuit(image), image.shape), image)
+assert BRQIEncoder(8).num_wires((8, 8)) == 10       # 2n + 4 with n = 3
+```
+
+The saving in qubits is paid for elsewhere. Each shot returns one bit of one pixel, so
+a full readout must see `q` times as many addresses as NEQR, and a bit that was never
+observed decodes as 0. Loading is also deeper, because every gate is controlled on the
+plane as well as the position: {doc}`resources` lists both encoders side by side.
 
 ## Angle encoding
 
@@ -362,9 +401,9 @@ assert restored.shape == (8, 4, 4) and np.allclose(restored, images)
 per image is split, as for the norms of an amplitude encoding:
 `decode_batch(result, shape, norm=np.linalg.norm(images.reshape(8, -1), axis=1))`.
 
-| Batches (`supports_batching`)                                     | One image at a time |
-|-------------------------------------------------------------------|---------------------|
-| FRQI, MCQI, QSMC/QSNC, amplitude, Real Ket, angle, qubit lattice  | NEQR, GQIR, NCQI    |
+| Batches (`supports_batching`)                                     | One image at a time    |
+|-------------------------------------------------------------------|------------------------|
+| FRQI, MCQI, QSMC/QSNC, amplitude, Real Ket, angle, qubit lattice  | NEQR, BRQI, GQIR, NCQI |
 
 The basis encodings place one multi-controlled gate per set bit, so their circuits
 differ from image to image and `batched=True` raises `NotImplementedError`: loop over

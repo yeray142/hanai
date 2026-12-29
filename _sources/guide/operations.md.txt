@@ -3,6 +3,11 @@
 {mod}`hanai.operations` holds quantum image processing that involves no learning:
 circuits that act on an image already loaded by an encoder.
 
+The analysis and security functions, from [morphology](#binary-morphology) onwards, work
+one level higher: most take an image array, build and simulate the circuit, and return
+an array. They read exact probabilities from a simulator, so keep the images small. They
+show how the algorithms work and make no claim of a speed-up over classical code.
+
 ## Finding the row and column registers
 
 Operations take the wires they act on, so first split the encoder's wires into the row
@@ -431,3 +436,250 @@ leading bits, breaks ties with the low bits and swaps on a strict inversion.
 The four clean work wires hold a reusable scratch bit and three swap flags.
 Keep the flags until you reverse the computation. See the
 {doc}`worked example </tutorials/median_denoising>` for a superposition test.
+
+## Binary morphology
+
+{func}`~hanai.operations.neqr_erosion` keeps a pixel when its whole neighbourhood is set,
+and {func}`~hanai.operations.neqr_dilation` sets it when any neighbour is. Shifted copies
+of the binary image are loaded at a shared address, and one reversible AND or OR writes
+the result, adapted from [Yuan et al. (2015)](https://doi.org/10.1007/s11128-014-0862-3).
+
+```python
+import numpy as np
+from hanai.operations import neqr_dilation, neqr_erosion
+
+image = np.zeros((5, 5), dtype=int)
+image[1:4, 1:4] = 1  # a 3x3 square
+
+eroded = neqr_erosion(image)    # default: five-pixel cross
+dilated = neqr_dilation(image)
+assert np.argwhere(eroded).tolist() == [[2, 2]]  # only the centre survives
+assert dilated.sum() == 21                       # everything but the four corners
+```
+
+- Borders wrap around on both axes. Pad the image with zeros if you do not want that.
+- `structure` takes any binary footprint with odd sides. Above nine active cells, the
+  footprint is split into groups whose results are combined classically.
+- {func}`~hanai.operations.binary_erode` and {func}`~hanai.operations.binary_dilate` are
+  the gates for one neighbourhood, to use in your own circuit.
+
+## Thresholding and histogram segmentation
+
+{func}`~hanai.operations.neqr_threshold` marks the pixels at or above a threshold with
+{func}`~hanai.operations.quantum_partition` on the intensity register.
+{func}`~hanai.operations.histogram_segmentation` measures the grey-level histogram of the
+NEQR state, picks the split classically with Otsu's method, and applies the same circuit.
+It is inspired by [Caraiman and Manta (2014)](https://doi.org/10.1016/j.tcs.2013.08.005).
+
+```python
+from hanai.operations import histogram_segmentation, neqr_threshold
+
+image = np.array([[0.1, 0.2, 0.8], [0.1, 0.9, 0.8]])
+mask = neqr_threshold(image, 0.5, intensity_bits=4)
+labels = histogram_segmentation(image, intensity_bits=4)  # threshold found for you
+assert np.array_equal(labels, mask)
+
+three = histogram_segmentation(image, thresholds=[0.15, 0.85], intensity_bits=4)
+assert three.tolist() == [[0, 1, 1], [0, 2, 1]]
+```
+
+Pixels are rounded to `2^q` grey levels before the comparison, and a pixel equal to a
+threshold goes to the upper class. A constant image gets label 0 everywhere.
+
+## Q-Seg: segmentation as a graph cut
+
+Q-Seg ([Venkatesh, Macaluso, Nuske, Klusch and Dengel, 2024](https://doi.org/10.1109/MCG.2024.3455012),
+[arXiv:2311.12912](https://arxiv.org/abs/2311.12912)) treats pixels as nodes of a grid and
+looks for the cheapest cut. Neighbours that look alike get a positive weight and
+neighbours that differ a negative one, so the binary labels `x` that minimise
+
+```{math}
+E(x) = \sum_{(i,j)} w_{ij}\,(x_i - x_j)^2 = x^T Q\, x
+```
+
+separate the image where it changes. This is a QUBO (quadratic unconstrained binary
+optimisation), the form a quantum annealer accepts.
+
+```python
+from hanai.operations import qseg_qubo, qseg_segmentation
+
+image = np.array([[0.1, 0.1, 0.9, 0.9]] * 3)
+mask = qseg_segmentation(image)
+assert np.all(mask[:, :2] == mask[0, 0]) and np.all(mask[:, 2:] != mask[0, 0])
+
+Q, x = qseg_qubo(image), mask.ravel().astype(int)
+assert np.isclose(x @ Q @ x, (1 - x) @ Q @ (1 - x))  # swapping the labels costs nothing
+```
+
+- The two labels are interchangeable: compare masks up to a swap.
+- The default solver is {func}`~hanai.operations.simulated_annealing`, a classical NumPy
+  heuristic. It is reproducible with `seed`, but does not guarantee the optimum.
+- `solver="dwave"` sends the problem to a D-Wave machine. It needs the separate
+  `dwave-system` package and a configured account, and **running it may cost money**.
+- `Q` is a dense `N x N` matrix for `N` pixels, so memory grows quadratically.
+
+## Feature points
+
+{func}`~hanai.operations.neqr_feature_points` finds pixels that are strictly brighter or
+strictly darker than all their neighbours by at least `threshold`. Each difference comes
+from an exact NEQR subtraction circuit, and the signs are combined classically. The idea
+of local features on NEQR images follows
+[Zhang et al. (2015)](https://doi.org/10.1007/s11128-014-0842-7); the strict-extremum rule
+is Hanai's own.
+
+```python
+from hanai.operations import neqr_feature_points
+
+image = np.full((5, 5), 0.5)
+image[1, 1], image[3, 3] = 1.0, 0.0  # one peak and one pit
+points = neqr_feature_points(image, threshold=0.3, wrap=False)
+assert np.argwhere(points).tolist() == [[1, 1], [3, 3]]
+```
+
+Use `connectivity=8` to include diagonal neighbours. With `wrap=False` the outermost rows
+and columns are never marked.
+
+## Comparing images with the swap test
+
+{func}`~hanai.operations.swap_test` compares two registers with one ancilla
+([Buhrman, Cleve, Watrous and de Wolf, 2001](https://doi.org/10.1103/PhysRevLett.87.167902)).
+For independent pure states, `<Z>` on the ancilla is the squared overlap.
+
+```python
+import pennylane as qml
+from hanai.operations import image_similarity, swap_test
+
+@qml.qnode(qml.device("default.qubit", wires=3))
+def overlap():
+    qml.Hadamard(0)                   # |+> against |0>
+    swap_test([0], [1], ancilla=2)
+    return qml.expval(qml.Z(2))
+
+assert np.isclose(overlap(), 0.5)
+
+a = np.array([[0.0, 1.0], [1.0, 0.0]])
+b = np.array([[0.0, 0.0], [1.0, 0.0]])
+assert image_similarity(a, b) == 0.75  # three of four pixels match
+```
+
+{func}`~hanai.operations.image_similarity` runs the test at every address of two NEQR
+images at once and returns the fraction of pixels with the same grey level. A tiny change
+in brightness therefore counts as a full mismatch. Comparing images in parallel was
+proposed by [Yan et al. (2013)](https://doi.org/10.1504/IJICA.2013.062955), whose circuit
+uses a single controlled Hadamard gate, not a swap test.
+
+## Finding a pattern with Grover search
+
+{func}`~hanai.operations.grover_pattern_search` returns every position where a small
+binary pattern matches exactly. A reversible counter adds up the disagreeing pixels, and
+Grover's algorithm ([Grover, 1997](https://doi.org/10.1103/PhysRevLett.79.325)) amplifies
+the positions where the count is zero.
+
+```python
+from hanai.operations import grover_pattern_search
+
+image = np.zeros((4, 4), dtype=int)
+image[1:3, 2:4] = 1
+assert grover_pattern_search(image, np.ones((2, 2), dtype=int)) == [(1, 2)]
+assert grover_pattern_search(image, np.eye(3, dtype=int)) == []
+```
+
+- Coordinates are the `(row, column)` of the pattern's top-left corner. `wrap=True` also
+  finds matches that continue across a border.
+- The number of Grover rounds depends on the number of matches. The function first counts
+  them exactly from simulator probabilities, which a real device could not do.
+- The approach adapts [Jiang, Dang and Wang (2016)](https://doi.org/10.1007/s11128-016-1364-2)
+  and its [improved version by Dang et al. (2017)](https://doi.org/10.1007/s11128-017-1723-7).
+  [Schützhold (2003)](https://doi.org/10.1103/PhysRevA.67.062311) is an earlier,
+  different route to quantum pattern recognition, based on the quantum Fourier transform.
+
+## Watermarking
+
+Both methods are **blind**: you read the mark without the original image. On a lossless
+copy they recover it exactly.
+
+{func}`~hanai.operations.lsb_watermark_embed` hides one bit per pixel. It loads the cover
+and the mark at a shared address and exchanges the least significant bit of each pixel
+with a `SWAP`, adapted from
+[Heidari and Naseri (2016)](https://doi.org/10.1007/s10773-016-3046-3).
+
+```python
+from hanai.operations import lsb_watermark_embed, lsb_watermark_extract
+
+rng = np.random.default_rng(0)
+cover = rng.random((4, 4))
+mark = rng.integers(0, 2, (4, 4))
+
+marked, old_bits = lsb_watermark_embed(cover, mark, return_lsb=True)
+assert np.array_equal(lsb_watermark_extract(marked), mark)
+
+restored = lsb_watermark_embed(marked, old_bits)   # put the old bits back
+assert np.allclose(restored, np.round(cover * 255) / 255)
+```
+
+{func}`~hanai.operations.geometric_watermark_embed` hides one bit per block by mirroring
+blocks, inspired by the restricted geometric transformations of
+[Iliyasu, Le, Dong and Hirota (2012)](https://doi.org/10.1016/j.ins.2011.09.028). Pixel
+values stay the same and only their positions change.
+
+```python
+from hanai.operations import geometric_watermark_embed, geometric_watermark_extract
+
+bits = np.array([[1, 0], [0, 1]])                  # one bit per 2x2 block
+moved = geometric_watermark_embed(cover, bits)
+assert np.array_equal(geometric_watermark_extract(moved), bits)
+assert np.array_equal(np.sort(moved.ravel()), np.sort(cover.ravel()))
+```
+
+A block that equals its own mirror image cannot hold a bit, so flat or symmetric blocks
+raise `ValueError`. Use a larger `block_shape` or the other `axis`. Neither watermark
+proves ownership, and lossy compression, resizing or a different `intensity_bits` can
+destroy it.
+
+## Steganography
+
+{func}`~hanai.operations.lsb_stego_embed` hides a sequence of bits, one per pixel in
+row-major order, with the same `SWAP` circuit. It is adapted from
+[Jiang, Zhao and Wang (2016)](https://doi.org/10.1007/s10773-015-2640-0).
+
+```python
+from hanai.operations import lsb_stego_embed, lsb_stego_extract
+
+payload = np.unpackbits(np.frombuffer(b"Hi", dtype=np.uint8))  # 16 bits
+stego = lsb_stego_embed(cover, payload)                        # fills the 4x4 cover
+found = lsb_stego_extract(stego, length=16)
+assert np.packbits(found).tobytes() == b"Hi"
+```
+
+The capacity is `cover.size - offset` bits. Nothing in the image records the length or
+the `offset`, so keep both. The payload is hidden from casual view, not encrypted.
+
+## Scrambling and geometric encryption
+
+:::{warning}
+These functions are quantum image processing demonstrations. They are **not
+cryptographically secure**: they only move pixels, so every value and the whole histogram
+stay visible. Do not use them to protect real images.
+:::
+
+{func}`~hanai.operations.scramble` reorders pixels with any permutation, and
+{func}`~hanai.operations.geometric_encrypt` combines quarter turns, a mirror and cyclic
+shifts, inspired by [Zhou, Wu, Zhang and Shen (2013)](https://doi.org/10.1007/s10773-012-1274-8).
+Each inverse runs the adjoint circuit with the same parameters.
+
+```python
+from hanai.operations import geometric_decrypt, geometric_encrypt, scramble, unscramble
+
+order = rng.permutation(cover.size)
+mixed = scramble(cover, order)
+assert np.array_equal(mixed.ravel(), cover.ravel()[order])
+assert np.array_equal(unscramble(mixed, order), cover)
+
+key = (1, True, 1, -1)  # quarter turns, mirror, rows down, columns right
+hidden = geometric_encrypt(cover, key)
+assert np.array_equal(hidden, np.roll(np.fliplr(np.rot90(cover)), (1, -1), axis=(0, 1)))
+assert np.array_equal(geometric_decrypt(hidden, key), cover)
+```
+
+`geometric_encrypt` needs sides that are powers of two, and a square image for an odd
+number of quarter turns. `scramble` works on any size.

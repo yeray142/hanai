@@ -1,0 +1,52 @@
+﻿BRQIEncoder
+===========
+
+.. currentmodule:: hanai.encoders
+
+.. autoclass:: BRQIEncoder
+   :show-inheritance:
+   :no-members:
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :nosignatures:
+
+   ~BRQIEncoder.__call__
+   ~BRQIEncoder.num_wires
+   ~BRQIEncoder.encode
+   ~BRQIEncoder.measure
+   ~BRQIEncoder.decode
+   ~BRQIEncoder.decode_batch
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :nosignatures:
+
+   ~BRQIEncoder.differentiable
+   ~BRQIEncoder.supports_batching
+
+
+
+.. rubric:: Details
+
+
+.. automethod:: BRQIEncoder.__call__
+
+.. automethod:: BRQIEncoder.num_wires
+
+.. automethod:: BRQIEncoder.encode
+
+.. automethod:: BRQIEncoder.measure
+
+.. automethod:: BRQIEncoder.decode
+
+.. automethod:: BRQIEncoder.decode_batch
+
+.. autoattribute:: BRQIEncoder.differentiable
+
+.. autoattribute:: BRQIEncoder.supports_batching

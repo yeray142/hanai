@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API reference &#8212; Hanai 0.2.2</title>
+    <title>API reference &#8212; Hanai 0.3.0</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -35,13 +35,13 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=000c92bf"></script>
+    <script src="../_static/documentation_options.js?v=e259d695"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.2" />
+  <meta name="docsearch:version" content="0.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -80,7 +80,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -95,7 +96,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -193,10 +194,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -249,10 +250,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -395,6 +396,7 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.ImageEncoder.html">ImageEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.FRQIEncoder.html">FRQIEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.NEQREncoder.html">NEQREncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.BRQIEncoder.html">BRQIEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.GQIREncoder.html">GQIREncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.QUALPIEncoder.html">QUALPIEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.RealKetEncoder.html">RealKetEncoder</a></li>
@@ -406,6 +408,7 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.QSMCEncoder.html">QSMCEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.frqi_embedding.html">frqi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.neqr_embedding.html">neqr_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.brqi_embedding.html">brqi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.gqir_embedding.html">gqir_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.qualpi_embedding.html">qualpi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.real_ket_embedding.html">real_ket_embedding</a></li>
@@ -460,6 +463,29 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.quantum_partition.html">quantum_partition</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.quantum_median3.html">quantum_median3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_median_filter.html">neqr_median_filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.binary_erode.html">binary_erode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.binary_dilate.html">binary_dilate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_erosion.html">neqr_erosion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_dilation.html">neqr_dilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_threshold.html">neqr_threshold</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.histogram_segmentation.html">histogram_segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.qseg_qubo.html">qseg_qubo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.simulated_annealing.html">simulated_annealing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.qseg_segmentation.html">qseg_segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_feature_points.html">neqr_feature_points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.swap_test.html">swap_test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.image_similarity.html">image_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.grover_pattern_search.html">grover_pattern_search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.lsb_watermark_embed.html">lsb_watermark_embed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.lsb_watermark_extract.html">lsb_watermark_extract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.geometric_watermark_embed.html">geometric_watermark_embed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.geometric_watermark_extract.html">geometric_watermark_extract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.lsb_stego_embed.html">lsb_stego_embed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.lsb_stego_extract.html">lsb_stego_extract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.scramble.html">scramble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.unscramble.html">unscramble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.geometric_encrypt.html">geometric_encrypt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.geometric_decrypt.html">geometric_decrypt</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="qnn.html">hanai.qnn</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -555,7 +581,7 @@ changelog entry.</p>
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 <svg version="1.1" width="1.4em" height="1.4em" class="sd-octicon sd-octicon-image" viewBox="0 0 16 16" aria-hidden="true"><path d="M16 13.25A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75ZM1.75 2.5a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h.94l.03-.03 6.077-6.078a1.75 1.75 0 0 1 2.412-.06L14.5 10.31V2.75a.25.25 0 0 0-.25-.25Zm12.5 11a.25.25 0 0 0 .25-.25v-.917l-4.298-3.889a.25.25 0 0 0-.344.009L4.81 13.5ZM7 6a2 2 0 1 1-3.999.001A2 2 0 0 1 7 6ZM5.5 6a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0Z"></path></svg> hanai.encoders</div>
-<p class="sd-card-text">The <code class="docutils literal notranslate"><span class="pre">ImageEncoder</span></code> contract, seven grey-scale and three colour encoders, functional
+<p class="sd-card-text">The <code class="docutils literal notranslate"><span class="pre">ImageEncoder</span></code> contract, nine grey-scale and three colour encoders, functional
 shortcuts and <code class="docutils literal notranslate"><span class="pre">state_to_image</span></code>.</p>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="encoders.html"><span class="doc">hanai.encoders</span></a></div>
@@ -565,8 +591,8 @@ shortcuts and <code class="docutils literal notranslate"><span class="pre">state
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
 <svg version="1.1" width="1.4em" height="1.4em" class="sd-octicon sd-octicon-sync" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"></path></svg> hanai.operations</div>
-<p class="sd-card-text">Flips, transposes and rotations of encoded images, QHED edge detection and register
-helpers.</p>
+<p class="sd-card-text">Geometric transforms, filtering, edge detection, morphology, segmentation, matching,
+watermarking and register helpers.</p>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="operations.html"><span class="doc">hanai.operations</span></a></div>
 </div>
@@ -720,9 +746,9 @@ helpers.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -755,7 +781,7 @@ helpers.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

@@ -1,0 +1,6 @@
+﻿geometric\_watermark\_extract
+=============================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: geometric_watermark_extract

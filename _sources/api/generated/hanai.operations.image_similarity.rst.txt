@@ -1,0 +1,6 @@
+﻿image\_similarity
+=================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: image_similarity

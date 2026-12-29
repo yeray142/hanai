@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Encoding images &#8212; Hanai 0.2.2</title>
+    <title>Encoding images &#8212; Hanai 0.3.0</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -35,13 +35,13 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=000c92bf"></script>
+    <script src="../_static/documentation_options.js?v=e259d695"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -60,7 +60,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.2" />
+  <meta name="docsearch:version" content="0.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -97,7 +98,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -195,10 +196,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -251,10 +252,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -536,37 +537,43 @@ circuit (see <a class="reference internal" href="#batches">Batches</a>).</p></li
 <td><p>no</p></td>
 <td><p>Zhang, Lu, Gao, Wang, 2013</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AngleEncoder</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BRQIEncoder(q)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">+</span> <span class="pre">ceil(log2</span> <span class="pre">q)</span> <span class="pre">+</span> <span class="pre">ceil(log2</span> <span class="pre">N)</span></code></p></td>
+<td><p>one bit per (bit plane, position) address</p></td>
+<td><p>no</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1109/ACCESS.2018.2871691">Li et al., 2018</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AngleEncoder</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">N</span></code></p></td>
 <td><p>rotation <code class="docutils literal notranslate"><span class="pre">pi</span> <span class="pre">x</span></code> on its own qubit</p></td>
 <td><p>yes</p></td>
 <td><p>standard QML feature map</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AmplitudeEncoder</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ceil(log2</span> <span class="pre">N)</span></code></p></td>
 <td><p>amplitude `x /</p></td>
 <td><p></p></td>
 <td><p>x</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GQIREncoder(q)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GQIREncoder(q)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">+</span> <span class="pre">ceil(log2</span> <span class="pre">H)</span> <span class="pre">+</span> <span class="pre">ceil(log2</span> <span class="pre">W)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">q</span></code>-bit basis string at its true <code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">x)</span></code></p></td>
 <td><p>no</p></td>
 <td><p>Jiang, Abd-El-Atty, Wang, 2015</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QUALPIEncoder(q)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QUALPIEncoder(q)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">+</span> <span class="pre">m</span> <span class="pre">+</span> <span class="pre">n</span></code> for <code class="docutils literal notranslate"><span class="pre">2^m</span></code> radii and <code class="docutils literal notranslate"><span class="pre">2^n</span></code> angles</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">q</span></code>-bit basis string on a log-polar grid</p></td>
 <td><p>no</p></td>
 <td><p>Zhang, Lu, Gao, Xu, 2013</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RealKetEncoder</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RealKetEncoder</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ceil(log2</span> <span class="pre">H)</span> <span class="pre">+</span> <span class="pre">ceil(log2</span> <span class="pre">W)</span></code></p></td>
 <td><p>amplitude `x /</p></td>
 <td><p></p></td>
 <td><p>x</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder(c)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QubitLatticeEncoder(c)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">N</span></code></p></td>
 <td><p>angle <code class="docutils literal notranslate"><span class="pre">(pi/2)</span> <span class="pre">x</span></code> on its own qubit, <code class="docutils literal notranslate"><span class="pre">c</span></code> copies</p></td>
 <td><p>yes</p></td>
@@ -578,6 +585,7 @@ circuit (see <a class="reference internal" href="#batches">Batches</a>).</p></li
 <p>Rules of thumb: amplitude encoding uses the fewest qubits but loses the overall
 brightness (pass <code class="docutils literal notranslate"><span class="pre">norm</span></code> to <code class="docutils literal notranslate"><span class="pre">decode</span></code>); FRQI adds one qubit and keeps each pixel’s value
 independent; NEQR is exact and suits algorithms that compare or copy pixel values;
+BRQI holds the same bits as NEQR in fewer qubits, with a deeper loading circuit;
 angle encoding needs a qubit per pixel, so use it for patches or pooled features, as
 <a class="reference internal" href="../api/generated/hanai.layers.QuanvolutionalLayer.html#hanai.layers.QuanvolutionalLayer" title="hanai.layers.QuanvolutionalLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuanvolutionalLayer</span></code></a> does. GQIR is NEQR for images whose sides
 are not powers of two, and QUALPI is GQIR on a log-polar resampling of the image, where
@@ -586,7 +594,7 @@ detail show up as entanglement between scales; the qubit lattice is the shallowe
 circuit of all (depth 1) when you can afford a qubit per pixel.</p>
 <p>State preparation is the expensive part of most quantum image algorithms: these
 reference circuits use one multi-controlled gate per pixel (FRQI) or per set bit
-(NEQR), so circuit depth grows with the number of pixels. <a class="reference internal" href="resources.html"><span class="doc">Resource counts</span></a> measures
+(NEQR and BRQI), so circuit depth grows with the number of pixels. <a class="reference internal" href="resources.html"><span class="doc">Resource counts</span></a> measures
 that cost and compares every encoder on 4x4 and 8x8 images, and
 <a class="reference internal" href="#low-rank-encoders"><span class="std std-ref">Low-rank compression (FRQI, NEQR, QPIE)</span></a> trades a little accuracy for much shallower FRQI, NEQR and
 amplitude circuits.</p>
@@ -641,6 +649,38 @@ each position once.</p>
 <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">circuit</span><span class="p">(</span><span class="n">image</span><span class="p">),</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">image</span><span class="p">)</span>
 </pre></div>
 </div>
+</section>
+<section id="brqi-bit-planes">
+<h2>BRQI (bit planes)<a class="headerlink" href="#brqi-bit-planes" title="Link to this heading">#</a></h2>
+<div class="math notranslate nohighlight">
+\[|I\rangle = \frac{1}{\sqrt{2^{p+n}}} \sum_{l}\sum_{k} |b_{lk}\rangle|l\rangle|k\rangle,
+\qquad p = \lceil\log_2 q\rceil\]</div>
+<p>BRQI (<a class="reference external" href="https://doi.org/10.1109/ACCESS.2018.2871691">Li, Chen, Xia, Liang and Zhou, 2018</a>)
+splits the image into its <code class="docutils literal notranslate"><span class="pre">q</span></code> bit planes and stores the bit <code class="docutils literal notranslate"><span class="pre">b_lk</span></code> of plane <code class="docutils literal notranslate"><span class="pre">l</span></code> at
+position <code class="docutils literal notranslate"><span class="pre">k</span></code> on a single value qubit. An 8-bit <code class="docutils literal notranslate"><span class="pre">2^n</span> <span class="pre">x</span> <span class="pre">2^n</span></code> image takes <code class="docutils literal notranslate"><span class="pre">2n</span> <span class="pre">+</span> <span class="pre">4</span></code> qubits:
+one value, three plane and <code class="docutils literal notranslate"><span class="pre">2n</span></code> position qubits. NEQR takes <code class="docutils literal notranslate"><span class="pre">2n</span> <span class="pre">+</span> <span class="pre">8</span></code>.</p>
+<p>Wire layout: <code class="docutils literal notranslate"><span class="pre">wires[0]</span></code> is the value qubit, the next <code class="docutils literal notranslate"><span class="pre">ceil(log2</span> <span class="pre">q)</span></code> wires select the
+plane (plane 0 is the most significant bit), and the rest is the position register.
+Grey levels are rounded as in NEQR.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">BRQIEncoder</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="n">encoder</span> <span class="o">=</span> <span class="n">BRQIEncoder</span><span class="p">(</span><span class="n">intensity_bits</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">wires</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>       <span class="c1"># 1 value + 1 plane + 2 position</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">circuit</span><span class="p">(</span><span class="n">img</span><span class="p">):</span>
+    <span class="n">encoder</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">wires</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">encoder</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">wires</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">encoder</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">circuit</span><span class="p">(</span><span class="n">image</span><span class="p">),</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="n">image</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">BRQIEncoder</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">num_wires</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span> <span class="o">==</span> <span class="mi">10</span>       <span class="c1"># 2n + 4 with n = 3</span>
+</pre></div>
+</div>
+<p>The saving in qubits is paid for elsewhere. Each shot returns one bit of one pixel, so
+a full readout must see <code class="docutils literal notranslate"><span class="pre">q</span></code> times as many addresses as NEQR, and a bit that was never
+observed decodes as 0. Loading is also deeper, because every gate is controlled on the
+plane as well as the position: <a class="reference internal" href="resources.html"><span class="doc">Resource counts</span></a> lists both encoders side by side.</p>
 </section>
 <section id="angle-encoding">
 <h2>Angle encoding<a class="headerlink" href="#angle-encoding" title="Link to this heading">#</a></h2>
@@ -873,7 +913,7 @@ per image is split, as for the norms of an amplitude encoding:
 </thead>
 <tbody>
 <tr class="row-even"><td><p>FRQI, MCQI, QSMC/QSNC, amplitude, Real Ket, angle, qubit lattice</p></td>
-<td><p>NEQR, GQIR, NCQI</p></td>
+<td><p>NEQR, BRQI, GQIR, NCQI</p></td>
 </tr>
 </tbody>
 </table>
@@ -971,6 +1011,7 @@ For a batch, <code class="docutils literal notranslate"><span class="pre">self._
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-an-encoder">Choosing an encoder</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#frqi">FRQI</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#neqr">NEQR</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#brqi-bit-planes">BRQI (bit planes)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#angle-encoding">Angle encoding</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#amplitude-encoding">Amplitude encoding</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#low-rank-encoders">Low-rank compression (FRQI, NEQR, QPIE)</a></li>
@@ -1021,9 +1062,9 @@ For a batch, <code class="docutils literal notranslate"><span class="pre">self._
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1056,7 +1097,7 @@ For a batch, <code class="docutils literal notranslate"><span class="pre">self._
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

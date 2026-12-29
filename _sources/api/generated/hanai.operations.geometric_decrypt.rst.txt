@@ -1,0 +1,6 @@
+﻿geometric\_decrypt
+==================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: geometric_decrypt

@@ -1,0 +1,6 @@
+﻿lsb\_stego\_extract
+===================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: lsb_stego_extract

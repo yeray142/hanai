@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Image analysis and security &#8212; Hanai 0.3.0</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
+  
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
+
+    <script src="../_static/documentation_options.js?v=e259d695"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/gallery.js?v=ede0f0aa"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/image_analysis_and_security';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/logo-mark.svg"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Adding a tutorial" href="contributing.html" />
+    <link rel="prev" title="The cost of a quantum median filter" href="median_denoising.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.3" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-mark.svg" class="logo__image only-light" alt="Hanai: quantum computer vision"/>
+    <img src="../_static/logo-mark.svg" class="logo__image only-dark pst-js-only" alt="Hanai: quantum computer vision"/>
+  
+  
+    <p class="title logo__title">Hanai</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../project.html">
+    Project
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/yeray142/hanai" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/hanai/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="first_quantum_image.html">Your first quantum image</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reading_images_back.html">Reading images back: shots, states and batches</a></li>
+<li class="toctree-l1"><a class="reference internal" href="image_transforms.html">Flip and rotate images with quantum gates</a></li>
+<li class="toctree-l1"><a class="reference internal" href="encoder_gallery.html">Comparing quantum image encoders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="colour_images.html">Encoding colour images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="edge_detection.html">Quantum edge detection with QHED</a></li>
+<li class="toctree-l1"><a class="reference internal" href="qnn_classifier.html">Train a quantum image classifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quanvolution.html">Quanvolutional neural networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="resource_estimation.html">Choosing an encoder: resource estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="low_rank_compression.html">Shallower encoders: low-rank compression</a></li>
+<li class="toctree-l1"><a class="reference internal" href="log_polar_qualpi.html">Rotate and zoom with log-polar images (QUALPI)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="frequency_filtering.html">Filter and find edges in the frequency domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="median_denoising.html">The cost of a quantum median filter</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Image analysis and security</a></li>
+</ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Adding a tutorial</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Tutorials</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Image analysis and security</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="image-analysis-and-security">
+<h1>Image analysis and security<a class="headerlink" href="#image-analysis-and-security" title="Link to this heading">#</a></h1>
+<div class="hn-tut-header"><span class="hn-level hn-level--intermediate">Intermediate</span><span class="hn-tut-header__item"><i class="fa-regular fa-clock"></i> under 1 min</span><span class="hn-tut-header__spacer"></span><a class="hn-tut-btn" href="https://colab.research.google.com/github/yeray142/hanai/blob/master/docs/tutorials/image_analysis_and_security.ipynb" target="_blank" rel="noopener"><i class="fa-solid fa-rocket"></i> Run in Colab</a><a class="hn-tut-btn" href="image_analysis_and_security.ipynb" download><i class="fa-solid fa-download"></i> Download notebook</a><a class="hn-tut-btn" href="https://github.com/yeray142/hanai/blob/master/docs/tutorials/image_analysis_and_security.ipynb" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View on GitHub</a></div>
+<p>This tutorial walks through Hanai’s v0.3 image-analysis and security toolkit on small synthetic images: bitplane encoding with <a class="reference internal" href="../api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder" title="hanai.encoders.BRQIEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">BRQIEncoder</span></code></a>, binary morphology, Otsu and Q-Seg segmentation, local feature detection, swap-test similarity, Grover pattern search, watermarking, steganography, and reversible geometric scrambling. Familiarity with <a class="reference internal" href="../api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder" title="hanai.encoders.NEQREncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">NEQREncoder</span></code></a> and basic <a class="reference internal" href="../guide/operations.html"><span class="doc">quantum image operations</span></a> is helpful. All examples run locally on CPU in under a minute with no external downloads.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">patches</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.encoders</span><span class="w"> </span><span class="kn">import</span> <span class="n">BRQIEncoder</span><span class="p">,</span> <span class="n">NEQREncoder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">geometric_decrypt</span><span class="p">,</span>
+    <span class="n">geometric_encrypt</span><span class="p">,</span>
+    <span class="n">geometric_watermark_embed</span><span class="p">,</span>
+    <span class="n">geometric_watermark_extract</span><span class="p">,</span>
+    <span class="n">grover_pattern_search</span><span class="p">,</span>
+    <span class="n">histogram_segmentation</span><span class="p">,</span>
+    <span class="n">image_similarity</span><span class="p">,</span>
+    <span class="n">lsb_stego_embed</span><span class="p">,</span>
+    <span class="n">lsb_stego_extract</span><span class="p">,</span>
+    <span class="n">lsb_watermark_embed</span><span class="p">,</span>
+    <span class="n">lsb_watermark_extract</span><span class="p">,</span>
+    <span class="n">neqr_dilation</span><span class="p">,</span>
+    <span class="n">neqr_erosion</span><span class="p">,</span>
+    <span class="n">neqr_feature_points</span><span class="p">,</span>
+    <span class="n">qseg_segmentation</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">circuit_resources</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"figure.dpi"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">120</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="bitplane-encoding-with-brqi">
+<span id="1-bitplane-encoding-with-brqi"></span><h2>1. Bitplane encoding with BRQI<a class="headerlink" href="#bitplane-encoding-with-brqi" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder" title="hanai.encoders.BRQIEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">BRQIEncoder</span></code></a> (Li et al., 2018) stores each bitplane of a <span class="math notranslate nohighlight">\(q\)</span>-bit greyscale image on a single value qubit indexed by <span class="math notranslate nohighlight">\(\lceil \log_2 q \rceil\)</span> plane qubits and <span class="math notranslate nohighlight">\(2n\)</span> position qubits. For an 8-bit <span class="math notranslate nohighlight">\(2^n \times 2^n\)</span> image this requires <span class="math notranslate nohighlight">\(2n + 4\)</span> qubits instead of NEQR’s <span class="math notranslate nohighlight">\(2n + 8\)</span>, trading fewer qubits for greater circuit depth.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Synthetic 8x8 8-bit greyscale image (exact multiples of 1/255).</span>
+<span class="n">yy</span><span class="p">,</span> <span class="n">xx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span>
+<span class="n">img_8x8</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="mi">255</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.55</span> <span class="o">*</span> <span class="p">(</span><span class="n">xx</span> <span class="o">/</span> <span class="mf">7.0</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.45</span> <span class="o">*</span> <span class="p">(</span><span class="n">yy</span> <span class="o">/</span> <span class="mf">7.0</span><span class="p">)))</span> <span class="o">/</span> <span class="mf">255.0</span>
+<span class="n">img_8x8</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mi">240</span> <span class="o">/</span> <span class="mf">255.0</span>
+<span class="n">img_8x8</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span><span class="mi">7</span><span class="p">]</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">/</span> <span class="mf">255.0</span>
+
+<span class="n">brqi</span> <span class="o">=</span> <span class="n">BRQIEncoder</span><span class="p">(</span><span class="n">intensity_bits</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">neqr</span> <span class="o">=</span> <span class="n">NEQREncoder</span><span class="p">(</span><span class="n">intensity_bits</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">brqi_wires</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">brqi</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">img_8x8</span><span class="o">.</span><span class="n">shape</span><span class="p">)))</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">,</span> <span class="n">wires</span><span class="o">=</span><span class="n">brqi_wires</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">brqi_circuit</span><span class="p">():</span>
+    <span class="n">brqi</span><span class="p">(</span><span class="n">img_8x8</span><span class="p">,</span> <span class="n">brqi_wires</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">brqi</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">brqi_wires</span><span class="p">)</span>
+
+<span class="n">decoded_8x8</span> <span class="o">=</span> <span class="n">brqi</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">brqi_circuit</span><span class="p">(),</span> <span class="n">img_8x8</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">decoded_8x8</span><span class="p">,</span> <span class="n">img_8x8</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+
+<span class="c1"># Compare wire count on 8x8 and full circuit cost on a 4x4 patch.</span>
+<span class="n">patch_4x4</span> <span class="o">=</span> <span class="n">img_8x8</span><span class="p">[:</span><span class="mi">4</span><span class="p">,</span> <span class="p">:</span><span class="mi">4</span><span class="p">]</span>
+<span class="n">brqi_cost</span> <span class="o">=</span> <span class="n">circuit_resources</span><span class="p">(</span><span class="n">brqi</span><span class="p">,</span> <span class="n">patch_4x4</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="n">brqi</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">patch_4x4</span><span class="o">.</span><span class="n">shape</span><span class="p">)),</span> <span class="n">decompose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">neqr_cost</span> <span class="o">=</span> <span class="n">circuit_resources</span><span class="p">(</span><span class="n">neqr</span><span class="p">,</span> <span class="n">patch_4x4</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="n">neqr</span><span class="o">.</span><span class="n">num_wires</span><span class="p">(</span><span class="n">patch_4x4</span><span class="o">.</span><span class="n">shape</span><span class="p">)),</span> <span class="n">decompose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"8x8 8-bit wires: BRQI = </span><span class="si">{</span><span class="n">brqi</span><span class="o">.</span><span class="n">num_wires</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">))</span><span class="si">}</span><span class="s2">, NEQR = </span><span class="si">{</span><span class="n">neqr</span><span class="o">.</span><span class="n">num_wires</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"4x4 8-bit raw gates: BRQI = </span><span class="si">{</span><span class="n">brqi_cost</span><span class="o">.</span><span class="n">num_gates</span><span class="si">}</span><span class="s2"> (depth </span><span class="si">{</span><span class="n">brqi_cost</span><span class="o">.</span><span class="n">depth</span><span class="si">}</span><span class="s2">), "</span>
+      <span class="sa">f</span><span class="s2">"NEQR = </span><span class="si">{</span><span class="n">neqr_cost</span><span class="o">.</span><span class="n">num_gates</span><span class="si">}</span><span class="s2"> (depth </span><span class="si">{</span><span class="n">neqr_cost</span><span class="o">.</span><span class="n">depth</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Max absolute reconstruction error: </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">decoded_8x8</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">img_8x8</span><span class="p">))</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">levels_8x8</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">decoded_8x8</span> <span class="o">*</span> <span class="mi">255</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">msb_plane</span> <span class="o">=</span> <span class="p">(</span><span class="n">levels_8x8</span> <span class="o">&gt;&gt;</span> <span class="mi">7</span><span class="p">)</span> <span class="o">&amp;</span> <span class="mi">1</span>
+<span class="n">lsb_plane</span> <span class="o">=</span> <span class="n">levels_8x8</span> <span class="o">&amp;</span> <span class="mi">1</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">2.7</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">title</span> <span class="ow">in</span> <span class="p">[</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">img_8x8</span><span class="p">,</span> <span class="s2">"Original 8x8"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">decoded_8x8</span><span class="p">,</span> <span class="s2">"BRQI decoded (10 qubits)"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">msb_plane</span><span class="p">,</span> <span class="s2">"MSB plane (bit 7)"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">lsb_plane</span><span class="p">,</span> <span class="s2">"LSB plane (bit 0)"</span><span class="p">),</span>
+<span class="p">]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>8x8 8-bit wires: BRQI = 10, NEQR = 14
+4x4 8-bit raw gates: BRQI = 57 (depth 51), NEQR = 54 (depth 51)
+Max absolute reconstruction error: 0.00e+00
+</pre></div>
+</div>
+<img alt="../_images/85bac8a836bf51b3dc6dc1498fde7169e70ef3fcc1d67ea3b6364eb823d36df5.png" src="../_images/85bac8a836bf51b3dc6dc1498fde7169e70ef3fcc1d67ea3b6364eb823d36df5.png" />
+</div>
+</div>
+</section>
+<section id="binary-morphology-and-image-segmentation">
+<span id="2-binary-morphology-and-image-segmentation"></span><h2>2. Binary morphology and image segmentation<a class="headerlink" href="#binary-morphology-and-image-segmentation" title="Link to this heading">#</a></h2>
+<p>Next we combine three spatial analysis tools from <a class="reference internal" href="../guide/operations.html"><span class="doc">Image operations</span></a>:</p>
+<ul class="simple">
+<li><p><strong>Binary NEQR morphology</strong> (<a class="reference internal" href="../api/generated/hanai.operations.neqr_erosion.html#hanai.operations.neqr_erosion" title="hanai.operations.neqr_erosion"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_erosion()</span></code></a>, <a class="reference internal" href="../api/generated/hanai.operations.neqr_dilation.html#hanai.operations.neqr_dilation" title="hanai.operations.neqr_dilation"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_dilation()</span></code></a>) applies a periodic 5-pixel cross structuring element: erosion removes isolated specks while dilation expands regions and wraps cleanly across borders.</p></li>
+<li><p><strong>Histogram segmentation</strong> (<a class="reference internal" href="../api/generated/hanai.operations.histogram_segmentation.html#hanai.operations.histogram_segmentation" title="hanai.operations.histogram_segmentation"><code class="xref py py-func docutils literal notranslate"><span class="pre">histogram_segmentation()</span></code></a>) selects an Otsu split automatically from the measured NEQR intensity histogram (or applies explicit multi-level thresholds).</p></li>
+<li><p><strong>Q-Seg</strong> (<a class="reference internal" href="../api/generated/hanai.operations.qseg_segmentation.html#hanai.operations.qseg_segmentation" title="hanai.operations.qseg_segmentation"><code class="xref py py-func docutils literal notranslate"><span class="pre">qseg_segmentation()</span></code></a>, Venkatesh et al., 2024) formulates unsupervised binary segmentation as a signed Gaussian graph-cut QUBO solved locally via deterministic NumPy simulated annealing (with an optional <code class="docutils literal notranslate"><span class="pre">solver=&quot;dwave&quot;</span></code> path when <code class="docutils literal notranslate"><span class="pre">hanai[dwave]</span></code> is installed).</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 8x8 binary scene with a 3x3 square, a 5-pixel cross, and a corner wrap pixel.</span>
+<span class="n">binary_scene</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">binary_scene</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">binary_scene</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">binary_scene</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">binary_scene</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span><span class="mi">7</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">binary_scene</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># isolated corner pixel</span>
+
+<span class="n">eroded</span> <span class="o">=</span> <span class="n">neqr_erosion</span><span class="p">(</span><span class="n">binary_scene</span><span class="p">)</span>
+<span class="n">dilated</span> <span class="o">=</span> <span class="n">neqr_dilation</span><span class="p">(</span><span class="n">binary_scene</span><span class="p">)</span>
+
+<span class="c1"># 4x4 bimodal patch for Otsu vs Q-Seg comparison.</span>
+<span class="n">bimodal_4x4</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+    <span class="p">[</span>
+        <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">230</span><span class="p">,</span> <span class="mi">240</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">235</span><span class="p">,</span> <span class="mi">245</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">18</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">228</span><span class="p">,</span> <span class="mi">250</span><span class="p">],</span>
+        <span class="p">[</span><span class="mi">232</span><span class="p">,</span> <span class="mi">238</span><span class="p">,</span> <span class="mi">242</span><span class="p">,</span> <span class="mi">248</span><span class="p">],</span>
+    <span class="p">],</span>
+    <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">/</span> <span class="mf">255.0</span>
+
+<span class="n">otsu_mask</span> <span class="o">=</span> <span class="n">histogram_segmentation</span><span class="p">(</span><span class="n">bimodal_4x4</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">qseg_mask</span> <span class="o">=</span> <span class="n">qseg_segmentation</span><span class="p">(</span><span class="n">bimodal_4x4</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">connectivity</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># Align Q-Seg's label sign (graph cuts are invariant to swapping 0 and 1).</span>
+<span class="n">qseg_aligned</span> <span class="o">=</span> <span class="n">qseg_mask</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">qseg_mask</span> <span class="o">==</span> <span class="n">otsu_mask</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="o">~</span><span class="n">qseg_mask</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">qseg_aligned</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">otsu_mask</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Otsu and Q-Seg agree on all 16 pixels:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">qseg_aligned</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">otsu_mask</span><span class="p">)))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">8.8</span><span class="p">,</span> <span class="mf">5.4</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">panels</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">binary_scene</span><span class="p">,</span> <span class="s2">"Binary input (8x8)"</span><span class="p">,</span> <span class="s2">"gray"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">eroded</span><span class="p">,</span> <span class="s2">"NEQR erosion (cross)"</span><span class="p">,</span> <span class="s2">"gray"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">dilated</span><span class="p">,</span> <span class="s2">"NEQR dilation (wrap)"</span><span class="p">,</span> <span class="s2">"gray"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">bimodal_4x4</span><span class="p">,</span> <span class="s2">"Bimodal patch (4x4)"</span><span class="p">,</span> <span class="s2">"gray"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">otsu_mask</span><span class="p">,</span> <span class="s2">"Histogram Otsu cut"</span><span class="p">,</span> <span class="s2">"coolwarm"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">qseg_aligned</span><span class="p">,</span> <span class="s2">"Q-Seg QUBO cut"</span><span class="p">,</span> <span class="s2">"coolwarm"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">cmap</span> <span class="ow">in</span> <span class="n">panels</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Otsu and Q-Seg agree on all 16 pixels: True
+</pre></div>
+</div>
+<img alt="../_images/fcc3ad9046d18977ff8a8a54f0f071b81c444ad1b0be9f4ed76ab5f5a35828b0.png" src="../_images/fcc3ad9046d18977ff8a8a54f0f071b81c444ad1b0be9f4ed76ab5f5a35828b0.png" />
+</div>
+</div>
+</section>
+<section id="feature-points-image-similarity-and-grover-pattern-search">
+<span id="3-feature-points-image-similarity-and-grover-pattern-search"></span><h2>3. Feature points, image similarity and Grover pattern search<a class="headerlink" href="#feature-points-image-similarity-and-grover-pattern-search" title="Link to this heading">#</a></h2>
+<p>Hanai v0.3 adds three matching and local-analysis primitives:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="../api/generated/hanai.operations.neqr_feature_points.html#hanai.operations.neqr_feature_points" title="hanai.operations.neqr_feature_points"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_feature_points()</span></code></a> detects strict local intensity maxima and minima whose contrast against every neighbour meets a threshold (ties are excluded).</p></li>
+<li><p><a class="reference internal" href="../api/generated/hanai.operations.image_similarity.html#hanai.operations.image_similarity" title="hanai.operations.image_similarity"><code class="xref py py-func docutils literal notranslate"><span class="pre">image_similarity()</span></code></a> uses a shared-address swap test to measure the exact fraction of identical quantised pixels.</p></li>
+<li><p><a class="reference internal" href="../api/generated/hanai.operations.grover_pattern_search.html#hanai.operations.grover_pattern_search" title="hanai.operations.grover_pattern_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">grover_pattern_search()</span></code></a> amplifies every top-left position where a binary target patch matches an image exactly.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Local feature points: isolated bright peak at (1, 1), dark valley at (2, 2), flat background.</span>
+<span class="n">feature_img</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="mf">100.0</span> <span class="o">/</span> <span class="mf">255.0</span><span class="p">)</span>
+<span class="n">feature_img</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">230.0</span> <span class="o">/</span> <span class="mf">255.0</span>
+<span class="n">feature_img</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mf">15.0</span> <span class="o">/</span> <span class="mf">255.0</span>
+
+<span class="n">feat_mask</span> <span class="o">=</span> <span class="n">neqr_feature_points</span><span class="p">(</span><span class="n">feature_img</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">connectivity</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">wrap</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">feat_coords</span> <span class="o">=</span> <span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">pt</span><span class="p">)</span> <span class="k">for</span> <span class="n">pt</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">feat_mask</span><span class="p">)]</span>
+
+<span class="c1"># Swap-test pixel similarity on two 4x4 images differing in 3 of 16 pixels.</span>
+<span class="n">ref_4x4</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">*</span> <span class="mf">17.0</span> <span class="o">/</span> <span class="mf">255.0</span>
+<span class="n">edited_4x4</span> <span class="o">=</span> <span class="n">ref_4x4</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">edited_4x4</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">edited_4x4</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="n">edited_4x4</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="n">sim_score</span> <span class="o">=</span> <span class="n">image_similarity</span><span class="p">(</span><span class="n">ref_4x4</span><span class="p">,</span> <span class="n">edited_4x4</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+
+<span class="c1"># Grover binary pattern search: find a 2x2 diagonal pattern inside an 8x8 scene.</span>
+<span class="n">target_2x2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">search_scene</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">search_scene</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="n">target_2x2</span>
+<span class="n">matches</span> <span class="o">=</span> <span class="n">grover_pattern_search</span><span class="p">(</span><span class="n">search_scene</span><span class="p">,</span> <span class="n">target_2x2</span><span class="p">,</span> <span class="n">wrap</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">feat_coords</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">sim_score</span><span class="p">,</span> <span class="mi">13</span> <span class="o">/</span> <span class="mi">16</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">matches</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Detected feature points:"</span><span class="p">,</span> <span class="n">feat_coords</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"NEQR image similarity: </span><span class="si">{</span><span class="n">sim_score</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> (expected 13/16 = </span><span class="si">{</span><span class="mi">13</span><span class="o">/</span><span class="mi">16</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Grover pattern matches:"</span><span class="p">,</span> <span class="n">matches</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">9.6</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">feature_img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">feat_coords</span><span class="p">:</span>
+    <span class="n">color</span> <span class="o">=</span> <span class="s2">"#ff595e"</span> <span class="k">if</span> <span class="n">feature_img</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.5</span> <span class="k">else</span> <span class="s2">"#1982c4"</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"o"</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">markerfacecolor</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">markeredgecolor</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">markeredgewidth</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Local extrema (peak &amp; valley)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">target_2x2</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"2x2 target pattern"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">search_scene</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">:</span>
+    <span class="n">rect</span> <span class="o">=</span> <span class="n">patches</span><span class="o">.</span><span class="n">Rectangle</span><span class="p">((</span><span class="n">c</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">r</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">),</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"#ff595e"</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">rect</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Grover search hit at </span><span class="si">{</span><span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Detected feature points: [(1, 1), (2, 2)]
+NEQR image similarity: 0.8125 (expected 13/16 = 0.8125)
+Grover pattern matches: [(3, 4)]
+</pre></div>
+</div>
+<img alt="../_images/a244630a67f1d1b2d88ecf07aa44dc8dd873bd219b632f144ebb648131ad3578.png" src="../_images/a244630a67f1d1b2d88ecf07aa44dc8dd873bd219b632f144ebb648131ad3578.png" />
+</div>
+</div>
+</section>
+<section id="watermarking-steganography-and-geometric-scrambling">
+<span id="4-watermarking-steganography-and-geometric-scrambling"></span><h2>4. Watermarking, steganography and geometric scrambling<a class="headerlink" href="#watermarking-steganography-and-geometric-scrambling" title="Link to this heading">#</a></h2>
+<p>Finally, we test the four security primitives on an asymmetric 4×4 cover image (every 2×2 block has distinct intensities, avoiding the symmetric-block ambiguity that <a class="reference internal" href="../api/generated/hanai.operations.geometric_watermark_embed.html#hanai.operations.geometric_watermark_embed" title="hanai.operations.geometric_watermark_embed"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometric_watermark_embed()</span></code></a> rejects with a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>):</p>
+<ul class="simple">
+<li><p><strong>LSB watermarking</strong> (<a class="reference internal" href="../api/generated/hanai.operations.lsb_watermark_embed.html#hanai.operations.lsb_watermark_embed" title="hanai.operations.lsb_watermark_embed"><code class="xref py py-func docutils literal notranslate"><span class="pre">lsb_watermark_embed()</span></code></a>, <a class="reference internal" href="../api/generated/hanai.operations.lsb_watermark_extract.html#hanai.operations.lsb_watermark_extract" title="hanai.operations.lsb_watermark_extract"><code class="xref py py-func docutils literal notranslate"><span class="pre">lsb_watermark_extract()</span></code></a>) swaps a binary mark into the NEQR least-significant bit plane; returning the displaced plane allows exact cover restoration.</p></li>
+<li><p><strong>Geometric watermarking</strong> (<a class="reference internal" href="../api/generated/hanai.operations.geometric_watermark_embed.html#hanai.operations.geometric_watermark_embed" title="hanai.operations.geometric_watermark_embed"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometric_watermark_embed()</span></code></a>, <a class="reference internal" href="../api/generated/hanai.operations.geometric_watermark_extract.html#hanai.operations.geometric_watermark_extract" title="hanai.operations.geometric_watermark_extract"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometric_watermark_extract()</span></code></a>) encodes one bit per block in its left-right or top-bottom orientation for blind extraction.</p></li>
+<li><p><strong>LSB steganography</strong> (<a class="reference internal" href="../api/generated/hanai.operations.lsb_stego_embed.html#hanai.operations.lsb_stego_embed" title="hanai.operations.lsb_stego_embed"><code class="xref py py-func docutils literal notranslate"><span class="pre">lsb_stego_embed()</span></code></a>, <a class="reference internal" href="../api/generated/hanai.operations.lsb_stego_extract.html#hanai.operations.lsb_stego_extract" title="hanai.operations.lsb_stego_extract"><code class="xref py py-func docutils literal notranslate"><span class="pre">lsb_stego_extract()</span></code></a>) hides a flat bit sequence (such as packed ASCII bytes) in successive pixel LSBs.</p></li>
+<li><p><strong>Geometric encryption</strong> (<a class="reference internal" href="../api/generated/hanai.operations.geometric_encrypt.html#hanai.operations.geometric_encrypt" title="hanai.operations.geometric_encrypt"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometric_encrypt()</span></code></a>, <a class="reference internal" href="../api/generated/hanai.operations.geometric_decrypt.html#hanai.operations.geometric_decrypt" title="hanai.operations.geometric_decrypt"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometric_decrypt()</span></code></a>) applies reversible quarter turns, reflections, and cyclic shifts via the adjoint circuit.</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Important:</strong> <a class="reference internal" href="../api/generated/hanai.operations.scramble.html#hanai.operations.scramble" title="hanai.operations.scramble"><code class="xref py py-func docutils literal notranslate"><span class="pre">scramble()</span></code></a> and <a class="reference internal" href="../api/generated/hanai.operations.geometric_encrypt.html#hanai.operations.geometric_encrypt" title="hanai.operations.geometric_encrypt"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometric_encrypt()</span></code></a> are quantum image processing demonstrations that only permute pixel positions and preserve the intensity histogram. They are <strong>not cryptographically secure</strong> and must not be used to protect sensitive data.</p>
+</div></blockquote>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cover_4x4</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span> <span class="o">*</span> <span class="mf">17.0</span> <span class="o">/</span> <span class="mf">255.0</span>
+
+<span class="c1"># 1. Exact LSB watermark round-trip + cover restoration.</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">lsb_mark</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">lsb_marked</span><span class="p">,</span> <span class="n">displaced_lsb</span> <span class="o">=</span> <span class="n">lsb_watermark_embed</span><span class="p">(</span><span class="n">cover_4x4</span><span class="p">,</span> <span class="n">lsb_mark</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">return_lsb</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">lsb_extracted</span> <span class="o">=</span> <span class="n">lsb_watermark_extract</span><span class="p">(</span><span class="n">lsb_marked</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">lsb_restored</span> <span class="o">=</span> <span class="n">lsb_watermark_embed</span><span class="p">(</span><span class="n">lsb_marked</span><span class="p">,</span> <span class="n">displaced_lsb</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">lsb_extracted</span><span class="p">,</span> <span class="n">lsb_mark</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">))</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">lsb_restored</span><span class="p">,</span> <span class="n">cover_4x4</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+
+<span class="c1"># 2. Exact blind geometric watermark round-trip on 2x2 blocks.</span>
+<span class="n">geom_mark</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+<span class="n">geom_marked</span> <span class="o">=</span> <span class="n">geometric_watermark_embed</span><span class="p">(</span><span class="n">cover_4x4</span><span class="p">,</span> <span class="n">geom_mark</span><span class="p">,</span> <span class="n">block_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">geom_extracted</span> <span class="o">=</span> <span class="n">geometric_watermark_extract</span><span class="p">(</span><span class="n">geom_marked</span><span class="p">,</span> <span class="n">block_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">geom_extracted</span><span class="p">,</span> <span class="n">geom_mark</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">))</span>
+
+<span class="c1"># 3. LSB steganography byte payload round-trip ("Hi" = 16 bits in a 16-pixel cover).</span>
+<span class="n">secret_msg</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"Hi"</span>
+<span class="n">payload_bits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unpackbits</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="n">secret_msg</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">))</span>
+<span class="n">stego_img</span> <span class="o">=</span> <span class="n">lsb_stego_embed</span><span class="p">(</span><span class="n">cover_4x4</span><span class="p">,</span> <span class="n">payload_bits</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">recovered_bits</span> <span class="o">=</span> <span class="n">lsb_stego_extract</span><span class="p">(</span><span class="n">stego_img</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">payload_bits</span><span class="p">),</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">recovered_msg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">packbits</span><span class="p">(</span><span class="n">recovered_bits</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">))</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span>
+<span class="k">assert</span> <span class="n">recovered_msg</span> <span class="o">==</span> <span class="n">secret_msg</span>
+
+<span class="c1"># 4. Reversible geometric encryption demonstration (NOT cryptographically secure).</span>
+<span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">encrypted_4x4</span> <span class="o">=</span> <span class="n">geometric_encrypt</span><span class="p">(</span><span class="n">cover_4x4</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">)</span>
+<span class="n">decrypted_4x4</span> <span class="o">=</span> <span class="n">geometric_decrypt</span><span class="p">(</span><span class="n">encrypted_4x4</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">decrypted_4x4</span><span class="p">,</span> <span class="n">cover_4x4</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"LSB watermark exact match:      "</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">lsb_extracted</span><span class="p">,</span> <span class="n">lsb_mark</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">))))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Geometric watermark exact match:"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">geom_extracted</span><span class="p">,</span> <span class="n">geom_mark</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">))))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Recovered steganography message:"</span><span class="p">,</span> <span class="n">recovered_msg</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Geometric decrypt exact match:  "</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">decrypted_4x4</span><span class="p">,</span> <span class="n">cover_4x4</span><span class="p">)))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">2.7</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">title</span> <span class="ow">in</span> <span class="p">[</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">cover_4x4</span><span class="p">,</span> <span class="s2">"Cover (4x4)"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">lsb_marked</span><span class="p">,</span> <span class="s2">"LSB watermarked"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">encrypted_4x4</span><span class="p">,</span> <span class="s2">"Geometric encrypted"</span><span class="p">),</span>
+    <span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">decrypted_4x4</span><span class="p">,</span> <span class="s2">"Decrypted (exact)"</span><span class="p">),</span>
+<span class="p">]:</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>LSB watermark exact match:       True
+Geometric watermark exact match: True
+Recovered steganography message: Hi
+Geometric decrypt exact match:   True
+</pre></div>
+</div>
+<img alt="../_images/a8447dc2d487b84fdfa66d70e672f04f28d0e8f6859677f1eaf2c011b8d97f27.png" src="../_images/a8447dc2d487b84fdfa66d70e672f04f28d0e8f6859677f1eaf2c011b8d97f27.png" />
+</div>
+</div>
+</section>
+<section id="overview-panel">
+<h2>Overview panel<a class="headerlink" href="#overview-panel" title="Link to this heading">#</a></h2>
+<p>The four-panel overview below summarizes the v0.3 pipeline at a glance: binary morphology, Q-Seg graph-cut segmentation, Grover pattern detection, and exact watermark recovery.</p>
+<div class="cell tag_thumbnail docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.2</span><span class="p">,</span> <span class="mf">6.2</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">dilated</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.45</span> <span class="o">+</span> <span class="n">binary_scene</span> <span class="o">*</span> <span class="mf">0.55</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"magma"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"NEQR binary dilation"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">qseg_aligned</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"coolwarm"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Q-Seg QUBO cut"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">search_scene</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">matches</span><span class="p">:</span>
+    <span class="n">rect</span> <span class="o">=</span> <span class="n">patches</span><span class="o">.</span><span class="n">Rectangle</span><span class="p">((</span><span class="n">c</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">r</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">),</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"#ff595e"</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">rect</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Grover 2x2 match"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">lsb_extracted</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Extracted LSB mark (exact)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">axes</span><span class="o">.</span><span class="n">ravel</span><span class="p">():</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/151ad8785a6137be798f8a703c5237d99bfd85982845d523a79fc3166c298457.png" src="../_images/151ad8785a6137be798f8a703c5237d99bfd85982845d523a79fc3166c298457.png" />
+</div>
+</div>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Encoding:</strong> <a class="reference internal" href="../api/generated/hanai.encoders.BRQIEncoder.html#hanai.encoders.BRQIEncoder" title="hanai.encoders.BRQIEncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">BRQIEncoder</span></code></a> decoded an 8×8 8-bit image losslessly in 10 qubits (<span class="math notranslate nohighlight">\(2n + 4\)</span>), saving four qubits over <a class="reference internal" href="../api/generated/hanai.encoders.NEQREncoder.html#hanai.encoders.NEQREncoder" title="hanai.encoders.NEQREncoder"><code class="xref py py-class docutils literal notranslate"><span class="pre">NEQREncoder</span></code></a>.</p></li>
+<li><p><strong>Analysis:</strong> <a class="reference internal" href="../api/generated/hanai.operations.neqr_erosion.html#hanai.operations.neqr_erosion" title="hanai.operations.neqr_erosion"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_erosion()</span></code></a> and <a class="reference internal" href="../api/generated/hanai.operations.neqr_dilation.html#hanai.operations.neqr_dilation" title="hanai.operations.neqr_dilation"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_dilation()</span></code></a> applied periodic binary morphology; <a class="reference internal" href="../api/generated/hanai.operations.histogram_segmentation.html#hanai.operations.histogram_segmentation" title="hanai.operations.histogram_segmentation"><code class="xref py py-func docutils literal notranslate"><span class="pre">histogram_segmentation()</span></code></a> and <a class="reference internal" href="../api/generated/hanai.operations.qseg_segmentation.html#hanai.operations.qseg_segmentation" title="hanai.operations.qseg_segmentation"><code class="xref py py-func docutils literal notranslate"><span class="pre">qseg_segmentation()</span></code></a> recovered the same bimodal cut; <a class="reference internal" href="../api/generated/hanai.operations.neqr_feature_points.html#hanai.operations.neqr_feature_points" title="hanai.operations.neqr_feature_points"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_feature_points()</span></code></a>, <a class="reference internal" href="../api/generated/hanai.operations.image_similarity.html#hanai.operations.image_similarity" title="hanai.operations.image_similarity"><code class="xref py py-func docutils literal notranslate"><span class="pre">image_similarity()</span></code></a>, and <a class="reference internal" href="../api/generated/hanai.operations.grover_pattern_search.html#hanai.operations.grover_pattern_search" title="hanai.operations.grover_pattern_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">grover_pattern_search()</span></code></a> located local extrema, measured exact pixel overlap, and amplified a 2×2 target pattern.</p></li>
+<li><p><strong>Security demonstrations:</strong> LSB and geometric watermarking, LSB steganography, and geometric encryption all passed exact bit-for-bit round-trip checks (with scrambling and geometric encryption noted as educational demonstrations rather than cryptographic security).</p></li>
+</ul>
+<p>Next, see <a class="reference internal" href="../guide/encoders.html"><span class="doc">Encoding images</span></a>, <a class="reference internal" href="../guide/operations.html"><span class="doc">Image operations</span></a>, and <a class="reference internal" href="../guide/resources.html"><span class="doc">Resource counts</span></a> for full API details and circuit-cost tables.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="median_denoising.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">The cost of a quantum median filter</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="contributing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Adding a tutorial</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bitplane-encoding-with-brqi">1. Bitplane encoding with BRQI</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#binary-morphology-and-image-segmentation">2. Binary morphology and image segmentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-points-image-similarity-and-grover-pattern-search">3. Feature points, image similarity and Grover pattern search</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#watermarking-steganography-and-geometric-scrambling">4. Watermarking, steganography and geometric scrambling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview-panel">Overview panel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/yeray142/hanai/edit/master/docs/tutorials/image_analysis_and_security.ipynb">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/tutorials/image_analysis_and_security.ipynb.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025-2026, yeray142.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

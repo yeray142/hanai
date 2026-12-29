@@ -1,0 +1,6 @@
+﻿neqr\_erosion
+=============
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: neqr_erosion

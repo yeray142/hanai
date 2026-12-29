@@ -1,0 +1,6 @@
+﻿binary\_erode
+=============
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: binary_erode

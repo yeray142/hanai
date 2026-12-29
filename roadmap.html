@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Roadmap &#8212; Hanai 0.2.2</title>
+    <title>Roadmap &#8212; Hanai 0.3.0</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -35,13 +35,13 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=7d4c4cad" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="_static/documentation_options.js?v=000c92bf"></script>
+    <script src="_static/documentation_options.js?v=e259d695"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.2" />
+  <meta name="docsearch:version" content="0.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -80,7 +80,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="search.html"
@@ -95,7 +96,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -193,10 +194,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -249,10 +250,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -463,12 +464,14 @@ hardening releases. Each version has a <strong>done when</strong> gate that must
 tagged.</p>
 <p>The order follows dependencies. Encoders come first because every processing algorithm
 and most QML layers assume a specific image representation (FRQI, NEQR, amplitude).
-Qiskit support lands at v0.5, once the API it has to plug into is settled. <code class="docutils literal notranslate"><span class="pre">dev</span></code> merges
-into <code class="docutils literal notranslate"><span class="pre">master</span></code> first at Beta v0.1, then at every minor release (see <a class="reference internal" href="releasing.html"><span class="doc">Release process</span></a>).</p>
+Qiskit support lands at v0.5, once the API it has to plug into is settled. Each
+minor version is built on its own <code class="docutils literal notranslate"><span class="pre">release/vX.Y</span></code> branch and merged into <code class="docutils literal notranslate"><span class="pre">master</span></code> when it
+is released (see <a class="reference internal" href="releasing.html"><span class="doc">Release process</span></a>).</p>
 <p>This is a plan, not a promise: scope and order may change, and the <a class="reference internal" href="changelog.html"><span class="doc">Changelog</span></a>
 records what actually shipped. Every deliverable of a started version has a status:
-<strong>Done</strong> with the version that shipped it, or <strong>Pending</strong>. Status checked against the
-code on <code class="docutils literal notranslate"><span class="pre">master</span></code> and <code class="docutils literal notranslate"><span class="pre">release/v0.2</span></code>, the git tags and the package indexes on 2026-12-14.</p>
+<strong>Done</strong> with the version that shipped it, or <strong>Pending</strong>. Work that is built but not yet
+released stays pending. Status checked against the code on <code class="docutils literal notranslate"><span class="pre">master</span></code> and <code class="docutils literal notranslate"><span class="pre">release/v0.3</span></code>,
+the git tags and PyPI on 2026-12-29.</p>
 <section id="at-a-glance">
 <h2>At a glance<a class="headerlink" href="#at-a-glance" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -488,12 +491,12 @@ code on <code class="docutils literal notranslate"><span class="pre">master</spa
 <tr class="row-odd"><td><p>0.0.2</p></td>
 <td><p>Alpha</p></td>
 <td><p>Tidy the alpha: API, docs, release tooling</p></td>
-<td><p>Done (tags pending)</p></td>
+<td><p>Done</p></td>
 </tr>
 <tr class="row-even"><td><p>0.1</p></td>
 <td><p>Beta</p></td>
 <td><p>Representations and core API</p></td>
-<td><p>Done: 0.1.0 on PyPI; 0.1.1 merged, not yet tagged</p></td>
+<td><p>Done: 0.1.0; 0.1.1 adds low-rank encoding</p></td>
 </tr>
 <tr class="row-odd"><td><p>0.2</p></td>
 <td><p>Beta</p></td>
@@ -503,7 +506,7 @@ code on <code class="docutils literal notranslate"><span class="pre">master</spa
 <tr class="row-even"><td><p>0.3</p></td>
 <td><p>Beta</p></td>
 <td><p>Image analysis and security</p></td>
-<td><p>Planned</p></td>
+<td><p>Pending: built on <code class="docutils literal notranslate"><span class="pre">release/v0.3</span></code>, not released</p></td>
 </tr>
 <tr class="row-odd"><td><p>0.4</p></td>
 <td><p>Beta</p></td>
@@ -583,7 +586,7 @@ MNIST example.</p></li>
 </tr>
 <tr class="row-odd"><td><p>Packaging</p></td>
 <td><p>Git tags per release</p></td>
-<td><p>Pending: only <code class="docutils literal notranslate"><span class="pre">v0.1.0</span></code> is tagged; <code class="docutils literal notranslate"><span class="pre">v0.0.1</span></code>, <code class="docutils literal notranslate"><span class="pre">v0.0.2</span></code> and <code class="docutils literal notranslate"><span class="pre">v0.1.1</span></code> are not</p></td>
+<td><p>Done for every release since 0.1.0; <code class="docutils literal notranslate"><span class="pre">v0.0.1</span></code> and <code class="docutils literal notranslate"><span class="pre">v0.0.2</span></code> were never tagged</p></td>
 </tr>
 <tr class="row-even"><td><p>Quality</p></td>
 <td><p>Coverage report in CI (<code class="docutils literal notranslate"><span class="pre">fail_under</span> <span class="pre">=</span> <span class="pre">90</span></code>)</p></td>
@@ -644,7 +647,7 @@ runs the example.</p>
 </tr>
 <tr class="row-even"><td><p>Encoders</p></td>
 <td><p>Low-rank (Schmidt) FRQI, NEQR and QPIE encoders, <code class="docutils literal notranslate"><span class="pre">compression_tradeoff</span></code></p></td>
-<td><p>Done (0.1.1, merged into <code class="docutils literal notranslate"><span class="pre">master</span></code>; tag and PyPI upload pending)</p></td>
+<td><p>Done (0.1.1)</p></td>
 </tr>
 </tbody>
 </table>
@@ -743,30 +746,87 @@ The NEQR circuit can follow once hardware-sized tests make sense (v0.5).</p>
 </section>
 <section id="beta-v0-3-image-analysis-and-security">
 <span id="beta-v03-image-analysis-and-security"></span><h2>Beta v0.3: image analysis and security<a class="headerlink" href="#beta-v0-3-image-analysis-and-security" title="Link to this heading">#</a></h2>
-<p><strong>Status:</strong> pending; nothing built yet.</p>
+<p><strong>Status:</strong> pending release. Every deliverable below is built on <code class="docutils literal notranslate"><span class="pre">release/v0.3</span></code>
+(<code class="docutils literal notranslate"><span class="pre">0.3.0</span></code>) and becomes <strong>Done</strong> when 0.3.0 ships.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Category</p></th>
-<th class="head"><p>Deliverables</p></th>
+<th class="head"><p>Deliverable</p></th>
+<th class="head"><p>Based on</p></th>
+<th class="head"><p>Status</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Morphology</p></td>
-<td><p>Erosion and dilation on binary NEQR images</p></td>
+<tr class="row-even"><td><p>Encoders</p></td>
+<td><p>Bit-plane encoder (<code class="docutils literal notranslate"><span class="pre">BRQIEncoder</span></code>)</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1109/ACCESS.2018.2871691">Li et al., 2018</a></p></td>
+<td><p>Pending (built)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Morphology</p></td>
+<td><p>Erosion and dilation on binary NEQR images (<code class="docutils literal notranslate"><span class="pre">neqr_erosion</span></code>, <code class="docutils literal notranslate"><span class="pre">neqr_dilation</span></code>)</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1007/s11128-014-0862-3">Yuan et al., 2015</a></p></td>
+<td><p>Pending (built)</p></td>
+</tr>
+<tr class="row-even"><td><p>Segmentation</p></td>
+<td><p>Histogram thresholding (<code class="docutils literal notranslate"><span class="pre">neqr_threshold</span></code>, <code class="docutils literal notranslate"><span class="pre">histogram_segmentation</span></code>)</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1016/j.tcs.2013.08.005">Caraiman, Manta, 2014</a></p></td>
+<td><p>Pending (built)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Segmentation</p></td>
-<td><p>Histogram thresholding; Q-Seg as a QUBO (simulated annealing locally, D-Wave optional)</p></td>
+<td><p>Q-Seg as a QUBO, simulated annealing locally, D-Wave optional (<code class="docutils literal notranslate"><span class="pre">qseg_segmentation</span></code>)</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1109/MCG.2024.3455012">Venkatesh et al., 2024</a> (<a class="reference external" href="https://arxiv.org/abs/2311.12912">arXiv:2311.12912</a>)</p></td>
+<td><p>Pending (built)</p></td>
 </tr>
-<tr class="row-even"><td><p>Features and matching</p></td>
-<td><p>Feature point extraction; swap-test image similarity; Grover pattern search</p></td>
+<tr class="row-even"><td><p>Features</p></td>
+<td><p>Feature point extraction (<code class="docutils literal notranslate"><span class="pre">neqr_feature_points</span></code>)</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1007/s11128-014-0842-7">Zhang et al., 2015</a></p></td>
+<td><p>Pending (built)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Matching</p></td>
+<td><p>Swap-test image similarity (<code class="docutils literal notranslate"><span class="pre">swap_test</span></code>, <code class="docutils literal notranslate"><span class="pre">image_similarity</span></code>)</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1103/PhysRevLett.87.167902">Buhrman et al., 2001</a></p></td>
+<td><p>Pending (built)</p></td>
+</tr>
+<tr class="row-even"><td><p>Matching</p></td>
+<td><p>Grover pattern search (<code class="docutils literal notranslate"><span class="pre">grover_pattern_search</span></code>)</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1103/PhysRevLett.79.325">Grover, 1997</a>; <a class="reference external" href="https://doi.org/10.1007/s11128-016-1364-2">Jiang, Dang, Wang, 2016</a>; <a class="reference external" href="https://doi.org/10.1007/s11128-017-1723-7">Dang et al., 2017</a></p></td>
+<td><p>Pending (built)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Security</p></td>
-<td><p>Watermarking (geometric and LSB), LSB steganography, encryption and scrambling; BRQI encoder</p></td>
+<td><p>LSB watermarking (<code class="docutils literal notranslate"><span class="pre">lsb_watermark_embed</span></code>, <code class="docutils literal notranslate"><span class="pre">lsb_watermark_extract</span></code>)</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1007/s10773-016-3046-3">Heidari, Naseri, 2016</a></p></td>
+<td><p>Pending (built)</p></td>
+</tr>
+<tr class="row-even"><td><p>Security</p></td>
+<td><p>Geometric watermarking (<code class="docutils literal notranslate"><span class="pre">geometric_watermark_embed</span></code>, <code class="docutils literal notranslate"><span class="pre">geometric_watermark_extract</span></code>)</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1016/j.ins.2011.09.028">Iliyasu et al., 2012</a></p></td>
+<td><p>Pending (built)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Security</p></td>
+<td><p>LSB steganography (<code class="docutils literal notranslate"><span class="pre">lsb_stego_embed</span></code>, <code class="docutils literal notranslate"><span class="pre">lsb_stego_extract</span></code>)</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1007/s10773-015-2640-0">Jiang, Zhao, Wang, 2016</a></p></td>
+<td><p>Pending (built)</p></td>
+</tr>
+<tr class="row-even"><td><p>Security</p></td>
+<td><p>Scrambling and geometric encryption, as demonstrations only (<code class="docutils literal notranslate"><span class="pre">scramble</span></code>, <code class="docutils literal notranslate"><span class="pre">geometric_encrypt</span></code>)</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1007/s10773-012-1274-8">Zhou et al., 2013</a></p></td>
+<td><p>Pending (built)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Release</p></td>
+<td><p>Tag <code class="docutils literal notranslate"><span class="pre">v0.3.0</span></code>, merge <code class="docutils literal notranslate"><span class="pre">release/v0.3</span></code> into <code class="docutils literal notranslate"><span class="pre">master</span></code>, PyPI upload</p></td>
+<td><p></p></td>
+<td><p>Pending</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><strong>Done when:</strong> watermark embed and extract recover the mark exactly on simulators.</p>
+<p><strong>Done when:</strong> watermark embed and extract recover the mark exactly on simulators.
+<code class="docutils literal notranslate"><span class="pre">tests/operations/test_watermarking.py</span></code> checks this for both watermarks.</p>
+<p>Two related papers are background, not the basis of the code.
+<a class="reference external" href="https://doi.org/10.1504/IJICA.2013.062955">Yan et al. (2013)</a> compare pairs of images in
+parallel with a single controlled Hadamard gate, not a swap test.
+<a class="reference external" href="https://doi.org/10.1103/PhysRevA.67.062311">Schützhold (2003)</a> finds patterns with the
+quantum Fourier transform, not with Grover search.</p>
 </section>
 <section id="beta-v0-4-quantum-neural-layers">
 <span id="beta-v04-quantum-neural-layers"></span><h2>Beta v0.4: quantum neural layers<a class="headerlink" href="#beta-v0-4-quantum-neural-layers" title="Link to this heading">#</a></h2>
@@ -987,9 +1047,9 @@ clouds. These are research directions rather than library basics.</p>
 <td><p>0.2</p></td>
 </tr>
 <tr class="row-odd"><td><p>BRQI</p></td>
-<td><p>one bit plane per qubit slice</p></td>
-<td><p>2n + 3</p></td>
-<td><p>Li et al., 2018</p></td>
+<td><p>one bit per (bit plane, position) address</p></td>
+<td><p>2n + 1 + ceil(log2 q), so 2n + 4 for 8 bits</p></td>
+<td><p><a class="reference external" href="https://doi.org/10.1109/ACCESS.2018.2871691">Li et al., 2018</a></p></td>
 <td><p>0.3</p></td>
 </tr>
 <tr class="row-even"><td><p>QRMW</p></td>
@@ -1111,9 +1171,9 @@ clouds. These are research directions rather than library basics.</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1146,7 +1206,7 @@ clouds. These are research directions rather than library basics.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

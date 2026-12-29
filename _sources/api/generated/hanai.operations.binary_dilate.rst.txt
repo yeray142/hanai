@@ -1,0 +1,6 @@
+﻿binary\_dilate
+==============
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: binary_dilate

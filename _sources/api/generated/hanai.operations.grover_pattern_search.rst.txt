@@ -1,0 +1,6 @@
+﻿grover\_pattern\_search
+=======================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: grover_pattern_search

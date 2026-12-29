@@ -1,0 +1,6 @@
+﻿unscramble
+==========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: unscramble

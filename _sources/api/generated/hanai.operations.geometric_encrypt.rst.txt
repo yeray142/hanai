@@ -1,0 +1,6 @@
+﻿geometric\_encrypt
+==================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: geometric_encrypt

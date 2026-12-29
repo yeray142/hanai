@@ -1,0 +1,6 @@
+﻿qseg\_segmentation
+==================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: qseg_segmentation

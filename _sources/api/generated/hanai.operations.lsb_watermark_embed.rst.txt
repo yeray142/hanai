@@ -1,0 +1,6 @@
+﻿lsb\_watermark\_embed
+=====================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: lsb_watermark_embed

@@ -1,0 +1,6 @@
+﻿histogram\_segmentation
+=======================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: histogram_segmentation

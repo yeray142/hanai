@@ -1,0 +1,6 @@
+﻿neqr\_threshold
+===============
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: neqr_threshold

@@ -1,0 +1,6 @@
+﻿neqr\_dilation
+==============
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: neqr_dilation

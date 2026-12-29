@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Image operations &#8212; Hanai 0.2.2</title>
+    <title>Image operations &#8212; Hanai 0.3.0</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -35,19 +35,21 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=000c92bf"></script>
+    <script src="../_static/documentation_options.js?v=e259d695"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=fd10adb8"></script>
     <script src="../_static/gallery.js?v=ede0f0aa"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guide/operations';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="icon" href="../_static/logo-mark.svg"/>
@@ -58,7 +60,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.2" />
+  <meta name="docsearch:version" content="0.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -80,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -95,7 +98,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -193,10 +196,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -249,10 +252,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -461,6 +464,10 @@
 <h1>Image operations<a class="headerlink" href="#image-operations" title="Link to this heading">#</a></h1>
 <p><a class="reference internal" href="../api/operations.html#module-hanai.operations" title="hanai.operations"><code class="xref py py-mod docutils literal notranslate"><span class="pre">hanai.operations</span></code></a> holds quantum image processing that involves no learning:
 circuits that act on an image already loaded by an encoder.</p>
+<p>The analysis and security functions, from <a class="reference internal" href="#binary-morphology">morphology</a> onwards, work
+one level higher: most take an image array, build and simulate the circuit, and return
+an array. They read exact probabilities from a simulator, so keep the images small. They
+show how the algorithms work and make no claim of a speed-up over classical code.</p>
 <section id="finding-the-row-and-column-registers">
 <h2>Finding the row and column registers<a class="headerlink" href="#finding-the-row-and-column-registers" title="Link to this heading">#</a></h2>
 <p>Operations take the wires they act on, so first split the encoder’s wires into the row
@@ -921,6 +928,235 @@ The four clean work wires hold a reusable scratch bit and three swap flags.
 Keep the flags until you reverse the computation. See the
 <a class="reference internal" href="../tutorials/median_denoising.html"><span class="doc">worked example</span></a> for a superposition test.</p>
 </section>
+<section id="binary-morphology">
+<h2>Binary morphology<a class="headerlink" href="#binary-morphology" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/hanai.operations.neqr_erosion.html#hanai.operations.neqr_erosion" title="hanai.operations.neqr_erosion"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_erosion()</span></code></a> keeps a pixel when its whole neighbourhood is set,
+and <a class="reference internal" href="../api/generated/hanai.operations.neqr_dilation.html#hanai.operations.neqr_dilation" title="hanai.operations.neqr_dilation"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_dilation()</span></code></a> sets it when any neighbour is. Shifted copies
+of the binary image are loaded at a shared address, and one reversible AND or OR writes
+the result, adapted from <a class="reference external" href="https://doi.org/10.1007/s11128-014-0862-3">Yuan et al. (2015)</a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">neqr_dilation</span><span class="p">,</span> <span class="n">neqr_erosion</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">image</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># a 3x3 square</span>
+
+<span class="n">eroded</span> <span class="o">=</span> <span class="n">neqr_erosion</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>    <span class="c1"># default: five-pixel cross</span>
+<span class="n">dilated</span> <span class="o">=</span> <span class="n">neqr_dilation</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">eroded</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]</span>  <span class="c1"># only the centre survives</span>
+<span class="k">assert</span> <span class="n">dilated</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">21</span>                       <span class="c1"># everything but the four corners</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Borders wrap around on both axes. Pad the image with zeros if you do not want that.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">structure</span></code> takes any binary footprint with odd sides. Above nine active cells, the
+footprint is split into groups whose results are combined classically.</p></li>
+<li><p><a class="reference internal" href="../api/generated/hanai.operations.binary_erode.html#hanai.operations.binary_erode" title="hanai.operations.binary_erode"><code class="xref py py-func docutils literal notranslate"><span class="pre">binary_erode()</span></code></a> and <a class="reference internal" href="../api/generated/hanai.operations.binary_dilate.html#hanai.operations.binary_dilate" title="hanai.operations.binary_dilate"><code class="xref py py-func docutils literal notranslate"><span class="pre">binary_dilate()</span></code></a> are
+the gates for one neighbourhood, to use in your own circuit.</p></li>
+</ul>
+</section>
+<section id="thresholding-and-histogram-segmentation">
+<h2>Thresholding and histogram segmentation<a class="headerlink" href="#thresholding-and-histogram-segmentation" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/hanai.operations.neqr_threshold.html#hanai.operations.neqr_threshold" title="hanai.operations.neqr_threshold"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_threshold()</span></code></a> marks the pixels at or above a threshold with
+<a class="reference internal" href="../api/generated/hanai.operations.quantum_partition.html#hanai.operations.quantum_partition" title="hanai.operations.quantum_partition"><code class="xref py py-func docutils literal notranslate"><span class="pre">quantum_partition()</span></code></a> on the intensity register.
+<a class="reference internal" href="../api/generated/hanai.operations.histogram_segmentation.html#hanai.operations.histogram_segmentation" title="hanai.operations.histogram_segmentation"><code class="xref py py-func docutils literal notranslate"><span class="pre">histogram_segmentation()</span></code></a> measures the grey-level histogram of the
+NEQR state, picks the split classically with Otsu’s method, and applies the same circuit.
+It is inspired by <a class="reference external" href="https://doi.org/10.1016/j.tcs.2013.08.005">Caraiman and Manta (2014)</a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">histogram_segmentation</span><span class="p">,</span> <span class="n">neqr_threshold</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">]])</span>
+<span class="n">mask</span> <span class="o">=</span> <span class="n">neqr_threshold</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">histogram_segmentation</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>  <span class="c1"># threshold found for you</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
+
+<span class="n">three</span> <span class="o">=</span> <span class="n">histogram_segmentation</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">thresholds</span><span class="o">=</span><span class="p">[</span><span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">],</span> <span class="n">intensity_bits</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">three</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]]</span>
+</pre></div>
+</div>
+<p>Pixels are rounded to <code class="docutils literal notranslate"><span class="pre">2^q</span></code> grey levels before the comparison, and a pixel equal to a
+threshold goes to the upper class. A constant image gets label 0 everywhere.</p>
+</section>
+<section id="q-seg-segmentation-as-a-graph-cut">
+<h2>Q-Seg: segmentation as a graph cut<a class="headerlink" href="#q-seg-segmentation-as-a-graph-cut" title="Link to this heading">#</a></h2>
+<p>Q-Seg (<a class="reference external" href="https://doi.org/10.1109/MCG.2024.3455012">Venkatesh, Macaluso, Nuske, Klusch and Dengel, 2024</a>,
+<a class="reference external" href="https://arxiv.org/abs/2311.12912">arXiv:2311.12912</a>) treats pixels as nodes of a grid and
+looks for the cheapest cut. Neighbours that look alike get a positive weight and
+neighbours that differ a negative one, so the binary labels <code class="docutils literal notranslate"><span class="pre">x</span></code> that minimise</p>
+<div class="math notranslate nohighlight">
+\[E(x) = \sum_{(i,j)} w_{ij}\,(x_i - x_j)^2 = x^T Q\, x\]</div>
+<p>separate the image where it changes. This is a QUBO (quadratic unconstrained binary
+optimisation), the form a quantum annealer accepts.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">qseg_qubo</span><span class="p">,</span> <span class="n">qseg_segmentation</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">]]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+<span class="n">mask</span> <span class="o">=</span> <span class="n">qseg_segmentation</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">mask</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">mask</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">mask</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">:]</span> <span class="o">!=</span> <span class="n">mask</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+
+<span class="n">Q</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">qseg_qubo</span><span class="p">(</span><span class="n">image</span><span class="p">),</span> <span class="n">mask</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">x</span> <span class="o">@</span> <span class="n">Q</span> <span class="o">@</span> <span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">@</span> <span class="n">Q</span> <span class="o">@</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">x</span><span class="p">))</span>  <span class="c1"># swapping the labels costs nothing</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The two labels are interchangeable: compare masks up to a swap.</p></li>
+<li><p>The default solver is <a class="reference internal" href="../api/generated/hanai.operations.simulated_annealing.html#hanai.operations.simulated_annealing" title="hanai.operations.simulated_annealing"><code class="xref py py-func docutils literal notranslate"><span class="pre">simulated_annealing()</span></code></a>, a classical NumPy
+heuristic. It is reproducible with <code class="docutils literal notranslate"><span class="pre">seed</span></code>, but does not guarantee the optimum.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">solver=&quot;dwave&quot;</span></code> sends the problem to a D-Wave machine. It needs the separate
+<code class="docutils literal notranslate"><span class="pre">dwave-system</span></code> package and a configured account, and <strong>running it may cost money</strong>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Q</span></code> is a dense <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">x</span> <span class="pre">N</span></code> matrix for <code class="docutils literal notranslate"><span class="pre">N</span></code> pixels, so memory grows quadratically.</p></li>
+</ul>
+</section>
+<section id="feature-points">
+<h2>Feature points<a class="headerlink" href="#feature-points" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/hanai.operations.neqr_feature_points.html#hanai.operations.neqr_feature_points" title="hanai.operations.neqr_feature_points"><code class="xref py py-func docutils literal notranslate"><span class="pre">neqr_feature_points()</span></code></a> finds pixels that are strictly brighter or
+strictly darker than all their neighbours by at least <code class="docutils literal notranslate"><span class="pre">threshold</span></code>. Each difference comes
+from an exact NEQR subtraction circuit, and the signs are combined classically. The idea
+of local features on NEQR images follows
+<a class="reference external" href="https://doi.org/10.1007/s11128-014-0842-7">Zhang et al. (2015)</a>; the strict-extremum rule
+is Hanai’s own.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">neqr_feature_points</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="n">image</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">image</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span>  <span class="c1"># one peak and one pit</span>
+<span class="n">points</span> <span class="o">=</span> <span class="n">neqr_feature_points</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">wrap</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">argwhere</span><span class="p">(</span><span class="n">points</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">connectivity=8</span></code> to include diagonal neighbours. With <code class="docutils literal notranslate"><span class="pre">wrap=False</span></code> the outermost rows
+and columns are never marked.</p>
+</section>
+<section id="comparing-images-with-the-swap-test">
+<h2>Comparing images with the swap test<a class="headerlink" href="#comparing-images-with-the-swap-test" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/hanai.operations.swap_test.html#hanai.operations.swap_test" title="hanai.operations.swap_test"><code class="xref py py-func docutils literal notranslate"><span class="pre">swap_test()</span></code></a> compares two registers with one ancilla
+(<a class="reference external" href="https://doi.org/10.1103/PhysRevLett.87.167902">Buhrman, Cleve, Watrous and de Wolf, 2001</a>).
+For independent pure states, <code class="docutils literal notranslate"><span class="pre">&lt;Z&gt;</span></code> on the ancilla is the squared overlap.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pennylane</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">qml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">image_similarity</span><span class="p">,</span> <span class="n">swap_test</span>
+
+<span class="nd">@qml</span><span class="o">.</span><span class="n">qnode</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"default.qubit"</span><span class="p">,</span> <span class="n">wires</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">overlap</span><span class="p">():</span>
+    <span class="n">qml</span><span class="o">.</span><span class="n">Hadamard</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                   <span class="c1"># |+&gt; against |0&gt;</span>
+    <span class="n">swap_test</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ancilla</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">qml</span><span class="o">.</span><span class="n">expval</span><span class="p">(</span><span class="n">qml</span><span class="o">.</span><span class="n">Z</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">overlap</span><span class="p">(),</span> <span class="mf">0.5</span><span class="p">)</span>
+
+<span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]])</span>
+<span class="k">assert</span> <span class="n">image_similarity</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="mf">0.75</span>  <span class="c1"># three of four pixels match</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="../api/generated/hanai.operations.image_similarity.html#hanai.operations.image_similarity" title="hanai.operations.image_similarity"><code class="xref py py-func docutils literal notranslate"><span class="pre">image_similarity()</span></code></a> runs the test at every address of two NEQR
+images at once and returns the fraction of pixels with the same grey level. A tiny change
+in brightness therefore counts as a full mismatch. Comparing images in parallel was
+proposed by <a class="reference external" href="https://doi.org/10.1504/IJICA.2013.062955">Yan et al. (2013)</a>, whose circuit
+uses a single controlled Hadamard gate, not a swap test.</p>
+</section>
+<section id="finding-a-pattern-with-grover-search">
+<h2>Finding a pattern with Grover search<a class="headerlink" href="#finding-a-pattern-with-grover-search" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/hanai.operations.grover_pattern_search.html#hanai.operations.grover_pattern_search" title="hanai.operations.grover_pattern_search"><code class="xref py py-func docutils literal notranslate"><span class="pre">grover_pattern_search()</span></code></a> returns every position where a small
+binary pattern matches exactly. A reversible counter adds up the disagreeing pixels, and
+Grover’s algorithm (<a class="reference external" href="https://doi.org/10.1103/PhysRevLett.79.325">Grover, 1997</a>) amplifies
+the positions where the count is zero.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">grover_pattern_search</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">image</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">assert</span> <span class="n">grover_pattern_search</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">))</span> <span class="o">==</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+<span class="k">assert</span> <span class="n">grover_pattern_search</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">))</span> <span class="o">==</span> <span class="p">[]</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Coordinates are the <code class="docutils literal notranslate"><span class="pre">(row,</span> <span class="pre">column)</span></code> of the pattern’s top-left corner. <code class="docutils literal notranslate"><span class="pre">wrap=True</span></code> also
+finds matches that continue across a border.</p></li>
+<li><p>The number of Grover rounds depends on the number of matches. The function first counts
+them exactly from simulator probabilities, which a real device could not do.</p></li>
+<li><p>The approach adapts <a class="reference external" href="https://doi.org/10.1007/s11128-016-1364-2">Jiang, Dang and Wang (2016)</a>
+and its <a class="reference external" href="https://doi.org/10.1007/s11128-017-1723-7">improved version by Dang et al. (2017)</a>.
+<a class="reference external" href="https://doi.org/10.1103/PhysRevA.67.062311">Schützhold (2003)</a> is an earlier,
+different route to quantum pattern recognition, based on the quantum Fourier transform.</p></li>
+</ul>
+</section>
+<section id="watermarking">
+<h2>Watermarking<a class="headerlink" href="#watermarking" title="Link to this heading">#</a></h2>
+<p>Both methods are <strong>blind</strong>: you read the mark without the original image. On a lossless
+copy they recover it exactly.</p>
+<p><a class="reference internal" href="../api/generated/hanai.operations.lsb_watermark_embed.html#hanai.operations.lsb_watermark_embed" title="hanai.operations.lsb_watermark_embed"><code class="xref py py-func docutils literal notranslate"><span class="pre">lsb_watermark_embed()</span></code></a> hides one bit per pixel. It loads the cover
+and the mark at a shared address and exchanges the least significant bit of each pixel
+with a <code class="docutils literal notranslate"><span class="pre">SWAP</span></code>, adapted from
+<a class="reference external" href="https://doi.org/10.1007/s10773-016-3046-3">Heidari and Naseri (2016)</a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">lsb_watermark_embed</span><span class="p">,</span> <span class="n">lsb_watermark_extract</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">cover</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">mark</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">marked</span><span class="p">,</span> <span class="n">old_bits</span> <span class="o">=</span> <span class="n">lsb_watermark_embed</span><span class="p">(</span><span class="n">cover</span><span class="p">,</span> <span class="n">mark</span><span class="p">,</span> <span class="n">return_lsb</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">lsb_watermark_extract</span><span class="p">(</span><span class="n">marked</span><span class="p">),</span> <span class="n">mark</span><span class="p">)</span>
+
+<span class="n">restored</span> <span class="o">=</span> <span class="n">lsb_watermark_embed</span><span class="p">(</span><span class="n">marked</span><span class="p">,</span> <span class="n">old_bits</span><span class="p">)</span>   <span class="c1"># put the old bits back</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">restored</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">cover</span> <span class="o">*</span> <span class="mi">255</span><span class="p">)</span> <span class="o">/</span> <span class="mi">255</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="../api/generated/hanai.operations.geometric_watermark_embed.html#hanai.operations.geometric_watermark_embed" title="hanai.operations.geometric_watermark_embed"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometric_watermark_embed()</span></code></a> hides one bit per block by mirroring
+blocks, inspired by the restricted geometric transformations of
+<a class="reference external" href="https://doi.org/10.1016/j.ins.2011.09.028">Iliyasu, Le, Dong and Hirota (2012)</a>. Pixel
+values stay the same and only their positions change.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">geometric_watermark_embed</span><span class="p">,</span> <span class="n">geometric_watermark_extract</span>
+
+<span class="n">bits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>                  <span class="c1"># one bit per 2x2 block</span>
+<span class="n">moved</span> <span class="o">=</span> <span class="n">geometric_watermark_embed</span><span class="p">(</span><span class="n">cover</span><span class="p">,</span> <span class="n">bits</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">geometric_watermark_extract</span><span class="p">(</span><span class="n">moved</span><span class="p">),</span> <span class="n">bits</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">moved</span><span class="o">.</span><span class="n">ravel</span><span class="p">()),</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">cover</span><span class="o">.</span><span class="n">ravel</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p>A block that equals its own mirror image cannot hold a bit, so flat or symmetric blocks
+raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Use a larger <code class="docutils literal notranslate"><span class="pre">block_shape</span></code> or the other <code class="docutils literal notranslate"><span class="pre">axis</span></code>. Neither watermark
+proves ownership, and lossy compression, resizing or a different <code class="docutils literal notranslate"><span class="pre">intensity_bits</span></code> can
+destroy it.</p>
+</section>
+<section id="steganography">
+<h2>Steganography<a class="headerlink" href="#steganography" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/generated/hanai.operations.lsb_stego_embed.html#hanai.operations.lsb_stego_embed" title="hanai.operations.lsb_stego_embed"><code class="xref py py-func docutils literal notranslate"><span class="pre">lsb_stego_embed()</span></code></a> hides a sequence of bits, one per pixel in
+row-major order, with the same <code class="docutils literal notranslate"><span class="pre">SWAP</span></code> circuit. It is adapted from
+<a class="reference external" href="https://doi.org/10.1007/s10773-015-2640-0">Jiang, Zhao and Wang (2016)</a>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">lsb_stego_embed</span><span class="p">,</span> <span class="n">lsb_stego_extract</span>
+
+<span class="n">payload</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unpackbits</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="sa">b</span><span class="s2">"Hi"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">))</span>  <span class="c1"># 16 bits</span>
+<span class="n">stego</span> <span class="o">=</span> <span class="n">lsb_stego_embed</span><span class="p">(</span><span class="n">cover</span><span class="p">,</span> <span class="n">payload</span><span class="p">)</span>                        <span class="c1"># fills the 4x4 cover</span>
+<span class="n">found</span> <span class="o">=</span> <span class="n">lsb_stego_extract</span><span class="p">(</span><span class="n">stego</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">packbits</span><span class="p">(</span><span class="n">found</span><span class="p">)</span><span class="o">.</span><span class="n">tobytes</span><span class="p">()</span> <span class="o">==</span> <span class="sa">b</span><span class="s2">"Hi"</span>
+</pre></div>
+</div>
+<p>The capacity is <code class="docutils literal notranslate"><span class="pre">cover.size</span> <span class="pre">-</span> <span class="pre">offset</span></code> bits. Nothing in the image records the length or
+the <code class="docutils literal notranslate"><span class="pre">offset</span></code>, so keep both. The payload is hidden from casual view, not encrypted.</p>
+</section>
+<section id="scrambling-and-geometric-encryption">
+<h2>Scrambling and geometric encryption<a class="headerlink" href="#scrambling-and-geometric-encryption" title="Link to this heading">#</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>These functions are quantum image processing demonstrations. They are <strong>not
+cryptographically secure</strong>: they only move pixels, so every value and the whole histogram
+stay visible. Do not use them to protect real images.</p>
+</div>
+<p><a class="reference internal" href="../api/generated/hanai.operations.scramble.html#hanai.operations.scramble" title="hanai.operations.scramble"><code class="xref py py-func docutils literal notranslate"><span class="pre">scramble()</span></code></a> reorders pixels with any permutation, and
+<a class="reference internal" href="../api/generated/hanai.operations.geometric_encrypt.html#hanai.operations.geometric_encrypt" title="hanai.operations.geometric_encrypt"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometric_encrypt()</span></code></a> combines quarter turns, a mirror and cyclic
+shifts, inspired by <a class="reference external" href="https://doi.org/10.1007/s10773-012-1274-8">Zhou, Wu, Zhang and Shen (2013)</a>.
+Each inverse runs the adjoint circuit with the same parameters.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">hanai.operations</span><span class="w"> </span><span class="kn">import</span> <span class="n">geometric_decrypt</span><span class="p">,</span> <span class="n">geometric_encrypt</span><span class="p">,</span> <span class="n">scramble</span><span class="p">,</span> <span class="n">unscramble</span>
+
+<span class="n">order</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">cover</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+<span class="n">mixed</span> <span class="o">=</span> <span class="n">scramble</span><span class="p">(</span><span class="n">cover</span><span class="p">,</span> <span class="n">order</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">mixed</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">cover</span><span class="o">.</span><span class="n">ravel</span><span class="p">()[</span><span class="n">order</span><span class="p">])</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">unscramble</span><span class="p">(</span><span class="n">mixed</span><span class="p">,</span> <span class="n">order</span><span class="p">),</span> <span class="n">cover</span><span class="p">)</span>
+
+<span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># quarter turns, mirror, rows down, columns right</span>
+<span class="n">hidden</span> <span class="o">=</span> <span class="n">geometric_encrypt</span><span class="p">(</span><span class="n">cover</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">hidden</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">roll</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">fliplr</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">rot90</span><span class="p">(</span><span class="n">cover</span><span class="p">)),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">geometric_decrypt</span><span class="p">(</span><span class="n">hidden</span><span class="p">,</span> <span class="n">key</span><span class="p">),</span> <span class="n">cover</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">geometric_encrypt</span></code> needs sides that are powers of two, and a square image for an odd
+number of quarter turns. <code class="docutils literal notranslate"><span class="pre">scramble</span></code> works on any size.</p>
+</section>
 </section>
 
 
@@ -987,6 +1223,15 @@ Keep the flags until you reverse the computation. See the
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fully-quantum-edge-detection-on-neqr">Fully quantum edge detection on NEQR</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sobel-and-laplacian-edge-detection">Sobel and Laplacian edge detection</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#median-denoising-on-neqr">Median denoising on NEQR</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#binary-morphology">Binary morphology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thresholding-and-histogram-segmentation">Thresholding and histogram segmentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#q-seg-segmentation-as-a-graph-cut">Q-Seg: segmentation as a graph cut</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-points">Feature points</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-images-with-the-swap-test">Comparing images with the swap test</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-a-pattern-with-grover-search">Finding a pattern with Grover search</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#watermarking">Watermarking</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#steganography">Steganography</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scrambling-and-geometric-encryption">Scrambling and geometric encryption</a></li>
 </ul>
   </nav></div>
 
@@ -1027,9 +1272,9 @@ Keep the flags until you reverse the computation. See the
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1062,7 +1307,7 @@ Keep the flags until you reverse the computation. See the
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

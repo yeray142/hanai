@@ -1,0 +1,6 @@
+﻿lsb\_watermark\_extract
+=======================
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: lsb_watermark_extract

@@ -1,0 +1,6 @@
+﻿qseg\_qubo
+==========
+
+.. currentmodule:: hanai.operations
+
+.. autofunction:: qseg_qubo

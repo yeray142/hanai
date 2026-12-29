@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>hanai.operations &#8212; Hanai 0.2.2</title>
+    <title>hanai.operations &#8212; Hanai 0.3.0</title>
   
   
   
@@ -25,9 +25,9 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="../_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
@@ -35,13 +35,13 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d4c4cad" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="../_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../_static/documentation_options.js?v=000c92bf"></script>
+    <script src="../_static/documentation_options.js?v=e259d695"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -60,7 +60,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.2" />
+  <meta name="docsearch:version" content="0.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -82,7 +82,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="../search.html"
@@ -97,7 +98,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -195,10 +196,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -251,10 +252,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -397,6 +398,7 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.ImageEncoder.html">ImageEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.FRQIEncoder.html">FRQIEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.NEQREncoder.html">NEQREncoder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.BRQIEncoder.html">BRQIEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.GQIREncoder.html">GQIREncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.QUALPIEncoder.html">QUALPIEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.RealKetEncoder.html">RealKetEncoder</a></li>
@@ -408,6 +410,7 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.QSMCEncoder.html">QSMCEncoder</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.frqi_embedding.html">frqi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.neqr_embedding.html">neqr_embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.brqi_embedding.html">brqi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.gqir_embedding.html">gqir_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.qualpi_embedding.html">qualpi_embedding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.encoders.real_ket_embedding.html">real_ket_embedding</a></li>
@@ -462,6 +465,29 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.quantum_partition.html">quantum_partition</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.quantum_median3.html">quantum_median3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_median_filter.html">neqr_median_filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.binary_erode.html">binary_erode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.binary_dilate.html">binary_dilate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_erosion.html">neqr_erosion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_dilation.html">neqr_dilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_threshold.html">neqr_threshold</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.histogram_segmentation.html">histogram_segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.qseg_qubo.html">qseg_qubo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.simulated_annealing.html">simulated_annealing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.qseg_segmentation.html">qseg_segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.neqr_feature_points.html">neqr_feature_points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.swap_test.html">swap_test</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.image_similarity.html">image_similarity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.grover_pattern_search.html">grover_pattern_search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.lsb_watermark_embed.html">lsb_watermark_embed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.lsb_watermark_extract.html">lsb_watermark_extract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.geometric_watermark_embed.html">geometric_watermark_embed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.geometric_watermark_extract.html">geometric_watermark_extract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.lsb_stego_embed.html">lsb_stego_embed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.lsb_stego_extract.html">lsb_stego_extract</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.scramble.html">scramble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.unscramble.html">unscramble</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.geometric_encrypt.html">geometric_encrypt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/hanai.operations.geometric_decrypt.html">geometric_decrypt</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="qnn.html">hanai.qnn</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -555,7 +581,11 @@ acting on the position qubits; pixel-wise and colour operations (inversion, colo
 shifts, channel swaps); Fourier, Hadamard and wavelet transforms; frequency-domain
 filtering; and edge detection (QHED, QSobel, Laplacian, and fully quantum NEQR edge
 detection with exact arithmetic and QPA thresholding). They act on images already
-loaded with <a class="reference internal" href="encoders.html#module-hanai.encoders" title="hanai.encoders"><code class="xref py py-mod docutils literal notranslate"><span class="pre">hanai.encoders</span></code></a> or with amplitude encoding.</p>
+loaded with <a class="reference internal" href="encoders.html#module-hanai.encoders" title="hanai.encoders"><code class="xref py py-mod docutils literal notranslate"><span class="pre">hanai.encoders</span></code></a> or with amplitude encoding. Image analysis
+also includes binary morphology, thresholding, Q-Seg, local extrema,
+swap-test comparison and Grover pattern search. Watermarking, steganography
+and reversible image permutations are teaching examples. These permutations
+are not cryptographically secure encryption.</p>
 <p>Operations take the wires they act on, so you apply them inside your own QNode after an
 encoder. See <a class="reference internal" href="../guide/operations.html"><span class="doc">Image operations</span></a> and the <a class="reference internal" href="../tutorials/image_transforms.html"><span class="doc">Flip and rotate images with quantum gates</span></a> and
 <a class="reference internal" href="../tutorials/edge_detection.html"><span class="doc">Quantum edge detection with QHED</span></a> tutorials.</p>
@@ -770,6 +800,133 @@ detection on NEQR images with exact arithmetic (Sun, 2026).</p>
 </table>
 </div>
 </section>
+<section id="morphology">
+<h2>Morphology<a class="headerlink" href="#morphology" title="Link to this heading">#</a></h2>
+<p>Erosion and dilation of binary images with wrap-around borders (Yuan et al., 2015).
+<code class="docutils literal notranslate"><span class="pre">binary_erode</span></code> and <code class="docutils literal notranslate"><span class="pre">binary_dilate</span></code> are the circuits on one neighbourhood; the
+<code class="docutils literal notranslate"><span class="pre">neqr_*</span></code> functions simulate a whole image.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.binary_erode.html#hanai.operations.binary_erode" title="hanai.operations.binary_erode"><code class="xref py py-obj docutils literal notranslate"><span class="pre">binary_erode</span></code></a></p></td>
+<td><p>XOR the AND of a binary neighbourhood into a target wire.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.binary_dilate.html#hanai.operations.binary_dilate" title="hanai.operations.binary_dilate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">binary_dilate</span></code></a></p></td>
+<td><p>XOR the OR of a binary neighbourhood into a target wire.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.neqr_erosion.html#hanai.operations.neqr_erosion" title="hanai.operations.neqr_erosion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">neqr_erosion</span></code></a></p></td>
+<td><p>Erode a binary image with wrap-around on both axes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.neqr_dilation.html#hanai.operations.neqr_dilation" title="hanai.operations.neqr_dilation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">neqr_dilation</span></code></a></p></td>
+<td><p>Dilate a binary image with wrap-around on both axes.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="segmentation">
+<h2>Segmentation<a class="headerlink" href="#segmentation" title="Link to this heading">#</a></h2>
+<p>Thresholding on the NEQR intensity register (after Caraiman and Manta, 2014), and Q-Seg,
+a graph cut written as a QUBO (Venkatesh et al., 2024). The QUBO is solved locally by
+simulated annealing unless you choose the D-Wave solver.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.neqr_threshold.html#hanai.operations.neqr_threshold" title="hanai.operations.neqr_threshold"><code class="xref py py-obj docutils literal notranslate"><span class="pre">neqr_threshold</span></code></a></p></td>
+<td><p>Mark quantised pixels greater than or equal to a normalised threshold.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.histogram_segmentation.html#hanai.operations.histogram_segmentation" title="hanai.operations.histogram_segmentation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">histogram_segmentation</span></code></a></p></td>
+<td><p>Label pixels using a measured histogram or fixed grey-level boundaries.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.qseg_qubo.html#hanai.operations.qseg_qubo" title="hanai.operations.qseg_qubo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qseg_qubo</span></code></a></p></td>
+<td><p>Build the dense quadratic unconstrained binary optimisation matrix.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.simulated_annealing.html#hanai.operations.simulated_annealing" title="hanai.operations.simulated_annealing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">simulated_annealing</span></code></a></p></td>
+<td><p>Minimise a binary quadratic energy with pure NumPy Metropolis sweeps.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.qseg_segmentation.html#hanai.operations.qseg_segmentation" title="hanai.operations.qseg_segmentation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">qseg_segmentation</span></code></a></p></td>
+<td><p>Partition a small image into two interchangeable labels with Q-Seg.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="features-and-matching">
+<h2>Features and matching<a class="headerlink" href="#features-and-matching" title="Link to this heading">#</a></h2>
+<p>Local extrema from exact NEQR differences (after Zhang et al., 2015), the swap test
+(Buhrman et al., 2001) and exact binary pattern search with Grover’s algorithm
+(Grover, 1997; Jiang, Dang and Wang, 2016).</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.neqr_feature_points.html#hanai.operations.neqr_feature_points" title="hanai.operations.neqr_feature_points"><code class="xref py py-obj docutils literal notranslate"><span class="pre">neqr_feature_points</span></code></a></p></td>
+<td><p>Find strict local maxima and minima with a minimum contrast.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.swap_test.html#hanai.operations.swap_test" title="hanai.operations.swap_test"><code class="xref py py-obj docutils literal notranslate"><span class="pre">swap_test</span></code></a></p></td>
+<td><p>Queue a swap test on two equally sized registers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.image_similarity.html#hanai.operations.image_similarity" title="hanai.operations.image_similarity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">image_similarity</span></code></a></p></td>
+<td><p>Return the fraction of pixels with equal NEQR grey levels.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.grover_pattern_search.html#hanai.operations.grover_pattern_search" title="hanai.operations.grover_pattern_search"><code class="xref py py-obj docutils literal notranslate"><span class="pre">grover_pattern_search</span></code></a></p></td>
+<td><p>Find all exact binary matches using Grover amplitude amplification.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="watermarking-and-steganography">
+<h2>Watermarking and steganography<a class="headerlink" href="#watermarking-and-steganography" title="Link to this heading">#</a></h2>
+<p>Blind embedding and extraction: no original cover is needed to read the mark or the
+payload. Based on Heidari and Naseri (2016), Iliyasu et al. (2012) and Jiang, Zhao and
+Wang (2016).</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.lsb_watermark_embed.html#hanai.operations.lsb_watermark_embed" title="hanai.operations.lsb_watermark_embed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lsb_watermark_embed</span></code></a></p></td>
+<td><p>Swap a binary mark into the least significant bit of each NEQR pixel.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.lsb_watermark_extract.html#hanai.operations.lsb_watermark_extract" title="hanai.operations.lsb_watermark_extract"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lsb_watermark_extract</span></code></a></p></td>
+<td><p>Extract the NEQR low plane into a clean wire with SWAP.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.geometric_watermark_embed.html#hanai.operations.geometric_watermark_embed" title="hanai.operations.geometric_watermark_embed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometric_watermark_embed</span></code></a></p></td>
+<td><p>Encode one bit per block by reflecting selected blocks on a circuit.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.geometric_watermark_extract.html#hanai.operations.geometric_watermark_extract" title="hanai.operations.geometric_watermark_extract"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometric_watermark_extract</span></code></a></p></td>
+<td><p>Read the orientation of each block by classical comparison.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.lsb_stego_embed.html#hanai.operations.lsb_stego_embed" title="hanai.operations.lsb_stego_embed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lsb_stego_embed</span></code></a></p></td>
+<td><p>Hide a flat bit sequence in successive NEQR least significant bits.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.lsb_stego_extract.html#hanai.operations.lsb_stego_extract" title="hanai.operations.lsb_stego_extract"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lsb_stego_extract</span></code></a></p></td>
+<td><p>Recover a known number of bits from an NEQR low plane.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="encryption-and-scrambling">
+<h2>Encryption and scrambling<a class="headerlink" href="#encryption-and-scrambling" title="Link to this heading">#</a></h2>
+<p>Reversible pixel permutations, after Zhou et al. (2013).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>These are quantum image processing demonstrations and are <strong>not cryptographically
+secure</strong>. Every pixel value survives unchanged. Do not use them to protect data.</p>
+</div>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.scramble.html#hanai.operations.scramble" title="hanai.operations.scramble"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scramble</span></code></a></p></td>
+<td><p>Reorder pixels by reversible swaps of basis addresses.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.unscramble.html#hanai.operations.unscramble" title="hanai.operations.unscramble"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unscramble</span></code></a></p></td>
+<td><p>Undo <a class="reference internal" href="generated/hanai.operations.scramble.html#hanai.operations.scramble" title="hanai.operations.scramble"><code class="xref py py-func docutils literal notranslate"><span class="pre">scramble()</span></code></a> by applying its adjoint circuit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/hanai.operations.geometric_encrypt.html#hanai.operations.geometric_encrypt" title="hanai.operations.geometric_encrypt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometric_encrypt</span></code></a></p></td>
+<td><p>Apply a rotation, optional mirror and cyclic shifts to image addresses.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/hanai.operations.geometric_decrypt.html#hanai.operations.geometric_decrypt" title="hanai.operations.geometric_decrypt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geometric_decrypt</span></code></a></p></td>
+<td><p>Undo <a class="reference internal" href="generated/hanai.operations.geometric_encrypt.html#hanai.operations.geometric_encrypt" title="hanai.operations.geometric_encrypt"><code class="xref py py-func docutils literal notranslate"><span class="pre">geometric_encrypt()</span></code></a> with its adjoint in reverse gate order.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 </section>
 
 
@@ -830,6 +987,11 @@ detection on NEQR images with exact arithmetic (Sun, 2026).</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#filtering-and-convolution">Filtering and convolution</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#edge-detection">Edge detection</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#median-denoising">Median denoising</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#morphology">Morphology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segmentation">Segmentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#features-and-matching">Features and matching</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#watermarking-and-steganography">Watermarking and steganography</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#encryption-and-scrambling">Encryption and scrambling</a></li>
 </ul>
   </nav></div>
 
@@ -870,9 +1032,9 @@ detection on NEQR images with exact arithmetic (Sun, 2026).</p>
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -905,7 +1067,7 @@ detection on NEQR images with exact arithmetic (Sun, 2026).</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>
